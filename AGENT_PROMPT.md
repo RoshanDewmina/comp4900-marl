@@ -29,6 +29,7 @@ Take a MARL system with **full parameter sharing, no communication**, that solve
 - Do **not** touch other repos, other directories under `~`, or system settings. No `sudo` unless unavoidable; if needed, note it in `QUESTIONS.md` instead.
 - Do not print, commit, or store secrets, tokens, or personal identifiers (no student number anywhere; leave `[STUDENT NUMBER]` placeholders if a field is required).
 - Do not fabricate results. Every number on a slide or in the document must come from a run you actually did, with the run ID/config recorded. If a result is preliminary, say so on the slide. If something failed, say so plainly.
+- Do **not** do any work for the student's other courses. In particular COMP4004 assignments are AI-restricted by their course outline, so never read, write or help with anything for COMP4004.
 - Do not start Project E or F. They are out of scope unless the student asks. A short "future work" mention is fine.
 - Keep GPU runs reasonable: smoke-test with tiny runs first, then scale. If a run will take longer than about 2 hours, log the plan in `docs/PROGRESS.md` before launching.
 
