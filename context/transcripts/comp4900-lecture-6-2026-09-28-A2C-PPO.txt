@@ -1,0 +1,958 @@
+Zinovi Rabinovich: Right. So, Let's start with a very, very quick We'll clap.
+Zinovi Rabinovich: We ended somewhere here, I think, last time.
+Zinovi Rabinovich: So let me activate the whole clappy thingy.
+Zinovi Rabinovich: So there's a new WooClub.
+Zinovi Rabinovich: Way, way down below.
+Zinovi Rabinovich: And I still haven't answered all of your emails. Sorry about that.
+Zinovi Rabinovich: Be careful.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: I have a strange feeling that I have more participants in book lab than in class.
+Zinovi Rabinovich: All right, so the question.
+Zinovi Rabinovich: Is this…
+Zinovi Rabinovich: The sources of DQN power are…
+Zinovi Rabinovich: And actually, I shouldn't be showing you this thing.
+Zinovi Rabinovich: Come on.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So…
+Zinovi Rabinovich: Da-da-da-dum…
+Zinovi Rabinovich: Let's have a look.
+Zinovi Rabinovich: DQN.
+Zinovi Rabinovich: Double DQN? DQN.
+Zinovi Rabinovich: We have… Weekly buffer.
+Zinovi Rabinovich: We have… Easy tiny thing you hear.
+Zinovi Rabinovich: target network. Yes.
+Zinovi Rabinovich: And… We see policy network anywhere.
+Zinovi Rabinovich: No.
+Zinovi Rabinovich: No policy network.
+Zinovi Rabinovich: I'll need a few.
+Zinovi Rabinovich: So what are the sources of power?
+Zinovi Rabinovich: for Dqn.
+Zinovi Rabinovich: No policy network.
+Zinovi Rabinovich: No policy network.
+Zinovi Rabinovich: This one…
+Zinovi Rabinovich: Target network use of replay buffers, so faster boot, decoupling of value estimate and action choice in target update is also present, but this is property of double DQN, which is slightly smarter than DQN itself.
+Zinovi Rabinovich: Very clear why you went for this.
+Zinovi Rabinovich: These are mistaken. This one is correct.
+Zinovi Rabinovich: Again, not about grades here, right? You're not being graded on these answers.
+Zinovi Rabinovich: This is a check!
+Zinovi Rabinovich: Very quick check what exactly from the structure you figured out.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So that's a very quick one.
+Zinovi Rabinovich: What we figured out of the structure is actually quite important. The last slide we had looked at, was that
+Zinovi Rabinovich: Oh.
+Zinovi Rabinovich: We have…
+Zinovi Rabinovich: 4 curves here.
+Zinovi Rabinovich: The deep Q learning, which is just representing the table as a network, that's it. And then we can introduce either a target network or a replay buffer.
+Zinovi Rabinovich: and they still don't quite do anything.
+Zinovi Rabinovich: Still the same.
+Zinovi Rabinovich: It's when you combine two features together, and suddenly you get the explosion in performance.
+Zinovi Rabinovich: So this is a bit of a problem.
+Zinovi Rabinovich: Mmm.
+Zinovi Rabinovich: For several reasons.
+Zinovi Rabinovich: When you try to figure out structure of your own.
+Zinovi Rabinovich: Algorithm, and you try to understand what exactly, what kind of features, what kind of structures to introduce.
+Zinovi Rabinovich: There is a vocabulary. As we move on, you'll get more and more tricks, into your bag of, well, bag of tricks.
+Zinovi Rabinovich: And how to exactly combine them together into something nice and working is a big problem, because if you just try one of them.
+Zinovi Rabinovich: might be work.
+Zinovi Rabinovich: Protect two of them!
+Zinovi Rabinovich: Might not work.
+Zinovi Rabinovich: You might need to try 3 or 4. And then the question, okay, 2 or 3 or 4 in what combination? Because I have like 10 of them.
+Zinovi Rabinovich: No real thing.
+Zinovi Rabinovich: So the tendency is, take the entire bag of tricks.
+Zinovi Rabinovich: Dunk it into your algorithm and see what happens.
+Zinovi Rabinovich: But then the question begins to be, this is a huge algorithm, overcomplicated, requires tons and tons of data, doesn't work very well, so what do I do? I try to remove some features.
+Zinovi Rabinovich: But I know that they interfere with one another.
+Zinovi Rabinovich: It's quite possible that I remove one of them, Everything breaks down.
+Zinovi Rabinovich: But it's just because I've removed one, and there is some interference that it resolves, but otherwise, if I remove two more.
+Zinovi Rabinovich: It will still work perfectly fine.
+Zinovi Rabinovich: So the interference and non-trivial relationship between different tricks and different features of the algorithm is a serious problem.
+Zinovi Rabinovich: Most of the time you will be only required. So you're piloting, and you will be required to do standard ablation study, standard ablation study, remove one of the features. See if that feature is good.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Still doesn't guarantee you away from having several features removed, and still performing very nicely.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Because… proverbial fertilizer happens.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: So DQN works because of the combination of these two features, target network and replay buffer, not anything one of them.
+Zinovi Rabinovich: The double DQN trick.
+Zinovi Rabinovich: It's very important as well. It improves and boosts performance even further.
+Zinovi Rabinovich: Mainly on the variant size, but still, a very important trick to remember, that.
+Zinovi Rabinovich: How you estimate a benefit of whatever it is, and how you choose one of the inside parameters, how you optimize and choose the action for that estimation, should be the cost.
+Zinovi Rabinovich: Will be also a theme throughout.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: So that's DQN. DQN is based on Value function estimation.
+Zinovi Rabinovich: And throughout the whole thing, we kinda have this weird policy, but the policy, if you look at the algorithm itself.
+Zinovi Rabinovich: At the end of the day, the idea is that you do, Max?
+Zinovi Rabinovich: It doesn't quite feel right.
+Zinovi Rabinovich: For a very peculiar reason.
+Zinovi Rabinovich: Actually, not for very particular reason. Remember.
+Zinovi Rabinovich: Rock, paper, scissors.
+Zinovi Rabinovich: The optimal thing to do there is flip a coin, one third, one third, one third.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: This doesn't sleep any points.
+Zinovi Rabinovich: So that may be a problem.
+Zinovi Rabinovich: indeed. And this is the reason for policy gradient.
+Zinovi Rabinovich: What we will try to do, instead of learning
+Zinovi Rabinovich: a value function for different actions and then extracting the behavior from there.
+Zinovi Rabinovich: We will try to go straight forward with the policy, and we will reap several benefits from it.
+Zinovi Rabinovich: So instead of having a network that represents the value of state-action pair, we will represent, simply a mapping from state to action.
+Zinovi Rabinovich: So, policy network receives state, and output a scalar value For each.
+Zinovi Rabinovich: Action scholars represent preferences.
+Zinovi Rabinovich: Over actions, to select, and then we smooth it out.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: I have a network. You have seen this with Q, with some parameters inside.
+Zinovi Rabinovich: Input is S, output, some features of A.
+Zinovi Rabinovich: and then I put it into this nice softmax function.
+Zinovi Rabinovich: And it's smooth as that.
+Zinovi Rabinovich: Smaller differences will lead to similar probabilities. Bigger differences will lead to distinct probabilities.
+Zinovi Rabinovich: Actually, there's usually a parameter here inside that regulates how sensitive the function is to the difference in preference.
+Zinovi Rabinovich: And you're looking at this, and so you say, Well, this is just cheating.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: This is just cheating.
+Zinovi Rabinovich: Why is it cheating?
+Zinovi Rabinovich: Why do I have a feeling that somebody's trying to cheat me here?
+Zinovi Rabinovich: I said that I'm giving up.
+Zinovi Rabinovich: This algorithm, this pretty and strong algorithm is giving up.
+Zinovi Rabinovich: Because it just selects an argmax based on Q values.
+Zinovi Rabinovich: And I want something more general. So I introduced a completely different network, and I said, we'll output these features, and I will do softmax, and that's how we will select my action.
+Zinovi Rabinovich: Why do I have a feeling that somebody's trying to cheat me?
+Zinovi Rabinovich: Yep. Is there no exploration?
+Zinovi Rabinovich: So not not in that. But then, with the what you just showed us, like there was a way to explore.
+Zinovi Rabinovich: So, like, if you already have a defined probability, like…
+Zinovi Rabinovich: there's no, like, or that in there, like, I don't see a way to explore, unless there's something I'm missing. Well, this is a probability, right? So I just need to toss it away.
+Zinovi Rabinovich: Okay, so in Q-learning.
+Zinovi Rabinovich: in DQN, in Q-learning itself, I had two choices, how to achieve exploration. In exploration, I either tossed a random coin, right, that was the epsilon noise that I introduced there, or I followed our max.
+Zinovi Rabinovich: Here, I have a straightforward distribution, so I just can sample from it, and sometimes I will try this action, and sometimes I'll try that action. That makes sense, yeah. Right?
+Zinovi Rabinovich: But I still have a feeling that somebody's trying to cheat me.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: No?
+Zinovi Rabinovich: Let's have a look here. We said that I'm trying to figure out scholars here that tells me how much I prefer a particular action in a particular state.
+Zinovi Rabinovich: I've seen this before.
+Zinovi Rabinovich: And that's why I have a feeling that somebody's trying to cheat.
+Zinovi Rabinovich: Where did I have seen this before?
+Zinovi Rabinovich: Structures? Yes! That's a Q function!
+Zinovi Rabinovich: Right? So, what's the difference?
+Zinovi Rabinovich: I can definitely play the same trick just inside the queue right?
+Zinovi Rabinovich: Here!
+Zinovi Rabinovich: instead of going epsilon and then argmax instead of argmax, I could have done the same trick with, you know, softmax.
+Zinovi Rabinovich: And Dos Equi.
+Zinovi Rabinovich: That's a possibility.
+Zinovi Rabinovich: So, why am I insisting… On this strange new formulation.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: So, if I do it this way… Something interesting happens.
+Zinovi Rabinovich: We'll get there in one slide and a half. I'll keep you in suspense a little bit.
+Zinovi Rabinovich: So, if we just look at… You, right?
+Zinovi Rabinovich: If I take epsilon greedy policy.
+Zinovi Rabinovich: Then it goes like this.
+Zinovi Rabinovich: If epsilon is zero, I'm very, very much not greedy in my exploration, so I don't explore at all. That's what it is.
+Zinovi Rabinovich: Then I just concentrate on Rmax.
+Zinovi Rabinovich: right?
+Zinovi Rabinovich: And then, as epsilon begins to grow, I begin to look more and more like this uniform distribution, this orange distribution.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's the epsilon thunder and epsilon explanation.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: But you'll notice that these actions in standard epsilon exploration appear With the same probability.
+Zinovi Rabinovich: So if I will just do the standard epsilon thing, like you're learning, I get very limited variability in how I explore things.
+Zinovi Rabinovich: because if I do actual probabilities.
+Zinovi Rabinovich: that I can do this very large variety of things, where, indeed, I don't do… alternative actions are not following this pattern of max, plus a little bit of noise around.
+Zinovi Rabinovich: They're really, really frilly shaped.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So that's the benefit of doing that softmax.
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: What's the other benefit that thus far is slightly hiding away?
+Zinovi Rabinovich: The idea is…
+Zinovi Rabinovich: there is a if I do this policy gradient. And we have discussed this algorithm of policy gradients. If I do the policy gradient algorithm.
+Zinovi Rabinovich: I can represent any distribution I want.
+Zinovi Rabinovich: Absolutely any distribution of what?
+Zinovi Rabinovich: Right? Again, you're saying, Q table, plug it into Softmax, same thing.
+Zinovi Rabinovich: Not quite.
+Zinovi Rabinovich: What was the limitation of Qtable?
+Zinovi Rabinovich: The very, very first network that we have seen in DQN, there is a limitation on it.
+Zinovi Rabinovich: It's structured in a very interesting fashion.
+Zinovi Rabinovich: It has outputs.
+Zinovi Rabinovich: For every single action.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So… How many actions can I have?
+Zinovi Rabinovich: Finite discrete number.
+Zinovi Rabinovich: What happens if my action is continuous?
+Zinovi Rabinovich: We're out of luck.
+Zinovi Rabinovich: The point is… This method… It's just some generic representation to start from.
+Zinovi Rabinovich: It's a very generic representation to start from.
+Zinovi Rabinovich: All right, output values for every combination of state and action, and then I apply softmax.
+Zinovi Rabinovich: I am in complete control.
+Zinovi Rabinovich: Of how this policy is parameterized.
+Zinovi Rabinovich: I don't have to use this rigid structure.
+Zinovi Rabinovich: I can do something very different.
+Zinovi Rabinovich: And because of that, I can get rid of this limitation of Q-learning that we have seen thus far.
+Zinovi Rabinovich: That tells that actions are discrete and finite.
+Zinovi Rabinovich: Don't have to be.
+Zinovi Rabinovich: Because again, the shape of the distribution over all actions, I parameterized it, I chose the shape of that distribution.
+Zinovi Rabinovich: And I'm in control of it.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: I don't have to go through an intermediary.
+Zinovi Rabinovich: of the Q1.
+Zinovi Rabinovich: I'm free to choose whatever I want.
+Zinovi Rabinovich: Understood?
+Zinovi Rabinovich: It's a gentle difference, but it matters.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So, policy gradients… are effective in representing continuous action spaces.
+Zinovi Rabinovich: Which with… Q functions, we have to work a little bit more difficult.
+Zinovi Rabinovich: So, the question becomes… And this becomes slightly scary mathematical, don't worry.
+Zinovi Rabinovich: How do we update parameters of a policy?
+Zinovi Rabinovich: How do we figure it out?
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: For a second… Let's have a look again at the loss function.
+Zinovi Rabinovich: Loss function is this J inside, right?
+Zinovi Rabinovich: Previously we had a loss function.
+Zinovi Rabinovich: Loss function that looks like… Y minus the Q target, right, squared.
+Zinovi Rabinovich: That was the last function.
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: So… What would… the loss function loop. Now any different.
+Zinovi Rabinovich: Probably not.
+Zinovi Rabinovich: I still will have the target.
+Zinovi Rabinovich: I still will have some value, but I will have to calculate it slightly differently.
+Zinovi Rabinovich: Fantastic. So that is this very nice theorem.
+Zinovi Rabinovich: That goes, this!
+Zinovi Rabinovich: He's going right now.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: Now, if you don't get too scared.
+Zinovi Rabinovich: Just for a second, forget about this gradient side in the middle there.
+Zinovi Rabinovich: Forget about this thing here.
+Zinovi Rabinovich: What is this?
+Zinovi Rabinovich: I'm writing over all states and all actions.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: States will appear in accordance with some dynamic of the system.
+Zinovi Rabinovich: So basically, depending on how I play the game, whatever it is, different states will appear with different frequencies.
+Zinovi Rabinovich: Okay, so probability of seeing something given that I play the game in a certain way. Fantastic.
+Zinovi Rabinovich: times… The probability that I choose a certain action.
+Zinovi Rabinovich: Given that particular state, which is a policy.
+Zinovi Rabinovich: Times the value of the combinations.
+Zinovi Rabinovich: So this expression again drop the gradient for a second.
+Zinovi Rabinovich: This expression is just the expected value of the gain.
+Zinovi Rabinovich: She's exactly Jane.
+Zinovi Rabinovich: You with me?
+Zinovi Rabinovich: Yeah, no, completely over.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So forget about this, right?
+Zinovi Rabinovich: Both sides are the same.
+Zinovi Rabinovich: The only problems I have now is to actually do the gradient. Okay, so apply the gradient.
+Zinovi Rabinovich: And this begins to break down. This… something weird.
+Zinovi Rabinovich: It's not… that doesn't directly correspond to parameters of the policy.
+Zinovi Rabinovich: I'll skip them for a little while. This…
+Zinovi Rabinovich: Is a value, and value is a value.
+Zinovi Rabinovich: doesn't directly correspond to the Phi. And this is something that definitely parameterized by 5.
+Zinovi Rabinovich: So I take a derivative of this.
+Zinovi Rabinovich: and the gradient rolls into this summation all the way Do this.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So that's the policy guardian theory.
+Zinovi Rabinovich: And it looks like this.
+Zinovi Rabinovich: So J is a function measuring the quality of policy.
+Zinovi Rabinovich: Just expected return.
+Zinovi Rabinovich: probability of S. Given Pi is the state visitation distribution. So if I play in a certain way, how frequently do we get into certain conditions in the game?
+Zinovi Rabinovich: Coupon is value.
+Zinovi Rabinovich: given that I play in a certain way, what's the value that I gain from this pair?
+Zinovi Rabinovich: So this J function.
+Zinovi Rabinovich: Very similar to loss.
+Zinovi Rabinovich: With the teeny one difference that we'd like to maximize this rather than minimize.
+Zinovi Rabinovich: doesn't matter. Same optimization for kind of algorithm work.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: Instead of going down the gradient, I'm going up the gradient and get maximization instead of mean.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So J is the expected return, not the loss loss. I was minimizing return. I'm maximizing. Derek.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: Again, reinforcement learning. We all remember the end of the day, the thing we'd like to maximize is, This…
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: The expected total discounted reward most of the time.
+Zinovi Rabinovich: That's it.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So the polysegravity theorem, that's the polysegravity theorem.
+Zinovi Rabinovich: Assumes that probability of state.
+Zinovi Rabinovich: is given under the current Policy.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Under the current policy.
+Zinovi Rabinovich: And that's a problem.
+Zinovi Rabinovich: When we did DQN, We just took ton of samples from wherever we didn't care.
+Zinovi Rabinovich: and we calculated the Q value function.
+Zinovi Rabinovich: And it was optimal Q-value function, and we extracted from that optimal policy.
+Zinovi Rabinovich: Here, it doesn't play like that.
+Zinovi Rabinovich: We cannot take samples from just anywhere.
+Zinovi Rabinovich: We have to have the samples.
+Zinovi Rabinovich: In such a way that the states had distributed.
+Zinovi Rabinovich: Following the policy that we have right now.
+Zinovi Rabinovich: Otherwise we cannot estimate the quality of the pulse.
+Zinovi Rabinovich: and we cannot change that policy for the better.
+Zinovi Rabinovich: So, the algorithm there are… Policy gradient ascent.
+Zinovi Rabinovich: Our own policy.
+Zinovi Rabinovich: I'm playing something, I experience something, and that's what I'm proving.
+Zinovi Rabinovich: I cannot borrow experience from anyone else.
+Zinovi Rabinovich: Trouble? Definitely.
+Zinovi Rabinovich: We begin to pay through our nose. We wanted general, just a general representation for general behavior, because Q function was too restrictive.
+Zinovi Rabinovich: We wanted something big and fluffy.
+Zinovi Rabinovich: Being fluffy apparently comes with a bit of poison.
+Zinovi Rabinovich: So it's an on policy data.
+Zinovi Rabinovich: So…
+Zinovi Rabinovich: The book in the slide will say, well, it's a simple derivation, and wave the hands.
+Zinovi Rabinovich: Let's try to get through this hand waving a little bit more detailed.
+Zinovi Rabinovich: So… This translation basically go, if I have a record.
+Zinovi Rabinovich: of different ways that I play the game, using my policy.
+Zinovi Rabinovich: I have the data.
+Zinovi Rabinovich: right? I played and played and played again and looked at the statistics. How many times did I end up in particular state?
+Zinovi Rabinovich: That's what I have.
+Zinovi Rabinovich: So that thing is just the expectation with respect to distribution of state of this.
+Zinovi Rabinovich: So far, so good.
+Zinovi Rabinovich: And now I do.
+Zinovi Rabinovich: A slightly weird trick. Questions? Yeah. What's dot is representing? Probability of? This thing? No, the other thing.
+Zinovi Rabinovich: The inside inside the parenthesis.
+Zinovi Rabinovich: Stop, stop me, stop me right there. Back in the start, the probability of dot with respect to the pi. Oh, the dot? Yeah, yeah, yeah. Right. So, the dot is the argument of this probability, basically.
+Zinovi Rabinovich: Okay, what's the argument of this probability function? The states.
+Zinovi Rabinovich: What's the argument? Right? So, that PR is basically, if I write probability of state given time, it's a specific state.
+Zinovi Rabinovich: So when I mean to say that I'm taking the entire function, I remove this and put a dot here, saying that I'm not interested in the value of specific state, but actually the entire function.
+Zinovi Rabinovich: Right? The entire distribution.
+Zinovi Rabinovich: Which is why it basically says if S is distributed according to this function.
+Zinovi Rabinovich: Okay? Notation? Sorry. Yeah, it's fine, thank you. Right. Great, so this we got, and now we're doing some very, very nasty tricks. Well.
+Zinovi Rabinovich: So nasty. This is really elegant. Presuming… Presuming, for a sec.
+Zinovi Rabinovich: Presuming that every single action is possible.
+Zinovi Rabinovich: maybe with very, very small probability. But it's not 0.
+Zinovi Rabinovich: All right, stop.
+Zinovi Rabinovich: Just, nothing is ever zero. Everything is possible.
+Zinovi Rabinovich: very unlikely, but it's still possible that I will leave today this wonderful building, and I will be the dinosaur.
+Zinovi Rabinovich: Or pterodactyl will fly over.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Why, I don't know. Probability of this happening is very low.
+Zinovi Rabinovich: But… Not zero.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So if that's the case… I multiply by the probability, and I divide by the probability.
+Zinovi Rabinovich: Okay, I didn't introduce anything, just… Change that, right?
+Zinovi Rabinovich: Should be better removed.
+Zinovi Rabinovich: But I'm keeping it there for a second.
+Zinovi Rabinovich: Why?
+Zinovi Rabinovich: Because now…
+Zinovi Rabinovich: It's an expectation over state sampled from my data of states. And it's expectation over action sampled from my policy.
+Zinovi Rabinovich: of this thing.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: And now the final, final nifty trick.
+Zinovi Rabinovich: What is this?
+Zinovi Rabinovich: You know a wonderful, wonderful function.
+Zinovi Rabinovich: So that when you take a derivative of that function with respect to the argument.
+Zinovi Rabinovich: You get something very interesting.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: you get… Crazy.
+Zinovi Rabinovich: Hmm, great.
+Zinovi Rabinovich: Log function. What's the derivative of log?
+Zinovi Rabinovich: One over. Alright, fantastic. So if I have log of F of X, and I take derivative with respect to X, what do I get?
+Zinovi Rabinovich: One more… F. F. Prime. Yeah. Or F.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: That's the thing. Yeah.
+Zinovi Rabinovich: Right? That's the thing!
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: We on board.
+Zinovi Rabinovich: Fantastic!
+Zinovi Rabinovich: But now, there is something absolutely wonderful.
+Zinovi Rabinovich: Do you remember how Pi looked like?
+Zinovi Rabinovich: It was? It was the exponential. So now we take the log of that exponential, and now it drops
+Zinovi Rabinovich: the just the function, just the Y and everything, this the preference over action. Exactly right.
+Zinovi Rabinovich: Isn't that beautiful?
+Zinovi Rabinovich: So now the scary exponents exponent there, and everything just vanished.
+Zinovi Rabinovich: And where I left was just the preference for different things.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: That's this pretty, pretty… Very pretty.
+Zinovi Rabinovich: think. All right.
+Zinovi Rabinovich: So what's the idea?
+Zinovi Rabinovich: It's actually, you can see this better here. So we have this…
+Zinovi Rabinovich: Expectation over different states and different actions that we have performed.
+Zinovi Rabinovich: Right? And then we have this gradient here.
+Zinovi Rabinovich: and the gradient there.
+Zinovi Rabinovich: So… the performance improves!
+Zinovi Rabinovich: If two things happen.
+Zinovi Rabinovich: One… The preference for actions grows.
+Zinovi Rabinovich: But which actions?
+Zinovi Rabinovich: Those actions that give me the highest payoff.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: And now we're in a very weird situation.
+Zinovi Rabinovich: We basically wanted to go away from this Q function.
+Zinovi Rabinovich: And we said that we will go away from Q function, and we'll leave Q function behind.
+Zinovi Rabinovich: But actually, to perform The policy gradient We have to know it!
+Zinovi Rabinovich: and if we know the queue, then we can improve the pie.
+Zinovi Rabinovich: independently of what the shape of that distribution is. If we know the queue, we can improve the policy.
+Zinovi Rabinovich: So we need 2 things shape of the distribution to work with.
+Zinovi Rabinovich: and the estimate of performance.
+Zinovi Rabinovich: So far, so good?
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So Q is expected return quality measure for taking certain action. And this is a normalization coefficient.
+Zinovi Rabinovich: To account for varying probabilities.
+Zinovi Rabinovich: of these actions.
+Zinovi Rabinovich: That's the idea.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So we want to play this thing.
+Zinovi Rabinovich: That's a gradient.
+Zinovi Rabinovich: That's… The calculation we need to perform to update our
+Zinovi Rabinovich: to update our policy network, right? That's the one.
+Zinovi Rabinovich: We need to plug in some data.
+Zinovi Rabinovich: and run with it.
+Zinovi Rabinovich: Sounds good.
+Zinovi Rabinovich: Again, this means that I actually applied the policy, and I collected some data, and I looked how frequently I end up in a particular state.
+Zinovi Rabinovich: This one is straightforward. The application of the policy itself.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: This… Some statistic over all my runs, because one is a Q function.
+Zinovi Rabinovich: Q function is, something like this.
+Zinovi Rabinovich: So if I collect experiences, I can estimate the Q function.
+Zinovi Rabinovich: And if I estimate it to function, then I can take this gradient, follow the gradient, and prove my policy.
+Zinovi Rabinovich: Everyone's happy?
+Zinovi Rabinovich: Kindish?
+Zinovi Rabinovich: Finch?
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So again, originally, we had a loss function. We started from the gradient of the loss function, then we pushed this gradient back.
+Zinovi Rabinovich: through the network representation of Q.
+Zinovi Rabinovich: value function.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Here, we're still doing the same trick. We're calculating the derivative
+Zinovi Rabinovich: of the, reward function, right? So instead of cost, we have reward, and we will go up, not down.
+Zinovi Rabinovich: So we calculate the derivative, and we push this derivative back into the network.
+Zinovi Rabinovich: Same trick!
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: Derivative of the loss function was pushed in. Derivative of the reward function is pushed in.
+Zinovi Rabinovich: We okay with this?
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So how do we do this?
+Zinovi Rabinovich: In comes the first algorithm, which says, reinforce!
+Zinovi Rabinovich: Reinforce goes… Right.
+Zinovi Rabinovich: loss function.
+Zinovi Rabinovich: See this minus here?
+Zinovi Rabinovich: Go to the minus, you will see… Free world.
+Zinovi Rabinovich: Right? Want to minimize that.
+Zinovi Rabinovich: Because again, we think that all optimization functions are… all optimization procedures are seeking to minimize something. We want to use this established machinery, so we take our reward, flip it.
+Zinovi Rabinovich: And run with it.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: So that's a loss function.
+Zinovi Rabinovich: That's a walk.
+Zinovi Rabinovich: I want to drive it down.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's the theorem.
+Zinovi Rabinovich: That's the representation in the algorithm.
+Zinovi Rabinovich: So, where do these things come from?
+Zinovi Rabinovich: This is the cube, this is basically the cube.
+Zinovi Rabinovich: Right? Or rather, Q times the probability of state and everything else.
+Zinovi Rabinovich: Hmm.
+Zinovi Rabinovich: Sorry.
+Zinovi Rabinovich: I want the good one, this one.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So this is the expectation.
+Zinovi Rabinovich: the queue.
+Zinovi Rabinovich: The derivative.
+Zinovi Rabinovich: So what I can do, I can basically
+Zinovi Rabinovich: I will fake the data, I will collect the data.
+Zinovi Rabinovich: And I will replace this theoretical estimation with practical.
+Zinovi Rabinovich: Average.
+Zinovi Rabinovich: Right? Empirical average of performance.
+Zinovi Rabinovich: So, all of this… Will be replaced by empirical stats on performance.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: That's what reinforce is doing.
+Zinovi Rabinovich: Reinforce goes and says, great.
+Zinovi Rabinovich: I will grab… the history, an episode S. 0 a. 1 R. 0.
+Zinovi Rabinovich: and I will calculate this.
+Zinovi Rabinovich: This is an estimate on how well did I do?
+Zinovi Rabinovich: Right? This is empirical representation for the expectation in the formula.
+Zinovi Rabinovich: Right? I just straightforward looked at everything that I have met. I presume that when I run through this thing, obviously different states appeared with the probability that they should appear, given
+Zinovi Rabinovich: that I applied the relevant policy. Actions were chosen with the probability of the policy.
+Zinovi Rabinovich: So, if I just sum up
+Zinovi Rabinovich: All these rewards, I get the expected value.
+Zinovi Rabinovich: As I really, really wanted.
+Zinovi Rabinovich: Time for Lob.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: The derivative of this will translate into the empirical expectation of.
+Zinovi Rabinovich: the derivative of law.
+Zinovi Rabinovich: Exactly as we wanted.
+Zinovi Rabinovich: You with me?
+Zinovi Rabinovich: Kindish?
+Zinovi Rabinovich: If you look at the algorithm.
+Zinovi Rabinovich: This is what it does.
+Zinovi Rabinovich: For every episode, do… Run the entire episode.
+Zinovi Rabinovich: No learning inside. Run the entire episode!
+Zinovi Rabinovich: Calculate the loss.
+Zinovi Rabinovich: Update parameters by minimizing the loss.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: Fair enough.
+Zinovi Rabinovich: Again, the original formula.
+Zinovi Rabinovich: The derivative of loss looks like this.
+Zinovi Rabinovich: So the loss itself is the expectation of the law.
+Zinovi Rabinovich: I cannot calculate this expectation straightforward, so I replace it by empirical estimate.
+Zinovi Rabinovich: That's a reinforce.
+Zinovi Rabinovich: Benny?
+Zinovi Rabinovich: 1,000 to 1,000.
+Zinovi Rabinovich: 31,000.
+Zinovi Rabinovich: I am open for cries of help.
+Zinovi Rabinovich: No.
+Zinovi Rabinovich: Okay? So I estimate again, I ran through this whole thing, and I estimated the performance based on this episode of play.
+Zinovi Rabinovich: calculated the reward.
+Zinovi Rabinovich: The loss is minus the reward.
+Zinovi Rabinovich: updated the policy.
+Zinovi Rabinovich: Pretty.
+Zinovi Rabinovich: Please notice, I don't actually have the queue function here.
+Zinovi Rabinovich: It's not there.
+Zinovi Rabinovich: I have empirical estimates instead of it.
+Zinovi Rabinovich: What's the problem?
+Zinovi Rabinovich: You remember when we discussed gradient descent and stochastic gradient descent and everything else, we started talking about mini-batches.
+Zinovi Rabinovich: Because if I just do this one run, one run, once to run through the game, and I updated
+Zinovi Rabinovich: My policy, this is… it might work.
+Zinovi Rabinovich: But it will travel, it will be very, very unstable, because there is a great variance in the samples.
+Zinovi Rabinovich: So, this is actually… It says MC, it's Monte Carlo. The idea of Monte Carlo.
+Zinovi Rabinovich: When you have some process and you want to figure out what's the expectation, you just run this process many, many, many times and do the empirical average.
+Zinovi Rabinovich: Right? That's a Monte Carlo, nothing else.
+Zinovi Rabinovich: So the problem is that these estimates of gradients are very, very noisy.
+Zinovi Rabinovich: Very noisy.
+Zinovi Rabinovich: So, solution?
+Zinovi Rabinovich: We can reduce the variance by basically saying.
+Zinovi Rabinovich: It's not that performance goes from plus 1 million to minus 1 million.
+Zinovi Rabinovich: The basic performance, there is a baseline performance.
+Zinovi Rabinovich: That goes… it's roughly a million.
+Zinovi Rabinovich: Those are the terms in which we would like to see.
+Zinovi Rabinovich: Right? So the gradient is not about from moving from 1,100,000 to 1 million.
+Zinovi Rabinovich: These numbers are irrelevant. What's relevant is the difference between them.
+Zinovi Rabinovich: It's roughly a million plus minus.
+Zinovi Rabinovich: So let's remove this roughly a million from the estimate, and we will get much, much smaller and much more stable gradient.
+Zinovi Rabinovich: So we extracted baseline.
+Zinovi Rabinovich: Yeah, it's straightforward plugging it.
+Zinovi Rabinovich: So what I will do here
+Zinovi Rabinovich: Is instead of this expression multiplied by log, I will get this expression.
+Zinovi Rabinovich: Or rather, this expression, minus the baseline.
+Zinovi Rabinovich: Some basic value.
+Zinovi Rabinovich: 15, I don't know, we'll figure out what it is.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So the best basic value you can have is the actual value function.
+Zinovi Rabinovich: Or the actual queue function.
+Zinovi Rabinovich: Right? Because this is an empirical estimate.
+Zinovi Rabinovich: And I want to have something stable.
+Zinovi Rabinovich: in Dqn. We stabilized it by using target network. Remember.
+Zinovi Rabinovich: Everything was jumping around, target network was very, very stable. It was calmly saying, I know, I know, but thus far, this is what I know. You can keep learning around me, but I'm the baseline for you.
+Zinovi Rabinovich: We'll update the baseline later.
+Zinovi Rabinovich: Same thing happens here.
+Zinovi Rabinovich: We introduce a baseline.
+Zinovi Rabinovich: Can you still please?
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So we get the empirical utility.
+Zinovi Rabinovich: That's the U.
+Zinovi Rabinovich: And you get the theoretical, theoretical utility.
+Zinovi Rabinovich: Time's up.
+Zinovi Rabinovich: Now, if you run through it.
+Zinovi Rabinovich: In terms of math, right?
+Zinovi Rabinovich: You basically say.
+Zinovi Rabinovich: The empirical thing that I did was the expression of this expectation, right? Probability of state, probability of action, local tin, Q value inside, and then I said, actually, minus the base factor.
+Zinovi Rabinovich: So if you run through it, With the same derivation.
+Zinovi Rabinovich: You will see that it's exactly the same.
+Zinovi Rabinovich: Because the baseline doesn't depend on the action that you choose.
+Zinovi Rabinovich: It breaks down, right? So this thing breaks down into two elements. This carries the log, and this carries the log as well.
+Zinovi Rabinovich: And then you bring in.
+Zinovi Rabinovich: the expectation.
+Zinovi Rabinovich: You open it up.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And then this transition goes.
+Zinovi Rabinovich: Well… So This is a distribution over states and actions.
+Zinovi Rabinovich: States remain here, actions will be.
+Zinovi Rabinovich: I sum over all possible actions.
+Zinovi Rabinovich: But if I look at my policy, that's the distribution. So if I sum over all actions, I get 1.
+Zinovi Rabinovich: Derivative of 1 is 0, And it matches.
+Zinovi Rabinovich: Again, because my baseline was not dependent on action.
+Zinovi Rabinovich: When I average over all possible combinations of state and action.
+Zinovi Rabinovich: The actions factors out.
+Zinovi Rabinovich: But it factors out exactly.
+Zinovi Rabinovich: where the policy was.
+Zinovi Rabinovich: And the policy said, well, if you factor out the action, and if the policy is the one thing that chooses the action, you're factoring out the policy. It doesn't matter.
+Zinovi Rabinovich: So it boils down to ventures.
+Zinovi Rabinovich: So, adding a baseline, adding a baseline that does not depend on action, Doesn't change the derivative.
+Zinovi Rabinovich: Doesn't change the derivative, but does change the variance of your estimates.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So this is what we do.
+Zinovi Rabinovich: We have the expectation of our words.
+Zinovi Rabinovich: minus this gamma.
+Zinovi Rabinovich: Everything else, minus the, the, the baseline, and we're done.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: This one.
+Zinovi Rabinovich: So minus the baseline produces the same thing, but lower variance.
+Zinovi Rabinovich: Okay, where does the baseline come from? We said, value function.
+Zinovi Rabinovich: So in come the class of algorithms that are called active critic.
+Zinovi Rabinovich: actor, meaning that I have a policy.
+Zinovi Rabinovich: A network that represents a policy. And I have a critic.
+Zinovi Rabinovich: And a critic is a network that represents the value.
+Zinovi Rabinovich: Remember, I had the, standard network that evaluated Q, and I had a target.
+Zinovi Rabinovich: Same trick.
+Zinovi Rabinovich: Target now remains to be the value function, that's the critic, and actor dances around it.
+Zinovi Rabinovich: to improve itself.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So it's called the Bootstrap.
+Zinovi Rabinovich: Again, the idea that I have this value function inside.
+Zinovi Rabinovich: And I'm trying to estimate… What it is.
+Zinovi Rabinovich: Problem is, we now need to have another network that represents it.
+Zinovi Rabinovich: This is… this is too jumpy.
+Zinovi Rabinovich: I need a different set of slides.
+Zinovi Rabinovich: Great. So I have… Active critic algorithm, the active critic algorithm goes, this is my record of experience, actually.
+Zinovi Rabinovich: And this is my estimate for the value.
+Zinovi Rabinovich: And I run through my data, and I get a target.
+Zinovi Rabinovich: for the value, and I update my value function according to this.
+Zinovi Rabinovich: Charlie.
+Zinovi Rabinovich: I didn't change anything here.
+Zinovi Rabinovich: I'm just borrowing a piece from the Q networks.
+Zinovi Rabinovich: Only instead of learning the Q value, I'm learning state function.
+Zinovi Rabinovich: State value function.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: completely lost, or a little bit of hope.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: A little bit of hope.
+Zinovi Rabinovich: Go ahead.
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: So we'll skip this for a second.
+Zinovi Rabinovich: No, I can't. I need an algorithm somewhere to show you, but it's already in advantage form.
+Zinovi Rabinovich: I'm missing one algorithm, basically, here. I'm meeting… I'm missing the code for standard error calculating to show you, so I'll show you in a slightly more complicated fashion.
+Zinovi Rabinovich: So, again, I have the policy network.
+Zinovi Rabinovich: The policy network… is being updated exactly according to this algorithm.
+Zinovi Rabinovich: Right? With a twist.
+Zinovi Rabinovich: The twist is that I add here a baseline.
+Zinovi Rabinovich: Right? So R… Minus base factor.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: So I need a representation for this baseline.
+Zinovi Rabinovich: by creating other network.
+Zinovi Rabinovich: That tracks this baseline.
+Zinovi Rabinovich: And it tracks the value function.
+Zinovi Rabinovich: Right? And for the value function, I use exactly the original implementation.
+Zinovi Rabinovich: Right? I have the update.
+Zinovi Rabinovich: Remember the update for the queue.
+Zinovi Rabinovich: Right? This was lost.
+Zinovi Rabinovich: Correct?
+Zinovi Rabinovich: So I do the same trick.
+Zinovi Rabinovich: for the new baseline. I use this loss function to optimize it and to learn it.
+Zinovi Rabinovich: Every time I gather a new experience, I recalculate the target.
+Zinovi Rabinovich: And I update my representation to by minimizing this loss.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: So that's how you get to… Actor Critic.
+Zinovi Rabinovich: So it's a pair.
+Zinovi Rabinovich: One that works like reinforce, and one network that optimizes this.
+Zinovi Rabinovich: It tries to learn the value function, and it learns the value function exactly in the same way as we used to in Gqa.
+Zinovi Rabinovich: Right? Through an update.
+Zinovi Rabinovich: This is a basically one step element equation.
+Zinovi Rabinovich: Reward plus gamma future.
+Zinovi Rabinovich: So that's my target.
+Zinovi Rabinovich: From the current experience.
+Zinovi Rabinovich: I plug it into loss function, minimize, and I'm happy. My baseline being updated over time as I experience new things.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: Notice that this critic is actually policy independent.
+Zinovi Rabinovich: Almost.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So, unfortunately…
+Zinovi Rabinovich: If you just do this, and we've done this again with Q. When we look at Dqn. If we just take one update here, it doesn't work very well.
+Zinovi Rabinovich: That's why we wanted to take And use replay buffer.
+Zinovi Rabinovich: Remember?
+Zinovi Rabinovich: So we're not using just one sample right now.
+Zinovi Rabinovich: We are using past experiences to create a batch of samples and stabilize the learning of Q function.
+Zinovi Rabinovich: Here we're in a bit of a trouble.
+Zinovi Rabinovich: because we cannot borrow from past experiences. Only this one.
+Zinovi Rabinovich: So how do we reduce the variance?
+Zinovi Rabinovich: Again, the variance comes from using just one step of information plus our own estimate, the standard bootstrap.
+Zinovi Rabinovich: And this is too little.
+Zinovi Rabinovich: So this variance… comes from increasing the bootstrap length.
+Zinovi Rabinovich: For the bootstrap depth.
+Zinovi Rabinovich: Instead of using just one reward step.
+Zinovi Rabinovich: I'm saying, you know what?
+Zinovi Rabinovich: You gave me an entire episode.
+Zinovi Rabinovich: So out of this episode, I will evaluate the value function as actually not just one reward, but maybe several awards.
+Zinovi Rabinovich: Into the episodes, and then my estimate.
+Zinovi Rabinovich: So, not one step update, but actually
+Zinovi Rabinovich: Several steps and then the assumption of predictive power.
+Zinovi Rabinovich: of my value.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Standard update goes…
+Zinovi Rabinovich: Standard update goes, I make one step based on real data, and then I re-evaluate my future based on my estimates.
+Zinovi Rabinovich: This tells me… no, no.
+Zinovi Rabinovich: Make several steps.
+Zinovi Rabinovich: of reality.
+Zinovi Rabinovich: That's my reality check.
+Zinovi Rabinovich: And then estimate the future basement value.
+Zinovi Rabinovich: Right? And this increased amount of reality injected into the estimates, into the bootstrap, actually improves stability. And it looks like this.
+Zinovi Rabinovich: If you look at the variance.
+Zinovi Rabinovich: This is regular Markov chain.
+Zinovi Rabinovich: So, one step… Violence without…
+Zinovi Rabinovich: So this is without using the bias that we have introduced. If we introduce bias, then the question is, how much, how many steps do we use?
+Zinovi Rabinovich: Before you do a prediction.
+Zinovi Rabinovich: So one step, two steps, three steps. So if the variance goes down.
+Zinovi Rabinovich: And then goes up slightly. There's an explanation for that.
+Zinovi Rabinovich: But there is a different, different issue here.
+Zinovi Rabinovich: The different issue here, When I use…
+Zinovi Rabinovich: This estimate, right? This baseline.
+Zinovi Rabinovich: Because it's undercooked. I'm learning it on the fly.
+Zinovi Rabinovich: because it's undercooked. It introduces also a bias of its own right. The originally we called it the
+Zinovi Rabinovich: Optimism bias.
+Zinovi Rabinovich: Remember that one?
+Zinovi Rabinovich: That's why we decoupled the valuation and the choice of action.
+Zinovi Rabinovich: Similar.
+Zinovi Rabinovich: There is a bias that our estimate has. So, as we increase the depth.
+Zinovi Rabinovich: Of bootstrapping, the bias drops.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: But… The variance is a very nasty piece. Initially, it drops.
+Zinovi Rabinovich: But then, because you begin to rely on more and more of a single strand.
+Zinovi Rabinovich: of experience. The variance begins to increase that
+Zinovi Rabinovich: So there is a sweet spot.
+Zinovi Rabinovich: Somewhere in the middle.
+Zinovi Rabinovich: Where the bias is reduced significantly, and variance still hasn't started to increase.
+Zinovi Rabinovich: So the depths of the bootstrapping.
+Zinovi Rabinovich: Is a pi per parameter the need to choose?
+Zinovi Rabinovich: According to your problem.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: So that's the Ectocritic.
+Zinovi Rabinovich: The second trick… went like this.
+Zinovi Rabinovich: That's all very wonderful.
+Zinovi Rabinovich: This is very wonderful.
+Zinovi Rabinovich: I have the estimate, and I have the bias, and using the difference between them, between the empirical estimate and the learned generalization estimate, I figure out which way my policy has to move.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: How about trying something maybe smarter?
+Zinovi Rabinovich: What's smarter?
+Zinovi Rabinovich: Well… I have the value function there.
+Zinovi Rabinovich: She's good.
+Zinovi Rabinovich: But instead of using experience, maybe I should use another generic estimate.
+Zinovi Rabinovich: because the estimate right now is basically trying to replace the Q function.
+Zinovi Rabinovich: So what if we don't, strictly speaking, replace it?
+Zinovi Rabinovich: But actually, train it.
+Zinovi Rabinovich: and keep track of the difference between Q.
+Zinovi Rabinovich: End of that.
+Zinovi Rabinovich: We'll call this advantage.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So again, this is a trick. We're going to track the difference between the Q function and the value function.
+Zinovi Rabinovich: Because that's what we are using. Active Critic uses the estimate of current experience.
+Zinovi Rabinovich: minus the baseline. The baseline is V,
+Zinovi Rabinovich: And the empirical estimate is approximation of Q.
+Zinovi Rabinovich: So let's directly look at this advantage.
+Zinovi Rabinovich: The advantage looks like this.
+Zinovi Rabinovich: If… The state is terminal.
+Zinovi Rabinovich: And the difference between them is basically the last reward that I see.
+Zinovi Rabinovich: Minus the value of the state.
+Zinovi Rabinovich: correct.
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: If it's not…
+Zinovi Rabinovich: Then I have RT plus gamma V of the next state, minus the value of the current state.
+Zinovi Rabinovich: But if that's the case.
+Zinovi Rabinovich: this V and this V is the same thing.
+Zinovi Rabinovich: It's my estimate of the value.
+Zinovi Rabinovich: Correct?
+Zinovi Rabinovich: Only states are different.
+Zinovi Rabinovich: States that I started from.
+Zinovi Rabinovich: in the state into which I have arrived.
+Zinovi Rabinovich: So, the entire advantage
+Zinovi Rabinovich: That thing over there that I said we want a generic estimate for the pair and the V, we use the advantage.
+Zinovi Rabinovich: And he came back.
+Zinovi Rabinovich: to the same original estimate of value and the reality check experience.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: And we can do the same trick as we used before.
+Zinovi Rabinovich: Reducing bias?
+Zinovi Rabinovich: And instead of a one-step reality check.
+Zinovi Rabinovich: Make several steps into the episode, and then estimate.
+Zinovi Rabinovich: Now you're with me!
+Zinovi Rabinovich: It looks like this.
+Zinovi Rabinovich: Final.
+Zinovi Rabinovich: Timestep?
+Zinovi Rabinovich: I run.
+Zinovi Rabinovich: Observe current state, sample action from the policy, apply action A, observe reward in next state.
+Zinovi Rabinovich: If it's terminal, advantage, critic target.
+Zinovi Rabinovich: again, critic talking I need because I need to learn the V function.
+Zinovi Rabinovich: and the advantage I need to calculate the gradient of the policy.
+Zinovi Rabinovich: Else, recalculate the advantage in the credit target.
+Zinovi Rabinovich: After loss!
+Zinovi Rabinovich: minus the advantage times log.
+Zinovi Rabinovich: Fruity Floss, No surprise.
+Zinovi Rabinovich: Object parameters phi, object parameter theta, for the… Thanks.
+Zinovi Rabinovich: Now notice the change.
+Zinovi Rabinovich: Notice the change that has occurred.
+Zinovi Rabinovich: in reinforce. We had to run through the entire episode.
+Zinovi Rabinovich: Through the entire episode, To get an estimate, To update the policy.
+Zinovi Rabinovich: And here, as the old… as the episode proceeds, we update On every single step.
+Zinovi Rabinovich: We have the deposit.
+Zinovi Rabinovich: See the power now?
+Zinovi Rabinovich: All right? But we had to work hard to get here.
+Zinovi Rabinovich: Are we okay with this?
+Zinovi Rabinovich: Again, we started from the expression, and we roll it back, like, 20 slides, probably.
+Zinovi Rabinovich: We started from this expression.
+Zinovi Rabinovich: Here.
+Zinovi Rabinovich: This is a relationship.
+Zinovi Rabinovich: between expected return From using a particular policy.
+Zinovi Rabinovich: The gradient of that expected return.
+Zinovi Rabinovich: And the gradient of the policy network.
+Zinovi Rabinovich: This is a relationship, that's what we do, and then we push it back.
+Zinovi Rabinovich: Now, to get this gradient, we need to calculate this.
+Zinovi Rabinovich: So the first thing we did, we said, great, this is an expectation of this.
+Zinovi Rabinovich: So we cheat a little bit, and we replace this by just empirical average.
+Zinovi Rabinovich: On average, What do we have?
+Zinovi Rabinovich: Fine! Let's run through this! Let's actually experience the game!
+Zinovi Rabinovich: And once we experience the game, we can. We can replace this theoretical average.
+Zinovi Rabinovich: Theoretical expectation with a practical average.
+Zinovi Rabinovich: So we got here.
+Zinovi Rabinovich: This is practical everything.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: That is the policy.
+Zinovi Rabinovich: Derivative of this… Derivative of that… We're back in the game.
+Zinovi Rabinovich: But then we said, This is very nice.
+Zinovi Rabinovich: But every episode is just one episode.
+Zinovi Rabinovich: And it… Tears me here and there, not good.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: There isn't any switch. Thank you for this.
+Zinovi Rabinovich: And for some reason, the only thing that… never mind.
+Zinovi Rabinovich: What's the expression?
+Zinovi Rabinovich: sometimes… sometimes life… life gives you lemons, and you'll make lemonade. But there is a slightly different expression that sometimes it's just, onions, and sometimes it's really…
+Zinovi Rabinovich: depressing.
+Zinovi Rabinovich: So, alright, sometimes… I'm familiar with too many countries at the same time.
+Zinovi Rabinovich: So, sometimes it's only, and sometimes it's really depressing.
+Zinovi Rabinovich: Alright? There's great variance in between.
+Zinovi Rabinovich: So we're going to stabilize this. So we introduce a baseline.
+Zinovi Rabinovich: avoidance.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So we introduced the baseline, and the baseline was this fantastic value. V.
+Zinovi Rabinovich: here.
+Zinovi Rabinovich: Same thing!
+Zinovi Rabinovich: Assuming that we have this V.
+Zinovi Rabinovich: So we had to learn this week.
+Zinovi Rabinovich: And we learned this V exactly the same way as we learned the Q in the past. From our experiences.
+Zinovi Rabinovich: Make one step, Bellman update.
+Zinovi Rabinovich: That's your target. Correct your network to match.
+Zinovi Rabinovich: Nothing fancy.
+Zinovi Rabinovich: And then we noted… We proved that it's okay to do this.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And this is the update of the estimate.
+Zinovi Rabinovich: Same.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Same one.
+Zinovi Rabinovich: Correct with Theta, you're done.
+Zinovi Rabinovich: And then we said, actually, you need slightly deeper
+Zinovi Rabinovich: run of the algorithm to figure out that it's a stable estimate. It's a stable target, fine.
+Zinovi Rabinovich: Figured it out, small details.
+Zinovi Rabinovich: And then we said, great. So if we look back and we say that we have this empirical expression with Q in the middle, and we subtract
+Zinovi Rabinovich: and we subtract The value as the baseline.
+Zinovi Rabinovich: That's what we're actually relying on, right?
+Zinovi Rabinovich: Do I have a formula? I don't have a formula here.
+Zinovi Rabinovich: I don't have a formula here, so I'll go back here.
+Zinovi Rabinovich: I'll go back here.
+Zinovi Rabinovich: So, if you look at this…
+Zinovi Rabinovich: B is a value.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So the difference between Q and the baseline, which is value is exactly what we just called advantage.
+Zinovi Rabinovich: So, this whole thing… is the advantage of S… And A.
+Zinovi Rabinovich: So instead of learning the value and plugging it into this expression, let us directly learn the advantage.
+Zinovi Rabinovich: And that's what we did here.
+Zinovi Rabinovich: We reformulated how advantage changes over time.
+Zinovi Rabinovich: And we're learning directly. Okay.
+Zinovi Rabinovich: Not directly. We learn V, and then calculate advantage out of it, but it's the same thing.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: And we got A to C.
+Zinovi Rabinovich: advantage, actor, critic, aac, a to C.
+Zinovi Rabinovich: Actor critic?
+Zinovi Rabinovich: I have the network, the V network as it was.
+Zinovi Rabinovich: the policy network as it was. I learned them separately.
+Zinovi Rabinovich: and disregard everything else. And then I say, actually, I shouldn't do this.
+Zinovi Rabinovich: There is much gentler and deeper connection between them, the connection through the advantage.
+Zinovi Rabinovich: And that's how I get this outreach.
+Zinovi Rabinovich: Where instead of running through the entire episode before I can learn anything.
+Zinovi Rabinovich: I managed to learn on every single step what I need to do.
+Zinovi Rabinovich: And that's boost dramatically my data efficiency.
+Zinovi Rabinovich: All right? Previously, I had to run an entire episode before I could figure out one single gradient.
+Zinovi Rabinovich: an update.
+Zinovi Rabinovich: My policy and my estimate of V.
+Zinovi Rabinovich: Now I don't have to.
+Zinovi Rabinovich: On every single step, I can update my estimate, so I'm much, much, much more efficient.
+Zinovi Rabinovich: But not in terms of time.
+Zinovi Rabinovich: Did they start at 10?
+Zinovi Rabinovich: As if. All right.
+Zinovi Rabinovich: So, one last thing, 5 minutes, and that will be that for today, I think.
+Zinovi Rabinovich: So this one goes fantastic.
+Zinovi Rabinovich: That's the… A to C. Brilliant offers!
+Zinovi Rabinovich: Fantastic. Very good.
+Zinovi Rabinovich: But… Problem is this.
+Zinovi Rabinovich: If I just grab… This loss… and I calculate the gradients.
+Zinovi Rabinovich: If this value any good or any significant.
+Zinovi Rabinovich: I actually found surprise, and I found one single action that suddenly performed dramatically well.
+Zinovi Rabinovich: The gradient suddenly shoots up.
+Zinovi Rabinovich: And the change in my policy is absolutely dramatic.
+Zinovi Rabinovich: I want to slow it down.
+Zinovi Rabinovich: I want to slow down.
+Zinovi Rabinovich: So I slow it down, By changing the loss function. We call it proximal policy optimization.
+Zinovi Rabinovich: Instead of using the original loss, I'm saying, you know what?
+Zinovi Rabinovich: Take the advantage that you had.
+Zinovi Rabinovich: And maybe scale it a little bit.
+Zinovi Rabinovich: But if it's still not enough, Clip it.
+Zinovi Rabinovich: Clip it.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: I'm flipping it, To some plus minus epsilon.
+Zinovi Rabinovich: around… Confidence area.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So I clip it.
+Zinovi Rabinovich: Can I do a min?
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: This basically comes from the policy.
+Zinovi Rabinovich: And if policy changes too much, I put it.
+Zinovi Rabinovich: Yeah. What do you mean when you say clever?
+Zinovi Rabinovich: If I have 17, No, same direction, just… Not too far.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So it's like an early stopping stop. Sorry? The early stopping in machine learning. No, it's not early stopping. It's basically I'm clicking the gradient.
+Zinovi Rabinovich: You're just stopping the… I'm not stopping it, I'm reducing the speed of motion in that direction.
+Zinovi Rabinovich: Having a say. Yeah, it's like a ceiling on the update. So I want to change my policy.
+Zinovi Rabinovich: And I'm saying, great, tell me how to change my policy.
+Zinovi Rabinovich: But if the change in my policy is too big, I'm saying,
+Zinovi Rabinovich: I don't want to change my policy too much.
+Zinovi Rabinovich: So we'll change it exactly the way that you propose. Just not too far.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So that's the trick. This is obviously not the right loss function.
+Zinovi Rabinovich: I'm no longer calculating proper, thing, but I'm kinda still following the right direction.
+Zinovi Rabinovich: Now, what on earth is this road?
+Zinovi Rabinovich: This row is important sampling.
+Zinovi Rabinovich: the policy itself, and time. Beta represents the behavior policy followed to select action.
+Zinovi Rabinovich: in that state. So I started from something right?
+Zinovi Rabinovich: and I take the ratio between general policy that I'm shifting
+Zinovi Rabinovich: and what I have actually done right now.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: General function that I change, that's the pi, and the baseline is the policy that I haven't used right now.
+Zinovi Rabinovich: to obtain Vigorati.
+Zinovi Rabinovich: right? So if the new policy that you would like to suggest to me is trying to stray too far away.
+Zinovi Rabinovich: From the policy that I used to generate that example for you.
+Zinovi Rabinovich: This road will go up and get about 1.
+Zinovi Rabinovich: Alright? Or, below 1.
+Zinovi Rabinovich: Because I'm trying to urgently reduce this particular combination of state and action.
+Zinovi Rabinovich: So if it's too far above 1, too far below 1, I'm clipping it.
+Zinovi Rabinovich: Between 1 minus epsilon and 1 plus epsilon.
+Zinovi Rabinovich: And don't… don't get in too far away.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: Gradient is still the gradient, the advantage is still the advantage, I'm choosing the correct direction of travel.
+Zinovi Rabinovich: But if it demands of me to change the strategy from what I'm using right now, too far away.
+Zinovi Rabinovich: I'm saying no.
+Zinovi Rabinovich: You can get this change, but within this small box.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: Uses multiple things to correct for differences in data distribution, and measure the divergence between them.
+Zinovi Rabinovich: So if something strange occurred.
+Zinovi Rabinovich: I'm disregarding, and if it demands a large change, then it's not. And this is PPO.
+Zinovi Rabinovich: The magical, super magical algorithm PPO. Learn it, study it.
+Zinovi Rabinovich: There's like 29 or so different hyperparameters inside this algorithm. But if you choose them right.
+Zinovi Rabinovich: It's magical.
+Zinovi Rabinovich: Right? And it's to-go solution for everything.
+Zinovi Rabinovich: Reinforce?
+Zinovi Rabinovich: A to C.
+Zinovi Rabinovich: PPO.
+Zinovi Rabinovich: Presuming you managed to figure out the hyperparameters.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: So this is… it's seemingly the first line of defense, if you want to solve something, but it has, depending on the point of view, between 30 and 26, or 29 different elements to tune.
+Zinovi Rabinovich: Unpleasant. But if you find it, it works.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Agency?
+Zinovi Rabinovich: Slightly less.
+Zinovi Rabinovich: But it's a workhorse.
+Zinovi Rabinovich: It basically goes, yeah, I have, what, 3, 4, 5 parameters?
+Zinovi Rabinovich: Very easy to choose.
+Zinovi Rabinovich: I'm not going to give you the highest performance ever.
+Zinovi Rabinovich: or get there as fast as possible. But you don't have to worry about it.
+Zinovi Rabinovich: So when you try something, Quick and dirty results?
+Zinovi Rabinovich: Even reinforce will do.
+Zinovi Rabinovich: Slightly more refined A to C. You still need to tune a few things.
+Zinovi Rabinovich: Right? The depth of, of Bootstrap and everything else, and then PPO.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Continuous action, continuous space, whichever you choose.
+Zinovi Rabinovich: Works like magic.
+Zinovi Rabinovich: Next time, we'll cover the principles of concurrent training, and finally move to the multi-agent stuff.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: Thank you very much for your patience.
+Zinovi Rabinovich: And if you're still lost in the math.
+Zinovi Rabinovich: Try to figure it out, and bring me questions.
+Zinovi Rabinovich: Let's put it this way. If you don't get any, then you don't get any.

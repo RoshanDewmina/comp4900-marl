@@ -1,0 +1,951 @@
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: But I think we're somewhere here-ish?
+Zinovi Rabinovich: Done this?
+Zinovi Rabinovich: Done this? Yes.
+Zinovi Rabinovich: I'm sorry to say, but it was… yes. Okay.
+Zinovi Rabinovich: I've done this, yes, of course.
+Zinovi Rabinovich: So, the abbreviation on top…
+Zinovi Rabinovich: It's a joint action learning with
+Zinovi Rabinovich: agent modeling, right? So, a good question was that, why is it joint action learning if I'm doing everything
+Zinovi Rabinovich: kind of on my own, right? So, it's my evaluation, and it's my action, and I just do that one, and learning is kind of individual here. Why is it joint?
+Zinovi Rabinovich: Anyone?
+Zinovi Rabinovich: Why is it joint learning? Why is it joint action learning?
+Zinovi Rabinovich: Yay! Because you're trying to keep track of the agent model's Pyth.
+Zinovi Rabinovich: Well, but they are also individual, right?
+Zinovi Rabinovich: Yes, still.
+Zinovi Rabinovich: Right? So, adding…
+Zinovi Rabinovich: The point is, I'm trying to keep all these… track of all these models. I need access to joint actions that have been done.
+Zinovi Rabinovich: So… You're kinda right.
+Zinovi Rabinovich: Okay? So because I need access to what everyone has done, This is Joint Action Model.
+Zinovi Rabinovich: I need that statistic. When, who did what, at every given point in time.
+Zinovi Rabinovich: So I have excess Do these observed joint action?
+Zinovi Rabinovich: So the moment I observe joint action, I have access to it, it's a joint action learning.
+Zinovi Rabinovich: It's often a requirement of what do I know, rather than what do I use.
+Zinovi Rabinovich: I might not use it, but I still have access to it.
+Zinovi Rabinovich: And I rely on the fact that I know it, and I can work with it. So it's a joint action learning.
+Zinovi Rabinovich: So everything is very individual. It's my evaluation, it's my individual learning with my action, everything else, and even the models that I use are quite individualistic.
+Zinovi Rabinovich: What that agent is doing, given the state.
+Zinovi Rabinovich: Nothing funky, but because I observed the joint action, it's still joint action learning.
+Zinovi Rabinovich: Alright, so we said that it's mildly better.
+Zinovi Rabinovich: So, when you see this, when you see the difference between independent learning and the,
+Zinovi Rabinovich: the joint entry learning model. You see that it's slightly better.
+Zinovi Rabinovich: But once you plot the shaded areas, which is the… Variability in performance.
+Zinovi Rabinovich: You see that this is statistically insignificant.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: vanishingly, but again, It is for this small little problem.
+Zinovi Rabinovich: Try something bigger, it will aggregate and be much, much better.
+Zinovi Rabinovich: Right, so this is where we stopped.
+Zinovi Rabinovich: Last time?
+Zinovi Rabinovich: So the idea was, In this algorithm, I'm… Tracking the policy, Of the other agents.
+Zinovi Rabinovich: And I'm figuring out what to do.
+Zinovi Rabinovich: But noticeably, I'm not actually figuring out what to do at any given time. Rather, I'm figuring out the evaluation of everything that I might do.
+Zinovi Rabinovich: In every single point.
+Zinovi Rabinovich: And then, based on that evaluation, I select my action.
+Zinovi Rabinovich: So this is slightly a roundabout way to go about it.
+Zinovi Rabinovich: Right? I value something, and then based on that value, I do stuff.
+Zinovi Rabinovich: Well, how about not doing this?
+Zinovi Rabinovich: How about doing the other way around?
+Zinovi Rabinovich: If we try to do something, and evaluate whether it's good or bad, and whether we can improve it.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: So, in comes the class of algorithms That's called policy-based.
+Zinovi Rabinovich: The idea of policy-based I'm not deriving the value of every action in every state.
+Zinovi Rabinovich: And then I derive from that the policy. I go the other way around. I have a representation for the policy, and I'm trying to figure out whether this policy can be improved in any way.
+Zinovi Rabinovich: I might still end up with calculating the Q function.
+Zinovi Rabinovich: But it will be an assistant function to figure out whether I can improve, rather than core of my knowledge.
+Zinovi Rabinovich: From which I derive everything else.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So we've seen this.
+Zinovi Rabinovich: There is an important limitation, with the response function.
+Zinovi Rabinovich: A, they cannot represent probabilistic equilibria, fictitious play is unable to represent uniform random. There's kind of difficulties here where you evaluate stuff and you derive the policy, it's not…
+Zinovi Rabinovich: It's not clean, it's not funky, you can do the best action, but the mixtures are completely unclear.
+Zinovi Rabinovich: So we really, really need to go into the policy base and figure out if we can define a policy in such a way that we can tweak it a little bit.
+Zinovi Rabinovich: and improve.
+Zinovi Rabinovich: So the most obvious way is to think, well, I have a choice of actions, and for every action, I assign a probability that I will do that action.
+Zinovi Rabinovich: And these probabilities become the parameters of the policy.
+Zinovi Rabinovich: Right? Not necessarily the case. We can do other parameterization, but the key point is, I can have an expression that tells me I have a set of parameters, out of this set of parameters, I produce the policy.
+Zinovi Rabinovich: And I begin to tweak these parameters until I get better and better and better post.
+Zinovi Rabinovich: So we use parameterized policies, preferably differentiable, so I can incrementally change the policy, and then we use something like gradient ascent or descent to optimize these parameters. Yes. So, when we're talking about the fictitious play in JLAM,
+Zinovi Rabinovich: algorithms, these are deterministic, and that's the problem.
+Zinovi Rabinovich: It's not the problem that they're deterministic, they don't speak directly about the policy.
+Zinovi Rabinovich: Right, so, so what we're saying, we're gonna, we're gonna take the optimal action, there's no chance that we can… Right? I'm doing our maximum. Yeah. So, so in…
+Zinovi Rabinovich: if that's how the algorithm works, how is it that we were talking about, like, the rock, paper, scissors algorithm settling on, like, the 0. Because we discussed a variety of, convergence.
+Zinovi Rabinovich: Validations. It does not have to converge in action.
+Zinovi Rabinovich: It might convert in frequency off.
+Zinovi Rabinovich: So if I look how frequently a particular action is used, that thing converges to an equilibrium, right? But that wasn't fictitious play, specifically. Fictitious play by itself said, I'm always choosing the best action.
+Zinovi Rabinovich: But if I track the record of what I did, it's something different.
+Zinovi Rabinovich: The empirical distributions of agents' action converges, then.
+Zinovi Rabinovich: Empirical distribution means when I have a history of what I have done.
+Zinovi Rabinovich: And I'm looking how frequently different actions appeared. So that won the empirical distribution, so it converged
+Zinovi Rabinovich: Any specific action at any point of the game is discrete.
+Zinovi Rabinovich: And not just discrete, it's the best response, always. I'm not tossing any coins, nothing of the sort.
+Zinovi Rabinovich: I'm always selecting just one specific action.
+Zinovi Rabinovich: So that was… the trick.
+Zinovi Rabinovich: The question understood, the answers as well.
+Zinovi Rabinovich: Any corrections?
+Zinovi Rabinovich: No, okay, good.
+Zinovi Rabinovich: So that was the issue.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: We cannot directly represent policies that are toss a coin. There's no… there's no way to do it.
+Zinovi Rabinovich: We can impose it, but it will be a different… a different story. So policy-based learning is the other way around. I create a policy, formulate the policy, and then try to improve it.
+Zinovi Rabinovich: Gradier descent, Well, let's think about this.
+Zinovi Rabinovich: Right, so, formal norm game.
+Zinovi Rabinovich: One reward matrix, the other reward matrix, All very good.
+Zinovi Rabinovich: And then I have policies. The policy, just as I said, we can directly say what is the probability that I will select one action over the other.
+Zinovi Rabinovich: So I have two actions here, right? Row, row player, column player.
+Zinovi Rabinovich: That's why they are R and the C.
+Zinovi Rabinovich: So one selects the row, the other selects the column, that's the outcome, normal form gain.
+Zinovi Rabinovich: just to action, which row, which column, so I have parameters.
+Zinovi Rabinovich: The policy of the first player is parametrized by one number, Alpha.
+Zinovi Rabinovich: First action, they choose the probability alpha, the other with 1 minus alpha. Same thing for the second play.
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: These parameters is between 0 and 1.
+Zinovi Rabinovich: Probabilities, sum up to 1, everything is nice. It's a coin toss.
+Zinovi Rabinovich: biased coin.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: Now I figure something scary.
+Zinovi Rabinovich: Do I have the expression for it, or did they leave it out?
+Zinovi Rabinovich: Hmm, okay.
+Zinovi Rabinovich: So, what I can do… and you don't see it… I can…
+Zinovi Rabinovich: take these actions, take these policies, and I can calculate what is the expected utility value as a function of alpha and beta.
+Zinovi Rabinovich: You okay with this?
+Zinovi Rabinovich: So what would be the expected utility for these players?
+Zinovi Rabinovich: R11 will be played with probability alpha-beta, so it's alpha times beta times R11.
+Zinovi Rabinovich: R12 will appear with probability.
+Zinovi Rabinovich: Alpha and 1 minus beta.
+Zinovi Rabinovich: And so on and so forth. So I can run down this very nice equation for the utility that I receive, given these probabilities.
+Zinovi Rabinovich: I will denote this probability by… this nice…
+Zinovi Rabinovich: View function. That's the expected probability given, the expected utility given alpha and beta.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: And now I'm looking at this and I'm thinking, right, how do I update this?
+Zinovi Rabinovich: Well, I look at my utility.
+Zinovi Rabinovich: And I figure out, wait a second, wait a second.
+Zinovi Rabinovich: How does it behave, depending on
+Zinovi Rabinovich: my probabilities of choosing a particular action. So I take a derivative of that with respect to the alpha.
+Zinovi Rabinovich: With the parameters of my policy.
+Zinovi Rabinovich: I have only one parameter, so it's derivative with respect to alpha.
+Zinovi Rabinovich: So I calculate that and say, great! So, depending on which way the derivative will tell me whether to keep growing with alpha or reduce alpha, I will update my alpha.
+Zinovi Rabinovich: That's a gradient. I'm trying to optimize the function following the gradient.
+Zinovi Rabinovich: Nothing surprises.
+Zinovi Rabinovich: Dead silence. How many of you have done, Newton Method?
+Zinovi Rabinovich: Yep.
+Zinovi Rabinovich: Bill?
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: So let's say I have a function.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And I'm saying, I need to find the optimal… the optimum of this function.
+Zinovi Rabinovich: I don't know.
+Zinovi Rabinovich: But I can get a guess.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: For this guess, I have this value of a function, So far, so good!
+Zinovi Rabinovich: So… Is it good, or can I do better?
+Zinovi Rabinovich: I don't know.
+Zinovi Rabinovich: How do I know? I can calculate the derivative of this function, Actually, differential, right?
+Zinovi Rabinovich: And see where it goes!
+Zinovi Rabinovich: At this point.
+Zinovi Rabinovich: And the derivative in this case will tell me that away.
+Zinovi Rabinovich: It's positive.
+Zinovi Rabinovich: So I take the derivative, it tells me, go up!
+Zinovi Rabinovich: And I move up!
+Zinovi Rabinovich: Gonna make another guess.
+Zinovi Rabinovich: And X1 is X0 plus some small coefficient, what do we call it? Tata, of course.
+Zinovi Rabinovich: Times the derivative.
+Zinovi Rabinovich: We see you, basically.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's not…
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So I ask for the derivative of the function, the function tells me which way it should grow, depending on the change in the parameter, and I change the parameter that way.
+Zinovi Rabinovich: And then, what's the next one.
+Zinovi Rabinovich: Budobag, I don't know, I calculated the derivative, Make a step.
+Zinovi Rabinovich: If I'm here, and I make a step that is too large, the derivative will flip, and I will try to go back.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's what it does. That's the whole thing there.
+Zinovi Rabinovich: The biggest trick is to choosing kappa there, small enough so I can travel gently along the slope of the function, instead of starting jumping from one end to the other.
+Zinovi Rabinovich: Right? That's the biggest trick in the whole optimization story.
+Zinovi Rabinovich: So this is what we do. This is exactly what we do. Every agent looks at the function.
+Zinovi Rabinovich: of its own!
+Zinovi Rabinovich: Utility.
+Zinovi Rabinovich: I parametrize the other players.
+Zinovi Rabinovich: I parameterized myself. If I know these parameters, I can figure out the derivative for the utility function, my own.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So I don't have to know what exactly they're doing, I just have to have parameters for their performance.
+Zinovi Rabinovich: I can figure out how I change.
+Zinovi Rabinovich: Given what I have right now. And the other players do the same.
+Zinovi Rabinovich: There's nothing weird here thus far except that derivative.
+Zinovi Rabinovich: Because that's what happens…
+Zinovi Rabinovich: That's what happens here.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Only I did not update directly parameters, I updated my evaluation.
+Zinovi Rabinovich: But a violation, I've did it the same way.
+Zinovi Rabinovich: Something told me which way I should go.
+Zinovi Rabinovich: I use small steps to update Which way I should go.
+Zinovi Rabinovich: Same principle.
+Zinovi Rabinovich: But instead of evaluating performance, I evaluate the policies, and I directly manipulate the policies.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So if you substitute the whole thing, it looks something like this.
+Zinovi Rabinovich: We can figure out the derivatives, substitute the numbers, You get this funky form, For the derivative.
+Zinovi Rabinovich: And then, you can do something interesting. You can think, right.
+Zinovi Rabinovich: So if the first agent uses that equation to update his policy, and the second agent uses the second equation to update his policy, overall, they begin this very weird dance with one another, very similar to what we had in fictitious play.
+Zinovi Rabinovich: Right? Very, very weird dance of one of their responses depending on the other.
+Zinovi Rabinovich: And we can actually write it down straightforward.
+Zinovi Rabinovich: That's one big equation for the entire system.
+Zinovi Rabinovich: Something like this.
+Zinovi Rabinovich: Right? I'm just putting together in a vector form
+Zinovi Rabinovich: these expressions and those expressions, and I'm putting them together.
+Zinovi Rabinovich: That's all.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: The mass is not that important, the principle is.
+Zinovi Rabinovich: So this slide looks scary because they're very formal, there's mass inside.
+Zinovi Rabinovich: Relax.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: All it tells me is that I know how to update
+Zinovi Rabinovich: What is the small change in my parameters, given the parameters that I have right now, and this update function?
+Zinovi Rabinovich: It's a nice thing you're updated. There's… there's nothing weird there.
+Zinovi Rabinovich: Okay? Fantastic. So the question begins, given the small deltas that I have, the small steps that I do.
+Zinovi Rabinovich: And this is how they…
+Zinovi Rabinovich: are calculated. So if I start aggregating all these steps, what kind of a picture do I have?
+Zinovi Rabinovich: That's a big question.
+Zinovi Rabinovich: And the picture that I have obviously depends on this…
+Zinovi Rabinovich: big mattress that I have here.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So the mathematics of this goes…
+Zinovi Rabinovich: like this. If I look at that matrix.
+Zinovi Rabinovich: And I try to figure out, I can basically try to draw all the small changes that I do. What do they do to me?
+Zinovi Rabinovich: So if my alpha and beta is here in the initial.
+Zinovi Rabinovich: And I calculate that small change. Where do the… where do I go?
+Zinovi Rabinovich: And it turns out that it just follows the particular path, the change in the system.
+Zinovi Rabinovich: Alright? That's what these images are.
+Zinovi Rabinovich: Again, this is not something that you have to know, because this comes from differential equations.
+Zinovi Rabinovich: Don't…
+Zinovi Rabinovich: It's just the whole study of differential equation tells us, you know, write it down, and then aggregate all the small changes, and make a picture of it.
+Zinovi Rabinovich: What does it look like?
+Zinovi Rabinovich: And the differential version says there's certain conditions where it looks like this, and it looks like this, and it looks like this.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And these pictures are basically telling you, well, this is very peculiar and weird.
+Zinovi Rabinovich: Because… This tells me what?
+Zinovi Rabinovich: I begin somewhere with some initial parameters, and then each one of the players begins to update their behavior over time, and they kind of slide over here.
+Zinovi Rabinovich: And they're basically running out of space to run anywhere.
+Zinovi Rabinovich: So this space of parameters is limited.
+Zinovi Rabinovich: I think it's tough here.
+Zinovi Rabinovich: Oh, very nice.
+Zinovi Rabinovich: Here, a very similar picture.
+Zinovi Rabinovich: We kind of get stuck in the boundaries and boundaries of the domain.
+Zinovi Rabinovich: The more interesting situation happens in this case.
+Zinovi Rabinovich: But they begin to travel in circles inside the ring.
+Zinovi Rabinovich: Chasing one another.
+Zinovi Rabinovich: Right? So fictitious play can be tricked.
+Zinovi Rabinovich: How'd you do this?
+Zinovi Rabinovich: Very, very bad.
+Zinovi Rabinovich: Right? So, this is okay.
+Zinovi Rabinovich: This is okay.
+Zinovi Rabinovich: This is… Right?
+Zinovi Rabinovich: So we can do these small updates, but we have to be very mindful that in a bigger system, we quite often can encounter these sites.
+Zinovi Rabinovich: And we need to do something about it.
+Zinovi Rabinovich: Any questions thus far?
+Zinovi Rabinovich: Again, ideologically.
+Zinovi Rabinovich: forget about differential equations. All they're telling you is that if I trace the small changes that every agent is doing, and I look at the parameters of everyone, then the parameters are changing along these lines.
+Zinovi Rabinovich: That's what all the equation's telling me.
+Zinovi Rabinovich: I just do system analysis.
+Zinovi Rabinovich: If every single agent, small, individual agent, looks at its behavior and says, I can improve it, Little bit…
+Zinovi Rabinovich: What happens overall? So these are the three possible images that can happen.
+Zinovi Rabinovich: Right? And the biggest, scariest wolf of all is this one.
+Zinovi Rabinovich: But they begin to change one relative to the other, and just chase one another in a consistent cycle.
+Zinovi Rabinovich: That's a big danger.
+Zinovi Rabinovich: This is fine, this is fine, 4 feet.
+Zinovi Rabinovich: But fine.
+Zinovi Rabinovich: You can definitely see that the final outcome, how they will play, depends on the starting point.
+Zinovi Rabinovich: If I start here… I did stop here. If I start here…
+Zinovi Rabinovich: So I have, kind of, the multitude of getting stuck points, depending where I start from.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Which kind of explains to you why most of the time in machine learning, you don't just run one experiment.
+Zinovi Rabinovich: You're on a tournament.
+Zinovi Rabinovich: And every… That's a randomization.
+Zinovi Rabinovich: Because we are trying to figure out, do we have any kind of dependency, or do we always kind of converge to the same spot?
+Zinovi Rabinovich: This is understood?
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: So these are the trajectories.
+Zinovi Rabinovich: And then… Surprise!
+Zinovi Rabinovich: If you follow the gradient, it does not converge in all cases.
+Zinovi Rabinovich: Case in point, the right image.
+Zinovi Rabinovich: And yes, it's very surprising, but this assess 2000.
+Zinovi Rabinovich: Not 2000 BC, where it's supposed to have been done.
+Zinovi Rabinovich: Right? 2,000.
+Zinovi Rabinovich: So we look at learning functions and say, well…
+Zinovi Rabinovich: If it does not converge, it does not converge in all cases, so it's not… it's not a perfect solution.
+Zinovi Rabinovich: And we just follow the grading, it's not a perfect solution, we need to do more. Okay.
+Zinovi Rabinovich: If it doesn't converge, Interestingly, we can still do something. We can track the average reward.
+Zinovi Rabinovich: Remember Ferticious play that kept tracking everything? Similar.
+Zinovi Rabinovich: So, the average reward during learning
+Zinovi Rabinovich: converges to expected reward of some mesh equilibrium. So you keep playing. You don't convert.
+Zinovi Rabinovich: But the average reward that you gain is the same has some Nash equilibrium.
+Zinovi Rabinovich: So you don't play Nash equilibrium. You don't even know where it is.
+Zinovi Rabinovich: But the result… It's pretty much that.
+Zinovi Rabinovich: Which is a very interesting observation.
+Zinovi Rabinovich: So, the average reward that you accumulate over time
+Zinovi Rabinovich: Right? Is the same that you would have obtained if you played Bishop League.
+Zinovi Rabinovich: You don't play an extra equilibrium, but the reward is the same.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: But if you're lucky, And if it's Gothenburg.
+Zinovi Rabinovich: Then it actually converges to a joint policy that is an asshole.
+Zinovi Rabinovich: Small updates, 3 cases. If you don't converge, bummer.
+Zinovi Rabinovich: But if you don't converge, then the reward that you gain is as if you played Patrick Kaluba.
+Zinovi Rabinovich: And if it does converge, you have natural equilibrium.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So that's the fun part of it.
+Zinovi Rabinovich: So, in came the next paper, about 2 years later. Yep.
+Zinovi Rabinovich: Two years later.
+Zinovi Rabinovich: Mike Bowling and Manuela Veloso.
+Zinovi Rabinovich: Brilliant.
+Zinovi Rabinovich: And they said, Huh.
+Zinovi Rabinovich: Interesting.
+Zinovi Rabinovich: They went back… to the formula, And they said.
+Zinovi Rabinovich: Well, this kappa over there tells me how strongly do I believe in the improvement?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And they looked at this picture.
+Zinovi Rabinovich: And they said, wait, wait, wait, wait, wait a second.
+Zinovi Rabinovich: So… If I follow the gradient and begin to approach, The optimum.
+Zinovi Rabinovich: But if I overshoot it, I will have to go back.
+Zinovi Rabinovich: But if my step's too big.
+Zinovi Rabinovich: that I will keep overshooting it.
+Zinovi Rabinovich: Don't keep dancing around it, dancing around it, and dancing around it, and that's kind of the effect that we have.
+Zinovi Rabinovich: When we don't converge, that's why we cycle. We just keep overshooting stuff.
+Zinovi Rabinovich: So they sat down and said.
+Zinovi Rabinovich: We need something smart, because if you do a standard optimization here.
+Zinovi Rabinovich: You have the smarts of slowing down.
+Zinovi Rabinovich: If you are capable of recognizing that you're
+Zinovi Rabinovich: Right, and keep swapping back and forth, or maybe some other feature, that you can slow down to actually get to the point.
+Zinovi Rabinovich: In reinforcement learning, that's what we quite often have, we have this decay of the learning rate.
+Zinovi Rabinovich: And they said, well, let's do that, but slightly smarter.
+Zinovi Rabinovich: We will use not just one kappa, but two.
+Zinovi Rabinovich: And they called it called it wool.
+Zinovi Rabinovich: Win or learn fuss.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Wolf doggedly pursues Nash Equilibrium.
+Zinovi Rabinovich: I think that was the intention of the humor, but… But what does it mean?
+Zinovi Rabinovich: Losing or winning.
+Zinovi Rabinovich: Well… If I'm winning in some sense, and let's think of a zero-sum game.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: If my reward is negative, I'm losing the game.
+Zinovi Rabinovich: I want to find some solution, I want to find it quick.
+Zinovi Rabinovich: So, if my gradient tells me, go that way, go that way, with all intent, make a big step.
+Zinovi Rabinovich: But if you're already winning, Slow down.
+Zinovi Rabinovich: Because you might overshoot and give your opponent a chance.
+Zinovi Rabinovich: Right? So slow down. Use slow, small kappa.
+Zinovi Rabinovich: Small changes in your utility if you're already in a good situation.
+Zinovi Rabinovich: Both scopa are small, it's just that one is bigger than the other.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: That's nice. How would you… how do we… how do you… how do we define winning or losing?
+Zinovi Rabinovich: Well, it depends on the current expected reward.
+Zinovi Rabinovich: Compared to an actual equilibrium.
+Zinovi Rabinovich: Which is weird, and we'll solve it in a few seconds.
+Zinovi Rabinovich: But… I do this update.
+Zinovi Rabinovich: Right? I have kappa, but I also introduced additional coefficient, which is big and small, right?
+Zinovi Rabinovich: They're still… the finishes and small.
+Zinovi Rabinovich: But I'm using the following frame.
+Zinovi Rabinovich: If… the utility… that I have right now.
+Zinovi Rabinovich: is eager.
+Zinovi Rabinovich: The utility of an equilibrium policy
+Zinovi Rabinovich: expected utility that I have against my opponent when I play what I play.
+Zinovi Rabinovich: And it's bigger than the equilibrium!
+Zinovi Rabinovich: policy that I could trend against the same opponents, then
+Zinovi Rabinovich: Don't watch. Why would I play in equilibrium?
+Zinovi Rabinovich: Right? If I can do something better.
+Zinovi Rabinovich: It basically tells me… If I play the equilibrium.
+Zinovi Rabinovich: And the other player did not.
+Zinovi Rabinovich: it's an equilibrium action, right? If this is equilibrium as well, I cannot do any better.
+Zinovi Rabinovich: But I am doing better.
+Zinovi Rabinovich: Which means that my opponent He's not in equilibrium yet.
+Zinovi Rabinovich: Right? So I can exploit him a little bit.
+Zinovi Rabinovich: Slow down.
+Zinovi Rabinovich: Slow down.
+Zinovi Rabinovich: Slow down.
+Zinovi Rabinovich: But if that's not the case, go for it.
+Zinovi Rabinovich: You need to update as quick as possible.
+Zinovi Rabinovich: Question. How do we know this alpha E?
+Zinovi Rabinovich: With the equilibrium? Big, big question. We don't.
+Zinovi Rabinovich: We shouldn't.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: But that's initial learning. Okay. Right?
+Zinovi Rabinovich: Step by step.
+Zinovi Rabinovich: They go, if I win, which means I can identify the fact that my opponent is out of whack, out of equilibrium, and actually, I actually found a way to exploit him.
+Zinovi Rabinovich: Slow down!
+Zinovi Rabinovich: Enjoy!
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Hidden underscorey, slow down.
+Zinovi Rabinovich: So that you do not create too much noise in the system by changing quickly.
+Zinovi Rabinovich: reduce… The dynamics, right? The uncertainty of the system reduce it.
+Zinovi Rabinovich: We haven't worked for it.
+Zinovi Rabinovich: Let your opponent catch up.
+Zinovi Rabinovich: Essentially.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Fantastic!
+Zinovi Rabinovich: And alpha E is a policy from some Nash equilibrium.
+Zinovi Rabinovich: Question is, where does it come from?
+Zinovi Rabinovich: Magic, for now.
+Zinovi Rabinovich: And we'll get rid of the magic later on.
+Zinovi Rabinovich: So… Regularly, right, following the gradient might not converge.
+Zinovi Rabinovich: That's this… circular picture.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Now, what happens is that when you switch the kappa coefficient, You actually jump Row 1?
+Zinovi Rabinovich: Pass around the equilibrium to the other one.
+Zinovi Rabinovich: That's what it does. When you look at the analysis, that's what they did.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: And they said that there's… because there is discrepancy between L-min and Lmax.
+Zinovi Rabinovich: Right? They shrink the ellipses every time they switch, they shrink the ellipses.
+Zinovi Rabinovich: Over and over again.
+Zinovi Rabinovich: Alright? That's the trick.
+Zinovi Rabinovich: So, the wolf…
+Zinovi Rabinovich: IgA, you're still doing the… you're still following gradient, but you don't do this consistently with the same coefficient.
+Zinovi Rabinovich: And they showed that Wolfa GA guaranteed
+Zinovi Rabinovich: to learn Nash equilibrium in two-agent, two-action, normal form game. So, something very, very small.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: But it requires a piece of magic.
+Zinovi Rabinovich: If you know an equilibrium action, an equilibrium policy, that you can go there.
+Zinovi Rabinovich: Sounds familiar?
+Zinovi Rabinovich: Pulling yourself up all your bootstraps.
+Zinovi Rabinovich: Sorry?
+Zinovi Rabinovich: close. That's roughly where I'm going with this.
+Zinovi Rabinovich: But it's an island!
+Zinovi Rabinovich: That you cannot find unless you already know where it is.
+Zinovi Rabinovich: This sounds familiar?
+Zinovi Rabinovich: Too old for you, still?
+Zinovi Rabinovich: Oh, dear. What was it called? Pirates of the Caribbean?
+Zinovi Rabinovich: Remember? The Island of the Dead?
+Zinovi Rabinovich: Where they hid the treasure?
+Zinovi Rabinovich: And the compass… Cannot find it unless you know what it is.
+Zinovi Rabinovich: If I know what it is, if I know alpha, which is an equilibrium, I can find it.
+Zinovi Rabinovich: That's not… Science fiction.
+Zinovi Rabinovich: So let's do better!
+Zinovi Rabinovich: Wolf BHC, which is hill climbing.
+Zinovi Rabinovich: said, Right!
+Zinovi Rabinovich: Let me go back. Right.
+Zinovi Rabinovich: That's a great… that's… That's great. I have no idea what this is.
+Zinovi Rabinovich: But… I can play a different game.
+Zinovi Rabinovich: Well… Not in that sense, but I can think of it slightly differently.
+Zinovi Rabinovich: I can say, you know what?
+Zinovi Rabinovich: I don't white care?
+Zinovi Rabinovich: as long as I'm actually getting better.
+Zinovi Rabinovich: In some reliable sense.
+Zinovi Rabinovich: So instead of… Just looking at what it is
+Zinovi Rabinovich: that I could have relative to an unknown equilibrium.
+Zinovi Rabinovich: And again, this expression is the same U, just expressed differently.
+Zinovi Rabinovich: Right? I'm doing something else.
+Zinovi Rabinovich: I'm looking… And the average policy from the past.
+Zinovi Rabinovich: So I have some historical record of what I have done.
+Zinovi Rabinovich: Again, in terms of policy, Not action records, not valuations records.
+Zinovi Rabinovich: Policy.
+Zinovi Rabinovich: And I say, great. On average.
+Zinovi Rabinovich: I came from there, right? And I behaved in all kind of different variety of ways.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: I was very impatient and punched my neighbor, yeah, but that was in kindergarten, and we basically were sitting on potties, so that doesn't count.
+Zinovi Rabinovich: And then they slightly grow up and behave differently, so on average.
+Zinovi Rabinovich: Am I doing better or worse?
+Zinovi Rabinovich: Relatively to this historical library.
+Zinovi Rabinovich: So I take my historical leverage off behaviors.
+Zinovi Rabinovich: Not performance, not values, behavior.
+Zinovi Rabinovich: the average behaviors that I have done thus far And I'm saying… Can I do better?
+Zinovi Rabinovich: if I can.
+Zinovi Rabinovich: I learned, and learned fast.
+Zinovi Rabinovich: And if I don't, Why bother?
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So if I can do better, Significantly better, actually.
+Zinovi Rabinovich: Another threshold there that doesn't appear in here.
+Zinovi Rabinovich: So the winning and losing compares average reward of the current policy to the average policy of the past.
+Zinovi Rabinovich: On average, how did I behave?
+Zinovi Rabinovich: And then I learn fast, But learn slow.
+Zinovi Rabinovich: If I can do better, I keep learning.
+Zinovi Rabinovich: But Aphid… I'm… I'm kind of…
+Zinovi Rabinovich: stops here, I'm dithering around the optimum.
+Zinovi Rabinovich: Stop, stop jumping.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So I improved the function, and then I started… Slow down. You're already there.
+Zinovi Rabinovich: You're not running away from your average.
+Zinovi Rabinovich: You're dithering.
+Zinovi Rabinovich: Slow down.
+Zinovi Rabinovich: That's the logic.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: And this Wolf PHC begins to work.
+Zinovi Rabinovich: In general, from games.
+Zinovi Rabinovich: Again, because I don't have the equilibrium reference in any case.
+Zinovi Rabinovich: And I don't have to.
+Zinovi Rabinovich: Rock, paper, scissors?
+Zinovi Rabinovich: Same thing.
+Zinovi Rabinovich: Remember Fertisch's play, this was drawing these giant triangles?
+Zinovi Rabinovich: More and more and more, it was kind of very slowly.
+Zinovi Rabinovich: That's WolfPHC. It's actually quite quickly…
+Zinovi Rabinovich: It's getting to where it has to go. Still spirals a little bit.
+Zinovi Rabinovich: But it's fewer locations, and it's getting there faster.
+Zinovi Rabinovich: And it's getting better.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: We got the principle?
+Zinovi Rabinovich: Yeah, good.
+Zinovi Rabinovich: So, one interesting lesson… Comes from this idea.
+Zinovi Rabinovich: Give me a sec, don't read the slides, don't read the slides!
+Zinovi Rabinovich: When I determined winning and losing.
+Zinovi Rabinovich: I compared my current behavior to the average past.
+Zinovi Rabinovich: And I said, if I can do better, that's good.
+Zinovi Rabinovich: And if I don't, And I don't.
+Zinovi Rabinovich: And this is a very interesting principle that you know.
+Zinovi Rabinovich: When you look at your costs and you say.
+Zinovi Rabinovich: Yo, I could have done better.
+Zinovi Rabinovich: We call this regret.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, in comes the next idea, that goes…
+Zinovi Rabinovich: Heel climbing, that's fine, that's good.
+Zinovi Rabinovich: We can do something interesting.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: One very interesting idea, again, from game fear that comes into learning algorithms is no regret.
+Zinovi Rabinovich: The Nori grad goes… I look back… bless you… I look back at whatever… what… And whatever that…
+Zinovi Rabinovich: Apparently, I'm not very good looking back. I look back at whatever I have done.
+Zinovi Rabinovich: And I consider alternatives.
+Zinovi Rabinovich: to what I have done.
+Zinovi Rabinovich: Right? That's the idea. So no regret learning is the idea of looking back and re-evaluating your actions and doing something different.
+Zinovi Rabinovich: So there are two forms of regret. One regret is unconditional, and the other one is conditional regret.
+Zinovi Rabinovich: So, unconditional regret.
+Zinovi Rabinovich: looks back, and again, we are in a game situation. There are no states, no nothing, just a game.
+Zinovi Rabinovich: The regret looks back and says, I have experiences in the game.
+Zinovi Rabinovich: Variety of experiences, episodes.
+Zinovi Rabinovich: And in every single episode, I have the joint action that we have done.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Johnny went left, I went right, right, he got hit by the bus, I did not.
+Zinovi Rabinovich: what it is that I could have done better.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: I consider, I'm looking at my own reward matrix, so no external information, right? My own reward matrix, and I say, for every single thing that I have done in the past.
+Zinovi Rabinovich: Assuming that I'm the one to blame.
+Zinovi Rabinovich: what it is that I could have done differently.
+Zinovi Rabinovich: For the things to be planned.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: And I'm looking for one magical action.
+Zinovi Rabinovich: Again, we're talking matrix game, so I'm looking for roughly pure equilibrium, right? So I'm doing for one action, just one action.
+Zinovi Rabinovich: Out of all the interaction, what would have been the best thing to have adopted throughout the history?
+Zinovi Rabinovich: That could have been better.
+Zinovi Rabinovich: That's the regret.
+Zinovi Rabinovich: Regret for every single action.
+Zinovi Rabinovich: And this is interesting. When the regret is positive, it's actually bad.
+Zinovi Rabinovich: Because it means that he COULD have done something different.
+Zinovi Rabinovich: When the regret for an action is negative, it basically tells you,
+Zinovi Rabinovich: That's a good thing that you didn't do this!
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: the difference between what I could have done and what I did.
+Zinovi Rabinovich: That's a regret.
+Zinovi Rabinovich: Mathematics of human nature.
+Zinovi Rabinovich: And then I can start thinking, okay, so let me try this.
+Zinovi Rabinovich: And regret as regretted goes, You know what?
+Zinovi Rabinovich: Regrets are interesting. I might regret something, but I might regret something more than I regret everything else, and, you know…
+Zinovi Rabinovich: Let's not jump to conclusions.
+Zinovi Rabinovich: So instead of just Optimizing regret directly?
+Zinovi Rabinovich: I'm tossing a coin.
+Zinovi Rabinovich: And I'm talking a coin… a coin proportionately, To the regret.
+Zinovi Rabinovich: Higher the regret, more likely I am to try that action.
+Zinovi Rabinovich: Alright? If there are two different actions with similar regrets, I will have similar likelihood
+Zinovi Rabinovich: To choose one of them at the next step.
+Zinovi Rabinovich: Checks.
+Zinovi Rabinovich: Alright? Sounds familiar?
+Zinovi Rabinovich: I could have done this, I could have done that, but which one? I don't know.
+Zinovi Rabinovich: So I toss a coin.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Normalize regret.
+Zinovi Rabinovich: Done.
+Zinovi Rabinovich: Sounds good?
+Zinovi Rabinovich: By the way, Notice the surrounding.
+Zinovi Rabinovich: Again, the regret is negative, and you did good, basically, you don't regret anything, Regret is zero.
+Zinovi Rabinovich: So it goes, no regrets?
+Zinovi Rabinovich: High address.
+Zinovi Rabinovich: The conditional regret matching goes… let's be smart about it.
+Zinovi Rabinovich: I'm not looking for… one universal action.
+Zinovi Rabinovich: I'm using regret to see if I could replace a specific action.
+Zinovi Rabinovich: So that's a conditional regret.
+Zinovi Rabinovich: It's not that I'm looking for a universal solution to everything.
+Zinovi Rabinovich: Right? So there are questions? Hmm.
+Zinovi Rabinovich: Life coaches go, think of one thing in your life that you could have done differently.
+Zinovi Rabinovich: That's the unconditional regret.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: More detailed life coach will tell you, right, let's look at your habits, daily habits.
+Zinovi Rabinovich: And go through them and say, which one you can change by something else.
+Zinovi Rabinovich: Right? Cigarette after coffee?
+Zinovi Rabinovich: That one? Oh, coffee itself!
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So I end up, instead of a cigarette after coffee, I end up with tea and a minute of meditation.
+Zinovi Rabinovich: Right? But every single one of them Have been dealt differently.
+Zinovi Rabinovich: Alright? So I have a regret that looks at a specific action from the past.
+Zinovi Rabinovich: And I answered the question, how could I… how could I have replaced it?
+Zinovi Rabinovich: That's great. I'm fixing my speech.
+Zinovi Rabinovich: To go into explicit terms, in terms… instead of abbreviated explicit.
+Zinovi Rabinovich: Instead of saying what I could have done.
+Zinovi Rabinovich: I fixed myself to go, I could have that. Anyways… It's bizarre.
+Zinovi Rabinovich: So I'm looking at a specific thing that I have done in the past.
+Zinovi Rabinovich: And I'm trying to fix that one sentence.
+Zinovi Rabinovich: Right? So I'm looking at all episodes.
+Zinovi Rabinovich: Where I have done… AI prime.
+Zinovi Rabinovich: And I'm looking for a replacement.
+Zinovi Rabinovich: I'm checking whether I can replace it with specific AI.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: I used to have, every time I met up with my buddies, I used to have a beer.
+Zinovi Rabinovich: In all those episodes, when I went out with my buddies.
+Zinovi Rabinovich: The beer that has to be replaced with something else.
+Zinovi Rabinovich: Right? That's what I'm looking for. So that's a conditional regret.
+Zinovi Rabinovich: And again, Same idea.
+Zinovi Rabinovich: Policy?
+Zinovi Rabinovich: becomes conditional.
+Zinovi Rabinovich: Right? I update everything
+Zinovi Rabinovich: Where that action has been played.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: I'm changing that one.
+Zinovi Rabinovich: So the probability that I will play this action
+Zinovi Rabinovich: Is equal to me replacing something good.
+Zinovi Rabinovich: Versus everything else.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So, regret matching… match… regret matching has tremendous problems.
+Zinovi Rabinovich: It converges.
+Zinovi Rabinovich: It does not require any assumptions whatsoever about the essence of other players.
+Zinovi Rabinovich: Don't have to assume anything about it.
+Zinovi Rabinovich: It's blind!
+Zinovi Rabinovich: It's me, me, myself.
+Zinovi Rabinovich: So, empirical action distributions converge to unconditional regret converges.
+Zinovi Rabinovich: to correlated equilibrium and conditional regret to another version of correlated equilibrium. This is a coarse one, this is a refined one.
+Zinovi Rabinovich: Look at the definitions, you'll find it, doesn't matter. It converges to a kind of correlated equilibrium.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Regret matching has this fantastic idea that if you keep living and playing regret matching, the regret goes down to zero.
+Zinovi Rabinovich: Which is fantastic.
+Zinovi Rabinovich: Right? You keep living, and you look back, and you say, yeah, I've done something.
+Zinovi Rabinovich: And it was good.
+Zinovi Rabinovich: And right now, I don't regret doing anything that I'm doing.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: regrets, I had a few, but then too few to mention.
+Zinovi Rabinovich: Brings an ostrich.
+Zinovi Rabinovich: How many of you… I know that there's one person that's vocal about catching these references. How many of you are catching that?
+Zinovi Rabinovich: Yep.
+Zinovi Rabinovich: Good. Alright.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Unconditional regret matching for rock, paper, scissors.
+Zinovi Rabinovich: I know, all over the place.
+Zinovi Rabinovich: That's the actual, kind of, policy that it chooses.
+Zinovi Rabinovich: But if you look at the empirical distributions, Of long-term average.
+Zinovi Rabinovich: So every time I regret something, I keep doing this weird stuff.
+Zinovi Rabinovich: That's what regret does for you.
+Zinovi Rabinovich: Right? But if you look long-term average, It converges to equilibrium.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Let me tell you the difference.
+Zinovi Rabinovich: Daily trials, the daily trials that you experience.
+Zinovi Rabinovich: And then the long-term conclusions that you make for actual life.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: This explains to you why Devolve PHC was working very well.
+Zinovi Rabinovich: It was correcting Towards this long-term memory.
+Zinovi Rabinovich: And if it was doing better than the long-term average, it was improving, and if not, it was staying there.
+Zinovi Rabinovich: That's the explanation for Walt's PhD. Sarah Red mentioned. Yeah. But if we're guaranteed to have…
+Zinovi Rabinovich: At maximum zero regret, wouldn't we eventually stop changing our policy?
+Zinovi Rabinovich: Eventually, it's very long eventually.
+Zinovi Rabinovich: Right? And again, this is what you actually play.
+Zinovi Rabinovich: Regret is a horrible thing. It will keep dragging you to change things.
+Zinovi Rabinovich: pure regret?
+Zinovi Rabinovich: you'll keep changing things. Right. On the previous slide, we were saying that
+Zinovi Rabinovich: But there will be a conversion policy.
+Zinovi Rabinovich: Empirical Action Distribution, the average. Oh, the… what is this R… RIZ bar?
+Zinovi Rabinovich: The average regret will be at most zero.
+Zinovi Rabinovich: Or… These things.
+Zinovi Rabinovich: Again, So, you will notice that it normalizes red.
+Zinovi Rabinovich: Regret goes down.
+Zinovi Rabinovich: Regret goes down.
+Zinovi Rabinovich: But, like, dividing by a positive… Let me draw some numbers. Let me draw some numbers, all right? Let's say that I look at my regret, right, for different actions, and it initially goes 17, 25, 37, 5.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, I regret not taking this action. I a little bit less regret taking this one, a little less this one. This way, I almost do not regret taking.
+Zinovi Rabinovich: Alright? I keep playing. My regret goes down. It now goes, 7, 10, 17, 5.
+Zinovi Rabinovich: Keeps going down.
+Zinovi Rabinovich: It keeps going down, keeps going down, but it's…
+Zinovi Rabinovich: still disbalanced, and because I normalize.
+Zinovi Rabinovich: Right? And Z… Z is the, like… That's normalization factor.
+Zinovi Rabinovich: No, but what is this pi superscript Z? I thought it was, like, the generation, like, the number of times you've iterated the algorithm. You do.
+Zinovi Rabinovich: But again, this is based on… this stuff.
+Zinovi Rabinovich: It's proportional to normalized regret.
+Zinovi Rabinovich: Oh, because we're summing the number of… Yeah, yeah.
+Zinovi Rabinovich: So it's normalized regret. So normalized regret goes down, it gets closer and closer and closer to zero.
+Zinovi Rabinovich: But it's normalized.
+Zinovi Rabinovich: So I almost don't regret anything.
+Zinovi Rabinovich: But I almost don't regret it a little bit more than that action.
+Zinovi Rabinovich: Normalized, I will still prefer to switch.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: I'll look more carefully at it. It's a failure of perfectionism. This is a perfectionist scheme.
+Zinovi Rabinovich: It goes… I look at my regrets. They can be very tiny and small, but I normalize. I still want to do better.
+Zinovi Rabinovich: Persistently.
+Zinovi Rabinovich: So the regret goes down to zero. The exact values actually go down to zero. But there is some difference between the
+Zinovi Rabinovich: And because I normalize, Right? The rest can be…
+Zinovi Rabinovich: Again, drawing numbers, right? I can go from 17, 25, 37, and 5,
+Zinovi Rabinovich: To 0.17, 0.25, 0.37, and 0.05.
+Zinovi Rabinovich: Regret goes down.
+Zinovi Rabinovich: My policy? But those are still positive numbers, and the next slide is guaranteeing they're going to be negative or zero.
+Zinovi Rabinovich: again, they will go to zero. They converge to zero. Oh, but not in any finite time.
+Zinovi Rabinovich: For infinite episodes, the average regret will be at most zero.
+Zinovi Rabinovich: Right? That seems like a pretty weak claim, but okay, good for them. Duh!
+Zinovi Rabinovich: Everything is that way, right? We don't have patience.
+Zinovi Rabinovich: Mathematicians, the mathematical proof goes emerges!
+Zinovi Rabinovich: It goes to infinity, and that's it.
+Zinovi Rabinovich: Actually, they provide the rate of convergence. So this is the weakest claim we can come up with.
+Zinovi Rabinovich: Okay? They usually provide conversions.
+Zinovi Rabinovich: They say that the regret Grows or drops as a root of.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Average of gran are bounded by that stuff.
+Zinovi Rabinovich: Square root of Z.
+Zinovi Rabinovich: And so on and so forth.
+Zinovi Rabinovich: It's a bound.
+Zinovi Rabinovich: But it's… It can… it can have an additional thing.
+Zinovi Rabinovich: It can tell me how quickly I get there.
+Zinovi Rabinovich: Right? So it doesn't… I never reached zero.
+Zinovi Rabinovich: Right? But it drops really, really precipitously. So I can stop at some point and say, you know, it's enough.
+Zinovi Rabinovich: Right? This is the weakest result you can write out.
+Zinovi Rabinovich: Way down the line… into infinity, I'm guaranteed to have zero regret.
+Zinovi Rabinovich: Just in the urgent.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Great!
+Zinovi Rabinovich: Speaking of… The average unconditional regret, the average unconditional regret, Agent 1, Agent 2,
+Zinovi Rabinovich: You see that it begins to bubble here?
+Zinovi Rabinovich: And… expect.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So these are high-frequency changes. The frequency of changes begins to drop, and the magnitude of change begins to shuttle down.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's Eddie.
+Zinovi Rabinovich: You want to shallow it out completely?
+Zinovi Rabinovich: Change… oops, darn it. Change this cop-up. I have, I have, I have…
+Zinovi Rabinovich: Change this kappa.
+Zinovi Rabinovich: Create a schedule for Kappa.
+Zinovi Rabinovich: I don't think that's the same kappa. It's not the same kappa.
+Zinovi Rabinovich: But he can still do.
+Zinovi Rabinovich: There is enough parameters here to do it.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: You can, instead of… updating it directly?
+Zinovi Rabinovich: You can create… you can use…
+Zinovi Rabinovich: Yeah, the parameter is… I don't remember the name of this letter, but the squiggly N. Yep.
+Zinovi Rabinovich: So you can make a dependency on the normalization factor, how big parameters are overall, how big regrets are overall.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And instead of doing this directly, You can have a decay.
+Zinovi Rabinovich: You can take an average between this required update.
+Zinovi Rabinovich: And the past policies that you have, so you can slow it down.
+Zinovi Rabinovich: Use it as a kind of gradient change, rather than anything else.
+Zinovi Rabinovich: That's the idea.
+Zinovi Rabinovich: Disunderstood?
+Zinovi Rabinovich: Again, this is a change, but you can either take it as is.
+Zinovi Rabinovich: Or, you can take it as a variety of improvement.
+Zinovi Rabinovich: This is why Wolf worked, again, right?
+Zinovi Rabinovich: This is why Wolf worked.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: Timely, very timely. We're not getting to deep learning today. Well, maybe we do. Yes, we do. Fantastic.
+Zinovi Rabinovich: Any questions on this?
+Zinovi Rabinovich: So, value iteration, we've learned a few structures that you're going to pursue, right? The structures are…
+Zinovi Rabinovich: You have a joint option, Value algorithms.
+Zinovi Rabinovich: The key point is value iteration for stochastic games.
+Zinovi Rabinovich: Right? For every state, we created a game.
+Zinovi Rabinovich: And then we solved the game, plugged it in.
+Zinovi Rabinovich: Plugged in the solution, figured out the value for the state.
+Zinovi Rabinovich: updated.
+Zinovi Rabinovich: Different solution principles for the individual games in individual states, give you different algorithms. Use that as a structure.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Learning policies, again, parameterized policies, Change the policy directly!
+Zinovi Rabinovich: Don't go any round way about of calculating the value.
+Zinovi Rabinovich: And then, out of that, derive. Change the policy.
+Zinovi Rabinovich: If you have doubts about your policy, Evaluate the policy.
+Zinovi Rabinovich: Regret is one way to evaluate a policy.
+Zinovi Rabinovich: Right? Once you evaluated the policy based on regret or whatever it is, change the policy.
+Zinovi Rabinovich: Regret matching goes, forget the old policy entirely, Follow the regret.
+Zinovi Rabinovich: It's pretty much the same, follow the value.
+Zinovi Rabinovich: But you can combine.
+Zinovi Rabinovich: Take the old policy, And updated with an improvement.
+Zinovi Rabinovich: That's the structure. That's what Wolf PhD has done.
+Zinovi Rabinovich: It evaluated the policy, and if it was higher than expected, good.
+Zinovi Rabinovich: If not, slow down.
+Zinovi Rabinovich: This is the key structural features that you need to extract from this.
+Zinovi Rabinovich: Right? Non-specific algorithms, ideas.
+Zinovi Rabinovich: So, value iteration in a game.
+Zinovi Rabinovich: subjected to whatever definitions you want, you'll get different values. Learning policies by optimizing how the policy Parameters.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's a trick.
+Zinovi Rabinovich: And variety of notions of regret.
+Zinovi Rabinovich: Again, regret. I'm looking back at average performance, any other kind of performance, and I'm figuring out what different I could have done.
+Zinovi Rabinovich: So I evaluate my policy, And I changed my policy directly.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: We'll see a variety of these tricks
+Zinovi Rabinovich: Repeat it again and again and again. But that's the major one.
+Zinovi Rabinovich: Right? Evaluate.
+Zinovi Rabinovich: Calculate policy. Or, grab a policy, evaluate what you could have done better, update the policy.
+Zinovi Rabinovich: Value-based and policy-based algorithms.
+Zinovi Rabinovich: Two kinds.
+Zinovi Rabinovich: We'll see this again and again and again throughout the course.
+Zinovi Rabinovich: Now… We'll move to the next thing.
+Zinovi Rabinovich: In about 10 minutes.
+Zinovi Rabinovich: I will tell you about deep learning in 10 minutes.
+Zinovi Rabinovich: Sounds good!
+Zinovi Rabinovich: Okay, let's see.
+Zinovi Rabinovich: So…
+Zinovi Rabinovich: This one.
+Zinovi Rabinovich: So…
+Zinovi Rabinovich: I'll begin here.
+Zinovi Rabinovich: So if you look at this example, this is the game we're trying to solve. Actually, it's not even a game, because it's just one player.
+Zinovi Rabinovich: But, for the sake of argument.
+Zinovi Rabinovich: I'm trying to figure out what should, this little…
+Zinovi Rabinovich: It looks like a Roomba, but I'm not sure. This little agent needs to do to get from here to G.
+Zinovi Rabinovich: And I want him to learn how to do it.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: And I have this particular location and this particular location.
+Zinovi Rabinovich: If I'm learning straightforward, and I'm saying, this is state 1, state 2, state 3, state 4, 5, state 7, 8, 9, every cell is a different state.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: Every cell is a different state.
+Zinovi Rabinovich: when I learn, as we have seen, I'm updating the game in the state.
+Zinovi Rabinovich: And I will update the game in a state, and that state, I will solve better.
+Zinovi Rabinovich: But for two different states, S1 and S2.
+Zinovi Rabinovich: I will repeatedly formulate different games for them, solve them individually, track them individually, and do this for every single pair along this corridor.
+Zinovi Rabinovich: And the same thing about the upper corridor.
+Zinovi Rabinovich: But… What's the difference?
+Zinovi Rabinovich: What does it matter if I'm here or here?
+Zinovi Rabinovich: For that matter, what does it matter if I'm here or over here?
+Zinovi Rabinovich: Nothing's different!
+Zinovi Rabinovich: Behaviorally, I should go right.
+Zinovi Rabinovich: Same solution everywhere!
+Zinovi Rabinovich: So wouldn't it be nice
+Zinovi Rabinovich: Wouldn't it be nice if I could just say, look, I looked at the structure of your problem.
+Zinovi Rabinovich: And actually, when you create the game, or evaluation, or anything.
+Zinovi Rabinovich: For this state and for this state, they're exactly the same.
+Zinovi Rabinovich: I need something that will tell me There's no difference.
+Zinovi Rabinovich: And it's something to generalize.
+Zinovi Rabinovich: If I have a behavior for this particular state, and I looked at the next one, and I'm saying.
+Zinovi Rabinovich: I don't see a difference.
+Zinovi Rabinovich: It's the same one.
+Zinovi Rabinovich: That's what we're after.
+Zinovi Rabinovich: We're after the capability to generalize across different situations.
+Zinovi Rabinovich: So instead of being very, very refined and looking at every single state, we're looking… For something that generalizes.
+Zinovi Rabinovich: Finally enough, It comes from inability To do specialization.
+Zinovi Rabinovich: If I cannot… If I cannot differentiate between these states.
+Zinovi Rabinovich: I'm in a very, very good situation.
+Zinovi Rabinovich: We know these things, and you know these things, you just haven't noticed it. We know them as approximations.
+Zinovi Rabinovich: was an approximation?
+Zinovi Rabinovich: Very interesting.
+Zinovi Rabinovich: an approximation, I do see a difference, but…
+Zinovi Rabinovich: I cannot either have computational power, or time, or anything else to invent a new solution.
+Zinovi Rabinovich: So, I will use a solution that kind of fits, That's an approximation, right?
+Zinovi Rabinovich: That's what we're after.
+Zinovi Rabinovich: We're after approximation and generalization powers.
+Zinovi Rabinovich: We can use all algorithms. All algorithms are based on tables for every state and every action.
+Zinovi Rabinovich: Too big.
+Zinovi Rabinovich: We want to approximate. We want to squeeze it down into some tiny representation, as small as possible.
+Zinovi Rabinovich: So that we do not see the difference between S1 and S2, where there isn't any.
+Zinovi Rabinovich: We are looking for approximation approximate, Generalize.
+Zinovi Rabinovich: Same word, different meaning.
+Zinovi Rabinovich: So, a function approximation… Guess what? Barometerized!
+Zinovi Rabinovich: Remember policies? We inserted a whole bunch of parameters to express what it can do, same thing here.
+Zinovi Rabinovich: Very convenient.
+Zinovi Rabinovich: So we are looking for a particular function, That approximates another function.
+Zinovi Rabinovich: That other function can be very complicated, very difficult, we don't exactly know what it is, so we look to approximate it.
+Zinovi Rabinovich: We might have some measurements from that.
+Zinovi Rabinovich: And we're saying that we will do something that we can control, and approximate.
+Zinovi Rabinovich: That's why you use polynomials, for example.
+Zinovi Rabinovich: Right? I can have a ton of points, you know, all over the place.
+Zinovi Rabinovich: And I want to fit a function to it.
+Zinovi Rabinovich: There's a parameterized function. Polynomial is a parameterized function.
+Zinovi Rabinovich: I have coefficients for every degree.
+Zinovi Rabinovich: Right? A0, A1 times X, A2 times X squared, that's a polynomial. I'm looking for these coefficients.
+Zinovi Rabinovich: Same thing.
+Zinovi Rabinovich: I'm looking for parameters of some function.
+Zinovi Rabinovich: That it's kindly behaving like I want it to be behaving.
+Zinovi Rabinovich: One great thing, We can do features.
+Zinovi Rabinovich: We can do fixed features, okay? I can look at whatever situation I have, I can get a list of these features, and based on these features, I can figure out what is the
+Zinovi Rabinovich: function that… what is the… what is the expression of… of, whatever value that it can have, right?
+Zinovi Rabinovich: Remind you of anything?
+Zinovi Rabinovich: theta k times XK. If XK is X to the degree of k, it's a polynomial. Same thing.
+Zinovi Rabinovich: In polynomials, the features are these powers of X.
+Zinovi Rabinovich: Don't have to.
+Zinovi Rabinovich: So, this is a linear approximation based on features.
+Zinovi Rabinovich: Why is it linear? Because my parameters are playing a linear role.
+Zinovi Rabinovich: Features can be very complicated.
+Zinovi Rabinovich: This is why, finally as it sounds, that when I fit a polynomial, It's a linear…
+Zinovi Rabinovich: Approximation, because the only thing I'm tying with are the coefficients of the feature.
+Zinovi Rabinovich: And the coefficients are linear.
+Zinovi Rabinovich: So that's… A linear decomposition, right, according to the parameters.
+Zinovi Rabinovich: Fantastic!
+Zinovi Rabinovich: So I want to find these parameters to fix it.
+Zinovi Rabinovich: It's lenient parameters, not in the features.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, I have my value function for state S, Might be very complicated!
+Zinovi Rabinovich: Very difficult.
+Zinovi Rabinovich: And I'm looking for something that is much simpler… so much simpler to record, and much more concise.
+Zinovi Rabinovich: That'd be… And I optimize that approximation.
+Zinovi Rabinovich: That's what it looks like!
+Zinovi Rabinovich: Same dance, same dance we did here, same stuff.
+Zinovi Rabinovich: Great!
+Zinovi Rabinovich: Deep learning is all about function approximations.
+Zinovi Rabinovich: That's what it does.
+Zinovi Rabinovich: I approximate a function using what?
+Zinovi Rabinovich: Using a series of structured calculations.
+Zinovi Rabinovich: Just like in the polynomial.
+Zinovi Rabinovich: But instead of X square, I do something more complicated.
+Zinovi Rabinovich: That's it. That's the entire deep learning.
+Zinovi Rabinovich: There's nothing there.
+Zinovi Rabinovich: Neural networks, these constituent parts, Instead of using polynomial, use something different.
+Zinovi Rabinovich: We use a layered representation for a function.
+Zinovi Rabinovich: It's basically F1, and then composed with F2, and on top of it, F3, and so on and so forth. It's a slightly different structure, but the principle remains exactly the same.
+Zinovi Rabinovich: Input layer?
+Zinovi Rabinovich: neurons. Inside, I have another set of neurons.
+Zinovi Rabinovich: These are small functions that operate on these inputs and have parameters. That's the parameters of neural networks.
+Zinovi Rabinovich: And that's where they lay it.
+Zinovi Rabinovich: That's it.
+Zinovi Rabinovich: A neuron is a very simple thing.
+Zinovi Rabinovich: And neuron is a very simple thing.
+Zinovi Rabinovich: It has an activation function inside.
+Zinovi Rabinovich: It collects its inputs, does linear transformation, plus deactivation.
+Zinovi Rabinovich: So basically, I can prod it a little bit, a little bit more, until it activates.
+Zinovi Rabinovich: The activation functions, I usually… nonlinear.
+Zinovi Rabinovich: So if my inputs are strong enough, Then… I begin to respond.
+Zinovi Rabinovich: There are a variety of response functions.
+Zinovi Rabinovich: Right? That's a variety of response functions.
+Zinovi Rabinovich: Most famous and usable is ReLU. You will find it in every definition. Leaky ReLU is actually better.
+Zinovi Rabinovich: Sigmoid is smooth and nice, but it has a bound on degree of activation, so be careful with it.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: So we can use a vector notation to aggregate everything together, Just math.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Just milk.
+Zinovi Rabinovich: There's a theory behind it that goes that Jupy neural networks are actually universal function approximations, so you can stack sufficiently large number of them, or sufficiently wide, so many, many neurons at the same level.
+Zinovi Rabinovich: And you can approximate to any degree you want any kind of a function.
+Zinovi Rabinovich: Same thing you had with polynomials.
+Zinovi Rabinovich: Get a higher degree polynomial determined proximated function.
+Zinovi Rabinovich: If you're multidimensional, get a multivariate polynomial.
+Zinovi Rabinovich: You can approximate any function you want there!
+Zinovi Rabinovich: Same thing here.
+Zinovi Rabinovich: There's a balance between how deep neural network is, so how many layers of calculation you have, versus how wide it is, how many different neurons are in a layer, so the width versus the depth.
+Zinovi Rabinovich: For some problems, Get white, you're done.
+Zinovi Rabinovich: For some problems that are slightly sneakier, you're more likely to be successful if you get a deeper neural network.
+Zinovi Rabinovich: Narrower, but deeper.
+Zinovi Rabinovich: Alright? Again, depends on the problem.
+Zinovi Rabinovich: No magic bullet, they're still arguing about it.
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: Any questions thus far?
+Zinovi Rabinovich: Right? Great.
+Zinovi Rabinovich: So, I'll stop here.
+Zinovi Rabinovich: But that's basically all you need to know about neural networks.
+Zinovi Rabinovich: The next stage is, how do we train them?
+Zinovi Rabinovich: And the training of a neural network is nothing except finding the parameters that best fit the data.
+Zinovi Rabinovich: Neural network is just parameterized expression for a function, it's an approximation.
+Zinovi Rabinovich: All you need to do, it's funded.
+Zinovi Rabinovich: And then you look and say, wait a second, What did this?
+Zinovi Rabinovich: We went back, we had a policy with parameters to it, And we did what?
+Zinovi Rabinovich: Grabbing a cent!
+Zinovi Rabinovich: That's it!
+Zinovi Rabinovich: That's all deep neural networks are.
+Zinovi Rabinovich: In the training process, out of the data.
+Zinovi Rabinovich: We extract the gradient of improvement, And we step forward.
+Zinovi Rabinovich: There's a lot of great work done on how exactly to use this gradient in best possible way.
+Zinovi Rabinovich: But you don't even need to know how exactly it's done. You just need to have these tools. So we'll go over it next time.
+Zinovi Rabinovich: Right? Again, so you have the vocabulary, and you understand that sometimes you need to switch from one to another.
+Zinovi Rabinovich: But there is nothing in it except functional approximation.
+Zinovi Rabinovich: Whole big neural network.
+Zinovi Rabinovich: The art of neural networks is if you know something about your domain.
+Zinovi Rabinovich: You can translate it into the structural neural network.
+Zinovi Rabinovich: To get a better and faster approximation.
+Zinovi Rabinovich: Get fewer and more expressive parameters.
+Zinovi Rabinovich: And optimize them faster.
+Zinovi Rabinovich: Alright? That's the whole art.
+Zinovi Rabinovich: End of the day, today you have a lot of brute force.
+Zinovi Rabinovich: Right? LLMs? Brute force.
+Zinovi Rabinovich: they ended up…
+Zinovi Rabinovich: They ended up with a brute forcing at some point and said, no, we still need structure.
+Zinovi Rabinovich: Which is why Agentic AI came up.
+Zinovi Rabinovich: Because they ran out of brute force.
+Zinovi Rabinovich: Alright? So, end of the day, again, be smart, know your domain, study your domain, break it down, and be successful.
+Zinovi Rabinovich: Thank you very much. I'll see you on Wednesday.
+Zinovi Rabinovich: Thank you for any membership.

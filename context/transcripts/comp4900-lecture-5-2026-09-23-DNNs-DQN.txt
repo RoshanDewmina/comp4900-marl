@@ -1,0 +1,867 @@
+Zinovi Rabinovich: All right. Shall we begin, then? Thanks.
+Zinovi Rabinovich: Right. You understand that.
+Zinovi Rabinovich: University of Tree, thank you so.
+Zinovi Rabinovich: Have a good day.
+Zinovi Rabinovich: That was funny. But in any case, today we begin from WooClab.
+Zinovi Rabinovich: There's a new World Club, something, something, L4,
+Zinovi Rabinovich: Let's see if we can do this.
+Zinovi Rabinovich: So, yes, Assignment 1 is not year out.
+Zinovi Rabinovich: Because, I was trying to retune it.
+Zinovi Rabinovich: And apparently, libraries were not agreeing with me, or I wasn't agreeing with the libraries.
+Zinovi Rabinovich: So, if I cannot do it quickly, then why should I… Chuck it off on you.
+Zinovi Rabinovich: So, let me a little bit more dime to figure it out.
+Zinovi Rabinovich: It's brilliant. But one step… Inversions of 10 libraries at the same time can do.
+Zinovi Rabinovich: 15. We are more than 15.
+Zinovi Rabinovich: Surely we are more than 15.
+Zinovi Rabinovich: Better?
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: Let it be that.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: Question number one, and… Lost.
+Zinovi Rabinovich: Great check.
+Zinovi Rabinovich: Which of the following statements are nearly correct?
+Zinovi Rabinovich: They haven't been formulated.
+Zinovi Rabinovich: 100% correctly.
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: These are the votes.
+Zinovi Rabinovich: You have the answers.
+Zinovi Rabinovich: Okay, let's see.
+Zinovi Rabinovich: Right, so let's see what went wrong here.
+Zinovi Rabinovich: So, this is, nitpicky.
+Zinovi Rabinovich: Something like this will never appear in a quiz.
+Zinovi Rabinovich: Because you don't have any?
+Zinovi Rabinovich: Or an exam, because you don't have any.
+Zinovi Rabinovich: But when you look at a system, you need to understand what it does, and sometimes the difference is a very, very tiny.
+Zinovi Rabinovich: So we need to pay attention, right?
+Zinovi Rabinovich: So, number one, regret can never be negative, there's always something we did wrong in the past.
+Zinovi Rabinovich: I'm happy to say that two people
+Zinovi Rabinovich: Are living in this situation.
+Zinovi Rabinovich: Which is fantastic.
+Zinovi Rabinovich: But, yeah, regret can be negative.
+Zinovi Rabinovich: In the formula, we have written formula for the regret.
+Zinovi Rabinovich: It was the difference between what I could have got And what I did get.
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: So, if I did really, really well, then any alteration to it will actually damage Right?
+Zinovi Rabinovich: my reward, then I have negative regret.
+Zinovi Rabinovich: or rather… Close to zero.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So this is… Not true.
+Zinovi Rabinovich: Theoretically, by the formula, it can be regret, at least for one of the actions, especially if you have conditional.
+Zinovi Rabinovich: regret, right? So, for one of the actions, it may be negative, because it's bad, and you actually did quite well in the past.
+Zinovi Rabinovich: So it can be negative, but…
+Zinovi Rabinovich: Negative regret means that, again, I'm happy with what I have done in the past.
+Zinovi Rabinovich: So, I disregard these things when I choose my policy.
+Zinovi Rabinovich: Because regret matching or regret minimizing policy will tell me I need to look around and figure out those actions I should change.
+Zinovi Rabinovich: So those cha… those actions that are…
+Zinovi Rabinovich: Correct! I'm leaving alone. I'm not changing anything there.
+Zinovi Rabinovich: So I'm disregarding those positive regrets because I don't need to change my policy for them.
+Zinovi Rabinovich: I don't need to change my policy for those actions that I did wrong.
+Zinovi Rabinovich: That's why in the formula, for the regret, we had this regret in parentheses plus.
+Zinovi Rabinovich: Right? So this was, like, a rare unit. Everywhere that it's negative, it's set to zero, and otherwise, it grows.
+Zinovi Rabinovich: Thought this one is correct.
+Zinovi Rabinovich: Joint action learning means that the policy is centralized and will produce all actions for all agents at the same time.
+Zinovi Rabinovich: We actually covered this, we said, no.
+Zinovi Rabinovich: We had exactly this situation in joint action learning with agent modeling when we discussed this point precisely.
+Zinovi Rabinovich: Right? This was joint action modeling because they had access to the joint action, but the policies and everything else was individual.
+Zinovi Rabinovich: So this is… not correct.
+Zinovi Rabinovich: What kind of confused people is this number 4.
+Zinovi Rabinovich: Join policy learning means that every agent knows what others did. So far, so good.
+Zinovi Rabinovich: And has access to their action selection policy.
+Zinovi Rabinovich: No We can have access to a model Of their policy.
+Zinovi Rabinovich: That's what we actually figure out when we do agent modeling, right? We create a model of their behavior.
+Zinovi Rabinovich: But it doesn't mean that we actually have excess.
+Zinovi Rabinovich: To their action selection policy.
+Zinovi Rabinovich: Not necessarily.
+Zinovi Rabinovich: Again, that's why we did joint action learning with…
+Zinovi Rabinovich: Agent modeling. Because we don't know what they're doing, we need to capture that somehow and figure out what we do. So that's why this is incorrect.
+Zinovi Rabinovich: Any questions?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: No surprises?
+Zinovi Rabinovich: Once you see the correct answers, you say, damn.
+Zinovi Rabinovich: That's the one. Alright.
+Zinovi Rabinovich: Fantastic, so that's that.
+Zinovi Rabinovich: For this one.
+Zinovi Rabinovich: Great. Okay.
+Zinovi Rabinovich: So, thank you very much.
+Zinovi Rabinovich: So we kind of…
+Zinovi Rabinovich: schemed and dashed through the beginning of deep learning, and I'd like to kind of…
+Zinovi Rabinovich: go a few steps back, and I'm not going to go over this again, but I'd like to underline a few points. So when we started.
+Zinovi Rabinovich: Talking about this, Way, way up here, we said we can have this linear approximation with parameters and features.
+Zinovi Rabinovich: And we said this is how a polynomial looks like, because every term in a polynomial is a feature, and the coefficients of the polynomial are the parameters of the polynomial, which we would like to learn.
+Zinovi Rabinovich: So it's kind of a… Right? A linear approximation in terms of parameters, bless you.
+Zinovi Rabinovich: So, why don't we go with this?
+Zinovi Rabinovich: And actually, we did.
+Zinovi Rabinovich: For quite a few years, we figured out different features a priori, and we actually tried to automate the creation of these features, and then figure out the linear parameters.
+Zinovi Rabinovich: So, these algorithms are still out there, especially for discrete systems.
+Zinovi Rabinovich: Right? Relatively smallish.
+Zinovi Rabinovich: So why would we bother to go into deep learning?
+Zinovi Rabinovich: Which is quite troublesome.
+Zinovi Rabinovich: Well, it's a universal method.
+Zinovi Rabinovich: But polynomials are universal as well. So what's the point?
+Zinovi Rabinovich: The point is… Slightly later in these three points. It automatically learns feature representation of states.
+Zinovi Rabinovich: So it's not just the parameters that are there, the features themselves I can also learn.
+Zinovi Rabinovich: So I can reconfigure my neural network so that I have, first of all, the features, and then I recombine them in a very peculiar way. So this creates a much stronger representation than just a linear learning, where I supply the features.
+Zinovi Rabinovich: Right? Here in neural networks, I don't have to guess, I rely on the network to figure out what the relevant features are.
+Zinovi Rabinovich: Finally, able to represent nonlinear complex functions.
+Zinovi Rabinovich: Which is to say, it's not just the features that are nonlinear, that's easy.
+Zinovi Rabinovich: But actually, the recombination of these features doesn't have to be linear either.
+Zinovi Rabinovich: And that's the power of neural networks. That's the extra power that we gave there. And, you know, polynomial is nice, but if I have a high-dimensional input, like image, or text, or sound.
+Zinovi Rabinovich: Or brain activity.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: we need something more complicated, and that's what neural networks give us. Again, they're fairly simple in construction, but the power is tremendous. The power is tremendous. Just need a lot of data.
+Zinovi Rabinovich: So we discussed the construction a little bit. We said that every neuron is a very, very simple, simple function, and the neural network is nothing but
+Zinovi Rabinovich: applying one, one action, one, one function on top of the other, so composition of, function applications, which makes the expression very, very complex, and, representative of many things. But every neuron is very simple.
+Zinovi Rabinovich: As simple as we can… as we can make it.
+Zinovi Rabinovich: And basically it's a linear combination plus a little bit of a nonlinear transformation at the end.
+Zinovi Rabinovich: And there's a variety of those.
+Zinovi Rabinovich: So everything is very, very simple, to the point where it doesn't matter how complex the structure of the network is, we can always figure out automatically all partial derivatives of all the nodes relatively to the parameters.
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: And if that happens, Then we can start talking.
+Zinovi Rabinovich: About training neural networks.
+Zinovi Rabinovich: Because, again, it's… A function approximation.
+Zinovi Rabinovich: How do I figure out what are the parameters of function approximation?
+Zinovi Rabinovich: We have this picture here. I twitch, and I tweak the parameters so that the outcome of the function matches what it should be.
+Zinovi Rabinovich: Right? Matches the data. And it's done…
+Zinovi Rabinovich: By the same, gradient descent, gradient descent, methods.
+Zinovi Rabinovich: So, gradient-based optimization, that's what we're after. Neural network goes, great, I have a ton of data.
+Zinovi Rabinovich: Data is basically telling me, and this, this is…
+Zinovi Rabinovich: slightly simplified version, I'll explain this, and I'll tell where we are at right now.
+Zinovi Rabinovich: So, I have a ton of data.
+Zinovi Rabinovich: the data goes, there's the input X,
+Zinovi Rabinovich: And we expect the approximation, the outcome of the function, to be what?
+Zinovi Rabinovich: Again, we are looking to approximate something using this unknown function, psi.
+Zinovi Rabinovich: So, FX theta, that's our network.
+Zinovi Rabinovich: It's parameterized by the set of parameters, X is the input, and that Y from the data basically tells me what I expect the value to actually be.
+Zinovi Rabinovich: Great. So I break down my data into the labels, or the outcomes that I want to see, and the input data, then I do the forward pass, which is to say I take this neural network and I apply it on the data, see what comes out.
+Zinovi Rabinovich: And then I compare what the data should… what value I should have produced with the value that I did.
+Zinovi Rabinovich: And this gives me an error.
+Zinovi Rabinovich: that I want to reduce. I call this loss.
+Zinovi Rabinovich: Right, so how to reduce the loss. So, how do I do this?
+Zinovi Rabinovich: Loss function is, let's say, quadratic difference between the real value and produce that, right?
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: So… How would I reduce the loss?
+Zinovi Rabinovich: Can't change the data.
+Zinovi Rabinovich: The red is a given.
+Zinovi Rabinovich: But I can change the parameters.
+Zinovi Rabinovich: of my approximation. So that's what I do. I figure out what should be the… what is the derivative of this loss function with respect to
+Zinovi Rabinovich: between parameters, and then I added these parameters Using the gradient calculated at, The points of data.
+Zinovi Rabinovich: So once I got this dry egg out of it.
+Zinovi Rabinovich: I plug right in descent, and I get updated weights for my network, updated parameters, I plug them in.
+Zinovi Rabinovich: Repeat.
+Zinovi Rabinovich: Nothing fancy.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So the fancy portions, things that can be automated for you by a variety of libraries, right?
+Zinovi Rabinovich: What's the most popular today? Are you still using PyTorch? This is the buzz? TensorFlow is gone?
+Zinovi Rabinovich: Or rather, hid away.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, take PyTorch. PyTorch will, for you, do pretty much everything.
+Zinovi Rabinovich: You will only have to define the structure of the network, Choose the loss function.
+Zinovi Rabinovich: And then it has automated machinery for you to basically run all the piece of data, collect the errors.
+Zinovi Rabinovich: Calculate the gradient automatically, because you define the structure, and it knows how to figure out automatically derivatives.
+Zinovi Rabinovich: Unless you create
+Zinovi Rabinovich: Something very, very weird, in which case you are responsible to provide the library with a credit.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So it calculates the gradient, and then it uses an optimization technique. Again, it contains several of them, to use this gradient to update.
+Zinovi Rabinovich: Who waits.
+Zinovi Rabinovich: Right? So all you have to do is come up with the data, come up with the structure of this function, and run it.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: So, there are some things… That's kind of a standard thing that you will probably face.
+Zinovi Rabinovich: But there are some advances here.
+Zinovi Rabinovich: They go, actually, we can avoid backpropagation. There's a slightly different methodology that uses two forward passes.
+Zinovi Rabinovich: to correct.
+Zinovi Rabinovich: The gradients.
+Zinovi Rabinovich: No back propagation.
+Zinovi Rabinovich: Which allows us even weirder function.
+Zinovi Rabinovich: In terms of approximation.
+Zinovi Rabinovich: I'm just letting you know, it's unlikely that you will immediately jump into it.
+Zinovi Rabinovich: But that's the… Forward, forward networks.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Recent. Well, relatively recent.
+Zinovi Rabinovich: The other thing is the data. Quite often, you will find that the data is incomplete.
+Zinovi Rabinovich: So you have…
+Zinovi Rabinovich: possibly some of the data inputs that contain the right value, and the rest of it goes, well, I just have a ton of input.
+Zinovi Rabinovich: So it's a partially labeled data.
+Zinovi Rabinovich: And the trick is to be able to use partially labeled data.
+Zinovi Rabinovich: Right? That's another something to, to learn about, but again, Not for us here.
+Zinovi Rabinovich: I'm making you aware of this?
+Zinovi Rabinovich: So it's kind of…
+Zinovi Rabinovich: Buzzes your ear, but we don't have to, to do it in the course.
+Zinovi Rabinovich: Take another one. Take the course in neural networks.
+Zinovi Rabinovich: Alright? Proper.
+Zinovi Rabinovich: We… here, we're just using it.
+Zinovi Rabinovich: So, under the hood.
+Zinovi Rabinovich: Right? Loss function indicates how wrong we are, so if I have a batch of data, that's the number of samples that I have.
+Zinovi Rabinovich: for every sample that I bring in, I calculate my prediction versus the actual thing, and gives me an error. B is called a batch.
+Zinovi Rabinovich: Again, I'm not going to run on just one input point.
+Zinovi Rabinovich: Okay, that doesn't tell me much. I have huge set of different parameters. I want to have many, many
+Zinovi Rabinovich: small, supports.
+Zinovi Rabinovich: To calculate my gradient properly.
+Zinovi Rabinovich: Right? So I take a batch of data, never a single… well, can do with a single sample.
+Zinovi Rabinovich: True committed that as well, but most of the time, it's a batch.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Give them this possibility to better approximate, the true value function.
+Zinovi Rabinovich: So, minimizing the loss… Graduate Ascent, It runs…
+Zinovi Rabinovich: If you think about the error overall.
+Zinovi Rabinovich: As this very, very nice, very, very nice.
+Zinovi Rabinovich: Function, that if you follow the gradient and he follows nicely and kindly, that you will go down to the minimal point.
+Zinovi Rabinovich: That's basically where the error is minimized, so you got as close as you can with your approximation to the real function.
+Zinovi Rabinovich: may not… may never be zero. It's quite possible that the error will never be zero.
+Zinovi Rabinovich: But you go to as close as you can.
+Zinovi Rabinovich: At least that's… that's what he hoped.
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: So, as you can see.
+Zinovi Rabinovich: If you're not careful, and if you just follow the ground, it's quite possible it will just keep bouncing there.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Drop a marble into a cup.
+Zinovi Rabinovich: It'll keep jumping around quite a bit until it settles in the water.
+Zinovi Rabinovich: Right? And the final will be this weirdly motion.
+Zinovi Rabinovich: That just burns all the energy. So…
+Zinovi Rabinovich: If you are not careful, you will just bounce there.
+Zinovi Rabinovich: A lot. So you really, really need a method
+Zinovi Rabinovich: to actually follow the gradient carefully enough, So that you converge.
+Zinovi Rabinovich: To the minimum.
+Zinovi Rabinovich: See, now it turns and goes, I have the theta, I have the gradient that tells me where to go to reduce the error, and I have the solve.
+Zinovi Rabinovich: This alpha is the degree, the…
+Zinovi Rabinovich: the step that I take in the direction of the graduate.
+Zinovi Rabinovich: It is quite often that we take the gradient and we actually normalize it.
+Zinovi Rabinovich: So that we have a direction, but not necessarily you know.
+Zinovi Rabinovich: Kick in the butt to just jump too far.
+Zinovi Rabinovich: We need to know where to go, rather than anything else. So quite often, we just normalize it, and then carefully creep in the right direction.
+Zinovi Rabinovich: But this is the simplest method, and there are a ton of, ton of others that don't actually do it.
+Zinovi Rabinovich: this simply, but actually try to exploit the magnitude of the gradient, to the favor of optimization process, right? So get there as quick as, as quick as, as possible.
+Zinovi Rabinovich: So, stochastic gradient descent, Right? The application of vanilla gradients doesn't do us any good.
+Zinovi Rabinovich: Computing gradient across the entire dataset is costly.
+Zinovi Rabinovich: converges is slow, so we do something called stochastic gradient descent.
+Zinovi Rabinovich: Stochastic gradient descent goes, I actually don't calculate the total loss of everything, I sub-sample.
+Zinovi Rabinovich: So I create a random batch from the available data, and that's what I do.
+Zinovi Rabinovich: Right? I don't take the entire dataset that I have.
+Zinovi Rabinovich: plug it into calculation of the gradient, too big.
+Zinovi Rabinovich: If you have 100 million entry points, That is possible.
+Zinovi Rabinovich: then… You're out of luck.
+Zinovi Rabinovich: So we subsample the data and do stochastic gradient descent.
+Zinovi Rabinovich: We choose random samples, and we hope that overall, again, because we are moving very, very carefully, the gradient will kind of balance out the small errors, because we took a much smaller set of data. This will balance out, and we'll end up where we should be.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, speeds up convergence.
+Zinovi Rabinovich: increases variance, Again, it increases variance because…
+Zinovi Rabinovich: You get in places you shouldn't have gone.
+Zinovi Rabinovich: Right? There is an additional randomization that shouldn't be there, so it increases your… variants.
+Zinovi Rabinovich: So, mini batch, gradient descent.
+Zinovi Rabinovich: middle ground between the full gradient descent and stochastic gradient descent. You don't take a single point, but you actually take a collection of points, you really subsample into a bench size, and then you do that.
+Zinovi Rabinovich: So this is a medium-bash gradient descent. Again, stochastic, choose one point.
+Zinovi Rabinovich: Hope for the best!
+Zinovi Rabinovich: And over the time, it will leverage out, and Zinovich goes… Why give up completely?
+Zinovi Rabinovich: Take a subsample, a smaller set of points, and it will get there.
+Zinovi Rabinovich: Right, so that's… that's an example.
+Zinovi Rabinovich: Of convergence, you have… The blue one…
+Zinovi Rabinovich: Is, the vanilla gradient, the orange one is a stochastic, and variety of mean batches.
+Zinovi Rabinovich: And you see them wriggling and wiggling, right? So the vanilla actually calculates the exact gradients, and in this particular case, it's very, very useful.
+Zinovi Rabinovich: Kinda gets there very, very quickly to the open.
+Zinovi Rabinovich: But again, it's overpriced.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Overpriced.
+Zinovi Rabinovich: So, stochastic ones.
+Zinovi Rabinovich: We see that it wiggles a little bit too much, we want to smooth it out, and we smooth it out by doing a mini batch.
+Zinovi Rabinovich: So, we still wiggle, but much less, depending on the size of the minibatch.
+Zinovi Rabinovich: So the optimization is in your control.
+Zinovi Rabinovich: Again, you have variety of methods that are based on gradient descent, but all of them will face this issue.
+Zinovi Rabinovich: So they give you the power of control. If you know something about the domain, if you know something extra about the function that you approximate, you can smartly choose these parameterizations.
+Zinovi Rabinovich: And if you can't, Try a few, see which one is better.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's why it always has training set, validation set, And the test set.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Training set is actually train on. Validation is to ensure that you can choose hyperparameters, like the size of a mini-batch.
+Zinovi Rabinovich: And then the final is the test to make sure, okay.
+Zinovi Rabinovich: I did the best thing I could do with my training, What did they actually get?
+Zinovi Rabinovich: So 3 sets of data at all times.
+Zinovi Rabinovich: Modern optimization methods use momentum, which is basically they track
+Zinovi Rabinovich: Track the gradient over time.
+Zinovi Rabinovich: So they track the gradient as I move along. They track how the gradient has changed
+Zinovi Rabinovich: Between one update and the other.
+Zinovi Rabinovich: So there's a variety of, of, of them. The most popular today is Adam, came out of… in 2015. It's, pretty much default, if you don't say anything, it will apply, Atom Optimizer.
+Zinovi Rabinovich: Right? Again, atom is just an algorithm that says, give me the gradient.
+Zinovi Rabinovich: And I will tell you how to update your parameters.
+Zinovi Rabinovich: Carefully and slowly.
+Zinovi Rabinovich: Right? Don't just jump ahead with a gradient, I'll tell you how much.
+Zinovi Rabinovich: Again, it also has hyperparameters, Right? But it does it very, very smartly, and smoothly.
+Zinovi Rabinovich: So that's… that's the idea.
+Zinovi Rabinovich: So, web propagation, chain rule, Right?
+Zinovi Rabinovich: If I have… F of G of X,
+Zinovi Rabinovich: And I would like to calculate the gradient of function Z.
+Zinovi Rabinovich: Which is a composition of two with respect to the
+Zinovi Rabinovich: X, right, to the actual data, so I have two layers of that room, the G layer and the F layer.
+Zinovi Rabinovich: Right? One off top of the other. So we'd like to figure out the derivative.
+Zinovi Rabinovich: The derivative goes, the grading goes, partial derivative of 1 with respect to X,
+Zinovi Rabinovich: Y is basically G of X, right?
+Zinovi Rabinovich: And then the gradient Of that with respect to what?
+Zinovi Rabinovich: So the last layer is very, very clear to me. I had an error, I understand how the input to it should have kept it.
+Zinovi Rabinovich: Right? But then I need to…
+Zinovi Rabinovich: Push it back, and that's the way to push it back.
+Zinovi Rabinovich: If there are many, many layers, then fine.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Mathematics. I'm telling you what's under the hood, don't have to learn it.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's the idea. So the chain rule is the power of it. I have an error in the final output, I take this difference, and I push it backwards through the partial derivatives.
+Zinovi Rabinovich: And partial derivatives, because the structure is known, and the function is fairly simple, I can automatically calculate this and arrive to the right conclusions.
+Zinovi Rabinovich: So all these things can be automated, and that's the backward path.
+Zinovi Rabinovich: That happens. The backward path propagates all the gradients through the entire network, so I know how to update the parameters of the
+Zinovi Rabinovich: final layer, and then I push the gradient back, and I can update the previous one, so on and so forth and so forth.
+Zinovi Rabinovich: So I can do this nicely.
+Zinovi Rabinovich: So, architecture, right?
+Zinovi Rabinovich: So I said, if I know something about my problem, I can do better.
+Zinovi Rabinovich: what would I know about my problems?
+Zinovi Rabinovich: Well… Several things. For example, I can know that I'm modeling sequential data.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So if I have a data that is a sequence, A that… A that followed from B, that followed from C, and so on and so forth.
+Zinovi Rabinovich: Or entailed, right?
+Zinovi Rabinovich: Then, as I model the sequence, I need the reasoning of stepping and stepping again, and remembering where I was to do the step.
+Zinovi Rabinovich: So this is the recurring neural network.
+Zinovi Rabinovich: We use process temporal data.
+Zinovi Rabinovich: and the use of temporal correlations. So if I have several values, and I know that they're related in time.
+Zinovi Rabinovich: then I can use a recurring neural network that will capture the difference in the individual updates.
+Zinovi Rabinovich: And then I can run it and create a sequence.
+Zinovi Rabinovich: The convolution… do I have actually images of it?
+Zinovi Rabinovich: the convolution I do, yeah, I'll show this.
+Zinovi Rabinovich: The convolutional neural network.
+Zinovi Rabinovich: came for a fantastic tool that is part of the image processing. Image processing has,
+Zinovi Rabinovich: If I have an image, how do I identify a face?
+Zinovi Rabinovich: Well, step one, I'm looking for something kinda round.
+Zinovi Rabinovich: Okay, so let's find all things that are kind around.
+Zinovi Rabinovich: How would I do that?
+Zinovi Rabinovich: Well… Convolution.
+Zinovi Rabinovich: Convolution is basically a comparison between two patterns.
+Zinovi Rabinovich: One pattern would be your… Circle?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And the other would be the image.
+Zinovi Rabinovich: So what I will want to do, I will want to run this pattern across the image over and over again, and see if it matches.
+Zinovi Rabinovich: At any point. Where it matches, there's a circle there.
+Zinovi Rabinovich: Probably a face.
+Zinovi Rabinovich: And I will start looking for eyes, nose, mouth.
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: So that's a convolution.
+Zinovi Rabinovich: So, okay.
+Zinovi Rabinovich: How would a neural network look like if it does convolution?
+Zinovi Rabinovich: So we can do that.
+Zinovi Rabinovich: So… There's a convolutional neural network.
+Zinovi Rabinovich: Parameters!
+Zinovi Rabinovich: of my convolutional layer is this pattern.
+Zinovi Rabinovich: that I will learn.
+Zinovi Rabinovich: Right? With the parameters. And then the operation that I do is basically put this pattern on top of the image. Shift a little bit, see if it matches. Shift a little bit, see if it matches. And then I get this map.
+Zinovi Rabinovich: Of how well this pattern match every position in the image.
+Zinovi Rabinovich: That's the entire convolution thing.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So then, in this output image, every point tells me, basically, how well
+Zinovi Rabinovich: This particular pattern matched the image.
+Zinovi Rabinovich: So if the pattern is a small circle.
+Zinovi Rabinovich: It will tell me, well, there's a circle here, circle here, Nothing here, another circle there.
+Zinovi Rabinovich: A face, a face, and a face. Actually, it's not a face and a face, and a face, it's a tricycle.
+Zinovi Rabinovich: But I don't know that yet.
+Zinovi Rabinovich: Next, it just looks for something very simple.
+Zinovi Rabinovich: So that's… that's the idea of convolutional neural network, and we can put many of these in parallel.
+Zinovi Rabinovich: And that creates those famed, special features that we learn.
+Zinovi Rabinovich: Because we can train the neural network to do the convolution and make some conclusions of these heat maps, right, of patterns.
+Zinovi Rabinovich: And try to identify something based on this.
+Zinovi Rabinovich: But we don't have to tell… we don't have to tell the network, this has to be a circle, and another part… another partner has to be a triangle, and so on and so forth.
+Zinovi Rabinovich: We'll let the machine figure out what these patterns should be.
+Zinovi Rabinovich: Because these are the parameters of the neural network.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: It used to be that we would sit down and figure out special functions That would produce the features.
+Zinovi Rabinovich: And then we would feed it through, and then everything else.
+Zinovi Rabinovich: Not anymore.
+Zinovi Rabinovich: We'll let the machine do it.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So that's the power of, convolutional neural networks, and it can classify, plus extra tricks.
+Zinovi Rabinovich: It can classify a lot.
+Zinovi Rabinovich: You can find the person at the distance of 3 kilometers from you, and say, there's somebody walking there.
+Zinovi Rabinovich: And you're desperately trying to look at it, you cannot find it.
+Zinovi Rabinovich: But the machine he's founded.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Because it looks at the sequence of images, correlates the images, runs this through these learned filters, and it knows that somebody is moving there the distance of 3 kilometers.
+Zinovi Rabinovich: If you would take… You know, magnifying glass?
+Zinovi Rabinovich: And look to the horizon, you will eventually probably find it.
+Zinovi Rabinovich: We'll take some time. Machine?
+Zinovi Rabinovich: He's a machine.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: There are kind of neural networks, as I said, It remembers the sequence.
+Zinovi Rabinovich: So it begins from some internal state.
+Zinovi Rabinovich: And then it takes some input and transforms it into the next internal state.
+Zinovi Rabinovich: And I can take this, Same function.
+Zinovi Rabinovich: And it applies again, and again, then again.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And I can take this internal, internal states of this function, and besides the internal state that's being updated, I can produce an output as well.
+Zinovi Rabinovich: So every time I take this function, same function, just apply it over and over again.
+Zinovi Rabinovich: I apply the function, on input gets an output.
+Zinovi Rabinovich: And the internal state has changed.
+Zinovi Rabinovich: It basically doesn't go to the next node, it kind of loops around into itself.
+Zinovi Rabinovich: That's why it's called e-caract.
+Zinovi Rabinovich: Right? Same function.
+Zinovi Rabinovich: which is that I repeatedly apply it on the input points.
+Zinovi Rabinovich: And allow it to have internal state.
+Zinovi Rabinovich: application, I remember my internal state, so it looks back again and again and again.
+Zinovi Rabinovich: So I can produce sequences, Where the outputs are correlated.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Yeah. So inside of each F, I should still be imagining kind of, like, a layered perceptron architecture? Yes and no. There are funkier functions that do well with this.
+Zinovi Rabinovich: So, so, but at least… Classic, classical layers, LSTM, and group.
+Zinovi Rabinovich: Okay, I don't know what those mean. But, when I'm imagining, like, the input into F, usually I think of, like, the feature vector. Yes, there's an F4. So there's, like, a feature vector that's, like, the image, or the game state, or whatever, and then I just, like, put H at the end of it, like, it's all kind of treated equally. Two different, two different, two different inputs, two different inputs. How are they treated differently? So, for a current world, you can start with
+Zinovi Rabinovich: just another input into MLP, right? So the regular connected, neurons.
+Zinovi Rabinovich: that's all their style. Okay. It will still work.
+Zinovi Rabinovich: So, back in 1990… Fixed?
+Zinovi Rabinovich: 7?
+Zinovi Rabinovich: Long, long time ago. Long, long time ago, in a far, far, far away land.
+Zinovi Rabinovich: Right? In a dark, dark, dark forest.
+Zinovi Rabinovich: The young, young, young, prince.
+Zinovi Rabinovich: So, you can do this, just take a few neurons and just feed it back on itself as an extra line. It will learn, and we used it originally to, kind of compose music.
+Zinovi Rabinovich: So you could take a piece by Bach, and you could take a piece by George Clooney. They are not comparable, but you can definitely fuse them together and produce something that kind of sounds…
+Zinovi Rabinovich: Bachish, Clunyo, Klunish.
+Zinovi Rabinovich: Fah.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So, it works, even with the simplest one.
+Zinovi Rabinovich: Exactly as you suggested, just loop around, get another in.
+Zinovi Rabinovich: But with time, we figured out that this is… it suffers, so when you repeat application of itself, it suffers from exploding gradients, it's very difficult to train, so we figured out a slightly different set of
+Zinovi Rabinovich: nodes inside.
+Zinovi Rabinovich: Right? That node, that collects and produces output, slightly different structure inside, that is easier to train in regards to data.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: LSTM is long, short-term memory.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So those… those are… they are… they are tricky, but they treat the memory slightly… the memory state slightly differently from the input state, and it allows them to, to stabilize their cards.
+Zinovi Rabinovich: But again, not… not the point, right?
+Zinovi Rabinovich: The trick is, that's the idea.
+Zinovi Rabinovich: If you learn… want to learn about it more, go to the course on Neural Network.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: As a machinery, this is what it does. How it does it? Different course.
+Zinovi Rabinovich: Right? You just need to know that it exists there and can be trained.
+Zinovi Rabinovich: Fantastic. So that's… that's a summary. Neural networks, function approximation, Feed-forward neural network.
+Zinovi Rabinovich: Right? A structure of tiny, small calculations that I layer one on top of the other.
+Zinovi Rabinovich: Loss functions that define the error between the output and the data. Backpropagation and gradient descent are the main tools of the trade.
+Zinovi Rabinovich: Right? Sometimes you invent something slightly sticky.
+Zinovi Rabinovich: In the sense that the loss function that you have to use, It's not classical loss function.
+Zinovi Rabinovich: So you'd have… you would have to calculate gradient and provide the tool with a gradient to you.
+Zinovi Rabinovich: Rather, the partial derivative.
+Zinovi Rabinovich: Right? But it will do the rest for you. You want to use a quirky loss function? Fantastic.
+Zinovi Rabinovich: Give me the partial. I'll do the rest.
+Zinovi Rabinovich: Right? And it works out. So a lot of work is going into design of loss functions, a lot of time. You need to design the loss function in a smart way, and it solves the problem for you.
+Zinovi Rabinovich: And CNNs and RNNs are just classical structures that you might want to use.
+Zinovi Rabinovich: When you apply reinforcement learning, Why?
+Zinovi Rabinovich: You want to build a robot that drives somewhere. What kind of sensor does it have?
+Zinovi Rabinovich: Congress.
+Zinovi Rabinovich: Because I have 2, the robot has 17,
+Zinovi Rabinovich: CNNs will help you, right? But I also need to know what happens on the road in terms of
+Zinovi Rabinovich: structure and intentions of drivers and everything else, so I need to track it over time.
+Zinovi Rabinovich: So RNNs will help.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Most of the time, you don't need either.
+Zinovi Rabinovich: But we will see some of the use of these later on.
+Zinovi Rabinovich: Again, as a tool.
+Zinovi Rabinovich: Not as a fantastic anything, but we're going to dig why it actually works that way.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So that's the idea. So, if we presume that we kind of understand the idea of deep learning.
+Zinovi Rabinovich: It's a machine, fantastic, so we build this small machine that will be able to approximate whatever functions we want.
+Zinovi Rabinovich: All we need to define? The function?
+Zinovi Rabinovich: Where the data comes from, how it comes from there, right? And the loss.
+Zinovi Rabinovich: The machine does the rest.
+Zinovi Rabinovich: It updates the neural network very nicely, very gently, very smartly.
+Zinovi Rabinovich: for us.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Good.
+Zinovi Rabinovich: So let's try to do that.
+Zinovi Rabinovich: We will go to the next point.
+Zinovi Rabinovich: And the next point… Eve.
+Zinovi Rabinovich: this.
+Zinovi Rabinovich: So… Let's see what happens.
+Zinovi Rabinovich: We know the kind of… we presume, I presume, I presume that you already know, kind of, the general structures of reinforcement learning.
+Zinovi Rabinovich: And we've discussed all these multi-agent reinforcement strategies, right?
+Zinovi Rabinovich: And in every single spot, we said we update the value function, or we update the policy.
+Zinovi Rabinovich: And usually it was nice, because it was a very, very small world.
+Zinovi Rabinovich: Right? It was a game. Two actions, that's it. Not even a state.
+Zinovi Rabinovich: Small state, maybe we have these transitions from state to state, and matrix games inside. Again, it's relatively small.
+Zinovi Rabinovich: But what happens if we go big?
+Zinovi Rabinovich: What happens if I want… multi-agent reinforcement learning to play Doom.
+Zinovi Rabinovich: Or to play poker.
+Zinovi Rabinovich: What happens then?
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: That's why smart glasses are forbidden in Vegas.
+Zinovi Rabinovich: end here.
+Zinovi Rabinovich: So we need to take the tools of deep learning. We want to use the value functions of much more complicated shapes.
+Zinovi Rabinovich: and much, much larger spaces. We cannot get away with just building a small table.
+Zinovi Rabinovich: Need something big.
+Zinovi Rabinovich: And with… with great power comes great responsibility.
+Zinovi Rabinovich: Right? We need this power?
+Zinovi Rabinovich: But we have to address the responsibilities. So we'll start with deep Q learning, we will take standard Q learning, and we will figure out a way to replace small tables inside with complex functions that can handle images or multidimensional control functions.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: There will be a problem with moving target prob… moving target, so when you learn something, I have the data, the function that I learned didn't change.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: But if you look at, especially multi-agent reinforcement learning.
+Zinovi Rabinovich: We have this idea of non-stitutionarity, right?
+Zinovi Rabinovich: I'm learning my policy, Assuming that everyone is fixed, but that's not true, they also ship.
+Zinovi Rabinovich: So, if I'm trying to build approximation.
+Zinovi Rabinovich: And that thing that I'm trying to approximate keeps changing.
+Zinovi Rabinovich: What's gonna happen to my approximation?
+Zinovi Rabinovich: So that's the problem of moving to America.
+Zinovi Rabinovich: Addressing correlations?
+Zinovi Rabinovich: Again, if I have a data set, and I would like to do this smart gradient, right, stochastic gradient descent, or mini-batch, I need to sub-sample data.
+Zinovi Rabinovich: And when I subsample data, I hope that this data represents a bigger idea in few points.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So I want them to be strange points to one another.
+Zinovi Rabinovich: But if you do reinforcement learning, if you have a long-term experience, you're playing a game.
+Zinovi Rabinovich: The next move depends on the previous one.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So now I'm in trouble. If I just have a record of play, and I sub-sample examples from it.
+Zinovi Rabinovich: They're not strange to one another.
+Zinovi Rabinovich: I have to be careful what exactly I sub-sample.
+Zinovi Rabinovich: Right? Because I have… if I have 15 points, and all of them came from the same game.
+Zinovi Rabinovich: I didn't learn enough.
+Zinovi Rabinovich: I want 15 points each coming from a different game.
+Zinovi Rabinovich: So I have to be careful. I have to be careful about correlation between consecutive experiences.
+Zinovi Rabinovich: Policy grammar algorithms, we have seen them, but we will make them deep.
+Zinovi Rabinovich: Relying on deep neural netting and concurrent training.
+Zinovi Rabinovich: Way down the line.
+Zinovi Rabinovich: Right, so DeepQ!
+Zinovi Rabinovich: Let's see what we can do.
+Zinovi Rabinovich: So DQ goes like this. What's the main thing that supports Q-learning?
+Zinovi Rabinovich: queue table, right? Queue function.
+Zinovi Rabinovich: We learned the Q function, everything is perfectly fine, because we can…
+Zinovi Rabinovich: choose, based on the values of Q for different actions, which action to take.
+Zinovi Rabinovich: Reasonable?
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So how would we do it?
+Zinovi Rabinovich: First, so step number one, notice that we assume that the number of actions is finite and discrete.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: In which case, we can represent the Q function of this nice neural network.
+Zinovi Rabinovich: That takes the state.
+Zinovi Rabinovich: Whatever it is.
+Zinovi Rabinovich: and runs through layers and layers and layers, and in the end, I get several neurons. Each one of them is responsible for outputting the value of Q,
+Zinovi Rabinovich: Given the state and a specific action.
+Zinovi Rabinovich: So basically, this node is responsible for action, 7.
+Zinovi Rabinovich: And this number is responsible for A1.
+Zinovi Rabinovich: Right? So I have a sequence of nodes, each one of them responsible for a value of Q,
+Zinovi Rabinovich: for a specific action. Given? State.
+Zinovi Rabinovich: So this neural network represents and captures QT.
+Zinovi Rabinovich: It's no longer a queue table, it's actually a queue function.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And now I can have a lot of fun, because if this is an image, Or a geographical position.
+Zinovi Rabinovich: And the geographical positions are relatively similar to one another.
+Zinovi Rabinovich: The neural network will take this small difference, squeeze out the essentials it.
+Zinovi Rabinovich: and produce the same Q value, for similar states.
+Zinovi Rabinovich: That's the whole point of approximation.
+Zinovi Rabinovich: Right? Approximation is not ideal.
+Zinovi Rabinovich: It's weaker than the actual function, so it has to generalize.
+Zinovi Rabinovich: It has to clump together different states to produce the same values.
+Zinovi Rabinovich: That's the idea.
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: So, great. So we have the representation for Q.
+Zinovi Rabinovich: So we would like to train this.
+Zinovi Rabinovich: Perfectly fine.
+Zinovi Rabinovich: We define the loss function. That's, over the QSTA, theta is the parameterized representation of Q.
+Zinovi Rabinovich: And Y is the actual value that we would like
+Zinovi Rabinovich: This, state action to have.
+Zinovi Rabinovich: And we minimize it.
+Zinovi Rabinovich: So far, so good, right?
+Zinovi Rabinovich: Problem is… What do these labels come from?
+Zinovi Rabinovich: Where do these labels come from?
+Zinovi Rabinovich: Somebody sat down and played a ton of games and figured out what should be the value of a specific state action.
+Zinovi Rabinovich: there, and then gave to me to do what? He already did the job.
+Zinovi Rabinovich: So, where do I get Y?
+Zinovi Rabinovich: Here's a trick!
+Zinovi Rabinovich: Actually… It's a bootstrap.
+Zinovi Rabinovich: It's a bootstrap.
+Zinovi Rabinovich: I'm thinking of this this way. Well, what's the label?
+Zinovi Rabinovich: If the state, if the next state is terminal state, so the game is over, that's the last action you ever do.
+Zinovi Rabinovich: The value is clear. It's the last step of the game, right?
+Zinovi Rabinovich: So it's just the reward of that step.
+Zinovi Rabinovich: Because that's how we define the queue, right? We said Q at the very frontier towards the end, the value of the gain.
+Zinovi Rabinovich: And then I step back, and things become interesting.
+Zinovi Rabinovich: Because I have a choice.
+Zinovi Rabinovich: And I have a choice that has this shape.
+Zinovi Rabinovich: reward at this point in time, plus gamma, whatever, expecting me afterwards.
+Zinovi Rabinovich: And here comes the triggers.
+Zinovi Rabinovich: I use my approximation, my own approximation, to guess What the future will be.
+Zinovi Rabinovich: And it sounds weird, it sounds strange, but I did it in any case.
+Zinovi Rabinovich: Right? That's how I did… Cube, the value iteration.
+Zinovi Rabinovich: I created, after… Table, right, populated with small random numbers.
+Zinovi Rabinovich: And then I started to apply this backward step.
+Zinovi Rabinovich: The Bellman Object.
+Zinovi Rabinovich: Right? And it kept updating this table over and over and over again.
+Zinovi Rabinovich: So I did this trick before!
+Zinovi Rabinovich: The only problem now, I don't update the entire table at once.
+Zinovi Rabinovich: I get one step, but I need to use this step To change the entire network.
+Zinovi Rabinovich: See?
+Zinovi Rabinovich: My target is not moving.
+Zinovi Rabinovich: I don't have persistent Y values there.
+Zinovi Rabinovich: I can freeze it for a while.
+Zinovi Rabinovich: But not strong.
+Zinovi Rabinovich: That is our tailoring.
+Zinovi Rabinovich: looks exactly at regular Q-learning, observes states with probability absolute true Razor in action, Otherwise.
+Zinovi Rabinovich: Ques action using RTMAX of Q.
+Zinovi Rabinovich: Which is basically, I take the network, Shove in the steak.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: Get numbers.
+Zinovi Rabinovich: for every action. I was maxed. I'm happy.
+Zinovi Rabinovich: And then I apply this action, I absorb the reward in the next state.
+Zinovi Rabinovich: And I calculate what we know as a tarp.
+Zinovi Rabinovich: This is what I want!
+Zinovi Rabinovich: the Q function to give me.
+Zinovi Rabinovich: If it's the last day, I know for sure.
+Zinovi Rabinovich: If it's won before, then it's this one.
+Zinovi Rabinovich: Then again, I reuse my own guess.
+Zinovi Rabinovich: As I did before.
+Zinovi Rabinovich: Only when I was using the table of Q values, I just straightforward plug it into the queue, and that's it.
+Zinovi Rabinovich: But I can no longer do it.
+Zinovi Rabinovich: I need some machinery to plug in the new value.
+Zinovi Rabinovich: And that machinery is gradually independent. I calculate the loss.
+Zinovi Rabinovich: And I ask the machinery to update the parameters accordingly.
+Zinovi Rabinovich: Yes. Just out of curiosity, because it looks like we're updating, like, the neural network every step, would it go faster if we didn't update it every step, if that's impossible?
+Zinovi Rabinovich: So, like, for instance, it's like, every time you, like, update, you have to, like, backpropagate. Like, if we didn't… if it's a way not to update it every step, so then, like, you go a few, get a bit of a different shape, and then update.
+Zinovi Rabinovich: Two slides later. Perfect.
+Zinovi Rabinovich: Awesome. Right direction.
+Zinovi Rabinovich: Great. But that's what you were saying with, like, freezing the network, right? Yeah, to collect the batch of data. So, freezing the network to collect batch of data, but there's even more trickery inside.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Again, because this is the same me, and I kind of twitch my own reference all the time, I'm comfortable.
+Zinovi Rabinovich: But the idea is the same, right? So I run Q-learning as before, but before, when I run Q-learning, I just calculated the updated value and directly plugged it into the table.
+Zinovi Rabinovich: But now I don't have a table, I have this function. So to plug in a new value, I need something different.
+Zinovi Rabinovich: So I calculate the loss, and I ask the machinery of the neural network, please, absorb the output.
+Zinovi Rabinovich: Right? So I don't just twitch one parameter somewhere in the table, I actually change the entire network a little bit.
+Zinovi Rabinovich: And that's actually very, very beneficial.
+Zinovi Rabinovich: Because from one sample, I just changed the behavior of the network, not just in one state.
+Zinovi Rabinovich: But in every state that it ever will meet.
+Zinovi Rabinovich: So, if the state are close
+Zinovi Rabinovich: To one another in the meaning.
+Zinovi Rabinovich: I have updated them as well.
+Zinovi Rabinovich: Right? That's the benefit and the beauty.
+Zinovi Rabinovich: But, not without problems.
+Zinovi Rabinovich: Has some problems.
+Zinovi Rabinovich: Is it so concisely.
+Zinovi Rabinovich: States.
+Zinovi Rabinovich: Step number one… Moving targets.
+Zinovi Rabinovich: Value function with neural networks generalize value estimates across inputs.
+Zinovi Rabinovich: True.
+Zinovi Rabinovich: But… As the value keeps changing.
+Zinovi Rabinovich: what am I approximating? Where… where am I going?
+Zinovi Rabinovich: And once I updated the queue function, again, my idea of what's good and what's bad has changed.
+Zinovi Rabinovich: So the target's non-stationary.
+Zinovi Rabinovich: Solution?
+Zinovi Rabinovich: Delay.
+Zinovi Rabinovich: One solution is to use a target network with parameters that are being updated at a different rate.
+Zinovi Rabinovich: Which is to say, I use one prediction for calculating the target.
+Zinovi Rabinovich: And I use this target to update a different neural network.
+Zinovi Rabinovich: And then after a while, I'm saying I have learned enough, I'm confident enough
+Zinovi Rabinovich: in the values that I have aggregated in these updates.
+Zinovi Rabinovich: So I update the target network.
+Zinovi Rabinovich: Alright? So, have two networks.
+Zinovi Rabinovich: One for the target, and one for actually aggregating the skill.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: Second problem, the correlation of consecutive… hmm.
+Zinovi Rabinovich: Experiences.
+Zinovi Rabinovich: Most machine learning algorithms, Especially those using neural network.
+Zinovi Rabinovich: Assume that the set of samples from which I learned are independent.
+Zinovi Rabinovich: Nuh-
+Zinovi Rabinovich: I'm trying to fly… whatever it is, Lunar Lander.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: There is acceleration, there's inertia in there. Every action that I do right now, and I do it iffy.
+Zinovi Rabinovich: will change everything that I do afterwards.
+Zinovi Rabinovich: Correct?
+Zinovi Rabinovich: So if I sample two actions, two experiences from diff… from the same landing.
+Zinovi Rabinovich: They are very, very correlated. It doesn't give me enough variety to learn something smart.
+Zinovi Rabinovich: the correlation will lead to overfitting, because again, I have samples that are directed to the same experience.
+Zinovi Rabinovich: I will change the values, I will tune in to that specific experience.
+Zinovi Rabinovich: That's not the idea. I'm supposed to average overall experiences.
+Zinovi Rabinovich: Concept of catastrophic forgetting. When I start to tune into just one experience, everything that I've seen before vanishes from my mind.
+Zinovi Rabinovich: solution.
+Zinovi Rabinovich: Well… Instead of training on every single step from your current experiment.
+Zinovi Rabinovich: And now roll back, you will see this.
+Zinovi Rabinovich: For every episode, for every step, I update my network.
+Zinovi Rabinovich: for every step that I do within this experience, so I'm very, very concentrated on this specific experience, it's not good.
+Zinovi Rabinovich: So instead of using the immediate data that I'm collecting right now, I'm saying, you know what?
+Zinovi Rabinovich: I have memory.
+Zinovi Rabinovich: I will record my experiences.
+Zinovi Rabinovich: And instead of training from right now.
+Zinovi Rabinovich: I will take right now, obviously, but also some perspective from the past.
+Zinovi Rabinovich: And that's my mini batch.
+Zinovi Rabinovich: So, have what's known as a replay buffer.
+Zinovi Rabinovich: Replay buffer that stores previous experiences.
+Zinovi Rabinovich: So I can subsample. One example from one run, one example from a different episode.
+Zinovi Rabinovich: And so on and so forth.
+Zinovi Rabinovich: That's a replay buffer. Are there random, randomly examples, like, one sample from the… that stuff? That experience? So, the simplest way, you just push everything into the replay buffer and sample randomly. Right. The point is that this randomization is almost guaranteed
+Zinovi Rabinovich: To give you a wider scope.
+Zinovi Rabinovich: of information, rather than just current experience. But what if it takes the wrong decisions?
+Zinovi Rabinovich: That's why sampling from replay buffer is a separate task of design.
+Zinovi Rabinovich: Right? So, naive design, just collect everything, sample uniformly.
+Zinovi Rabinovich: It works.
+Zinovi Rabinovich: Right? Perfectly fine.
+Zinovi Rabinovich: But if you know something extra about your problem.
+Zinovi Rabinovich: You might… you might change the sampling.
+Zinovi Rabinovich: To be more attentive to specific kinds of experiences.
+Zinovi Rabinovich: So if your replay buffer goes, there are episodes, and it's roughly this… roughly… every day is roughly the same day, and changes very, very slowly, and then suddenly it rains.
+Zinovi Rabinovich: Right? So, I definitely want to sample… if I just sample uniformly, I will have a ton of days without rain, and just one with rain.
+Zinovi Rabinovich: So that rain, I want to pay attention to.
+Zinovi Rabinovich: Because if I don't, it's too few samples and it will vanish.
+Zinovi Rabinovich: Question and answer understood?
+Zinovi Rabinovich: How do I sample from Ripley buffer? Just at random? Yes?
+Zinovi Rabinovich: But, if you understand the structure of your data, and you can understand a little bit more what's inside, you can use it to sample smarter.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, replay buffer.
+Zinovi Rabinovich: Fantastic. So, DQ Network, DQN, foundational deep reinforcement learning algorithm based on Q, we did three things.
+Zinovi Rabinovich: Fabular value function was replaced with a neural network.
+Zinovi Rabinovich: Moving target problem was solved by introducing target network.
+Zinovi Rabinovich: And correlated experience by replay buffering.
+Zinovi Rabinovich: So, target network is doing this.
+Zinovi Rabinovich: When I calculate my target, I'm using a different set of parameters.
+Zinovi Rabinovich: Same structure?
+Zinovi Rabinovich: Different set of parameters.
+Zinovi Rabinovich: And I keep this set of parameters fixed!
+Zinovi Rabinovich: For some period of time.
+Zinovi Rabinovich: And then I update it from what I have learned.
+Zinovi Rabinovich: So I select actions according to the main value network.
+Zinovi Rabinovich: And I update the main value network parameters by minimizing the loss.
+Zinovi Rabinovich: But the target is calculated by a different network. A slightly older one.
+Zinovi Rabinovich: I update target network only periodically.
+Zinovi Rabinovich: So I've aggregated 100, 200, 7 million experience.
+Zinovi Rabinovich: Again, that parameter depends on the problem.
+Zinovi Rabinovich: And then I update the target network and continue training.
+Zinovi Rabinovich: Ripley buffer, what's inside? Inside a tuples, state, action, reward, next state.
+Zinovi Rabinovich: Cause that's what you're using.
+Zinovi Rabinovich: Where's the algorithm?
+Zinovi Rabinovich: That's what you're using to train, right?
+Zinovi Rabinovich: You select… you started in state, you selected an action, you received the reward in the next state, and that's what allowed you to calculate the argument.
+Zinovi Rabinovich: So if you record start, state, action, reward, and the next state.
+Zinovi Rabinovich: You can reuse it ever again and again and again.
+Zinovi Rabinovich: Right? That's all you need.
+Zinovi Rabinovich: So, replay buffer!
+Zinovi Rabinovich: Naively?
+Zinovi Rabinovich: just stores the samples, And when I train.
+Zinovi Rabinovich: I sample a batch of training samples from the, replay bar.
+Zinovi Rabinovich: The randomization breaks the dependency and correlation between the samples I'm using, So, improves…
+Zinovi Rabinovich: stability. Also, it reuses experience during training, so I don't need that many experiences overall.
+Zinovi Rabinovich: So, sample efficiency.
+Zinovi Rabinovich: A small note… Ripley buffers can only be used for off-policy algorithms, We'll use something different for on-policy.
+Zinovi Rabinovich: The idea is that sometimes the structure of the algorithm is such
+Zinovi Rabinovich: that you cannot learn from past experience. It's irrelevant to what you're doing right now.
+Zinovi Rabinovich: You cannot possibly learn anything good.
+Zinovi Rabinovich: To what you're doing right now, or rather, to the way you are doing things right now.
+Zinovi Rabinovich: Right? Two classes of algorithms. One is off-policy, the other is on-policy.
+Zinovi Rabinovich: On policy is stuck with what it… with its action policy and has to follow it. Off policy can observe others.
+Zinovi Rabinovich: And this is the final DQN.
+Zinovi Rabinovich: Looks very, very similar to what we had.
+Zinovi Rabinovich: So I apply… Again, observe current state.
+Zinovi Rabinovich: Choose action slightly randomly for exploration, but mostly using the network. Apply it, observe rewards in the next state.
+Zinovi Rabinovich: But I don't directly learn from my current experience. I take it, and I store it in a buffer, in the Rickly buffer.
+Zinovi Rabinovich: And then I go, great, I had new experience, fantastic, I've added it to my vocabulary of training examples, I sample a random batch.
+Zinovi Rabinovich: Calculates.
+Zinovi Rabinovich: the targets… Average… calculate loss.
+Zinovi Rabinovich: Object parameters.
+Zinovi Rabinovich: In a set interval, update target network parameters, because you see that the target has been calculated using a different set.
+Zinovi Rabinovich: If you don't know that you need to look for it, and you look at this very, very quickly, you miss this small bar.
+Zinovi Rabinovich: And the algorithm doesn't work.
+Zinovi Rabinovich: Right? So watch out.
+Zinovi Rabinovich: If you look at two implementations, one of them works, one doesn't.
+Zinovi Rabinovich: -
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So the target is calculated using a stable, very, very slowly changing network.
+Zinovi Rabinovich: And the action network, the actual network that's responsible for the action selection, is updated all the time, all the time, all the time, only periodically it goes right.
+Zinovi Rabinovich: let's rebalance. I have learned a ton. I can now definitely predict the future better than my original target.
+Zinovi Rabinovich: Sounds good?
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: So, funnily enough.
+Zinovi Rabinovich: You remember Fritish's play?
+Zinovi Rabinovich: So, Fictitious play said, I have statistic.
+Zinovi Rabinovich: How the other player is, is acting, right?
+Zinovi Rabinovich: And I updated this every single time my opponent made an action.
+Zinovi Rabinovich: and I changed my action every single time, That this statistic has changed.
+Zinovi Rabinovich: That's what speakers should play.
+Zinovi Rabinovich: There is a parallel that is called Ishikawa play.
+Zinovi Rabinovich: An Ishikawa play does this target trick.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: I run a long-term statistic.
+Zinovi Rabinovich: Of my opponent, But I don't use it immediately.
+Zinovi Rabinovich: I keep using the same older statistic.
+Zinovi Rabinovich: to elicit a variety of responses to the same action that I do.
+Zinovi Rabinovich: It allows me to better understand the opponent.
+Zinovi Rabinovich: And then, once I get a cleaner statistic.
+Zinovi Rabinovich: I can update my actions as well.
+Zinovi Rabinovich: Alright? Same here.
+Zinovi Rabinovich: Great! So there is one thing that goes…
+Zinovi Rabinovich: Actually… If I do this, I kind of overestimate the value.
+Zinovi Rabinovich: I think too much of it.
+Zinovi Rabinovich: So when I use the max, I select the maximum value estimate for the target.
+Zinovi Rabinovich: Since our value estimate does not necessarily reflect the truth.
+Zinovi Rabinovich: The max is not necessarily correct.
+Zinovi Rabinovich: There's a lot of noise there.
+Zinovi Rabinovich: Right? A lot of noise. For some actions, I know something better. For the other actions, I know something worse.
+Zinovi Rabinovich: There's a lot of noise.
+Zinovi Rabinovich: But I always max.
+Zinovi Rabinovich: Always.
+Zinovi Rabinovich: So this creates a slightly positive outlook for the future.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: My current rewards, That's given. How about the future?
+Zinovi Rabinovich: I'm saying MAX.
+Zinovi Rabinovich: Max over all possible variations.
+Zinovi Rabinovich: That's very hopeful.
+Zinovi Rabinovich: Right? Again, there's noise!
+Zinovi Rabinovich: Some updates, some estimations will be over the actual value. And because I'm using Macs, I will actually take them, rather than anything more realistic.
+Zinovi Rabinovich: So I overestimate the value.
+Zinovi Rabinovich: And because I overestimate the value, it can slow me down.
+Zinovi Rabinovich: Why?
+Zinovi Rabinovich: Again, I choose an action, and I overestimate what it is, and I try to pursue it more and test again and again and again, until my estimation settles down, and I realize that I was trying to use the action that's really not that good.
+Zinovi Rabinovich: So I switched to a different action that I didn't try that much.
+Zinovi Rabinovich: Where the estimation is still wrong!
+Zinovi Rabinovich: And overestimated.
+Zinovi Rabinovich: And I try that one, but it's also wrong, and it calms down in the value, and I realize that I was wrong, and I switched to a different thing.
+Zinovi Rabinovich: So it slows me down.
+Zinovi Rabinovich: I keep hunting these false maxes.
+Zinovi Rabinovich: So this overestimation is a problem.
+Zinovi Rabinovich: solution.
+Zinovi Rabinovich: Solution is a very weird trick.
+Zinovi Rabinovich: It's called a double cube.
+Zinovi Rabinovich: We decouple the action selection, From value estimation.
+Zinovi Rabinovich: Let's go back for a second.
+Zinovi Rabinovich: When we do this, Right?
+Zinovi Rabinovich: And based on this estimate, we choose an action.
+Zinovi Rabinovich: So, what happens if we don't?
+Zinovi Rabinovich: If we estimate the value using Y network.
+Zinovi Rabinovich: But the action is chosen by something different.
+Zinovi Rabinovich: So, I use the value of my target network.
+Zinovi Rabinovich: But the action that I choose comes from a different place.
+Zinovi Rabinovich: I don't do argmax over my estimate, which, as I know, is wrong.
+Zinovi Rabinovich: I will evaluate the action using my estimate, but the choice
+Zinovi Rabinovich: will come from a different network. The choice will come from the current network.
+Zinovi Rabinovich: That is slightly more up-to-date.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So this is a trick.
+Zinovi Rabinovich: So this is double DQN, uses a primary queue network, to select the max action.
+Zinovi Rabinovich: But the value that I assign to it uses the old network.
+Zinovi Rabinovich: See the weirdness?
+Zinovi Rabinovich: So I used to select the best action for the future, and evaluate the action using the same network.
+Zinovi Rabinovich: And that led to this… My overestimation led me to this action.
+Zinovi Rabinovich: And it was wrong.
+Zinovi Rabinovich: And I will wait for a very long time before it will go down.
+Zinovi Rabinovich: So I don't… I use the up-to-date data.
+Zinovi Rabinovich: to select the action, the max, but I evaluated Boy, different notebook.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And this turns out to be much, much better.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: Oh… Deep Q learning, the one that we started developing, just introducing the, the neural network.
+Zinovi Rabinovich: Right? Nothing smart.
+Zinovi Rabinovich: Then we can introduce target network, But not replay buffer.
+Zinovi Rabinovich: kind of still here.
+Zinovi Rabinovich: And then we can introduce Ripley buffer, but not Target Network. It still suffers.
+Zinovi Rabinovich: But if you do two of them at the same time, and actually run DQN.
+Zinovi Rabinovich: with targets, so it's a deep…
+Zinovi Rabinovich: Q-learning with target, and with replay buffer, that's what you get. See the spike there?
+Zinovi Rabinovich: If I don't, this is what I do. And if I use both of them at the same time, sadly performance.
+Zinovi Rabinovich: It's plugged.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Which shows you that both of these principles are necessary for the algorithm to work the best.
+Zinovi Rabinovich: This is basically… this is called ablation study.
+Zinovi Rabinovich: If I have different tricks that I'm cooking into my algorithm, which one of them should remain there, and which should I keep?
+Zinovi Rabinovich: Both of them.
+Zinovi Rabinovich: Have to be that.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: This is good!
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: Step number one… Done. Step number two, we'll do… Next week? Yes.
+Zinovi Rabinovich: Yes.
+Zinovi Rabinovich: Then who am I teaching on Friday? Not you. Alright, fair enough. Thank you very much for your patience.
+Zinovi Rabinovich: And, replay buffer?
+Zinovi Rabinovich: Those who forget their history are doomed to repeat it.
+Zinovi Rabinovich: Right? And target network. An independent evaluator to what you do.
+Zinovi Rabinovich: But it's very difficult to learn without having somebody to have a look from outside of.
+Zinovi Rabinovich: Real life into reinforcement learning. Thank you very much, see you next week!

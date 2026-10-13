@@ -1,0 +1,880 @@
+Zinovi Rabinovich: So, we are happily recording this session. Hi, my name is Zinovi.
+Zinovi Rabinovich: I'll be your lecturer for this course.
+Zinovi Rabinovich: No worries, I started one minute early.
+Zinovi Rabinovich: So, I'll go over a little bit first, through the,
+Zinovi Rabinovich: Course outlines, because this year is a little bit different from what you might have seen about the course before.
+Zinovi Rabinovich: So I think it's…
+Zinovi Rabinovich: Good idea to go over that. We'll go through the homepage of the course. I know you've done it before, but let's do it just in case, because everyone's a little bit different.
+Zinovi Rabinovich: And then I will ask you a very interesting question. How many of you have seen the announcement, the welcome announcement?
+Zinovi Rabinovich: Right, so some people… okay, I'll ask this differently. How many of you have read the course outline?
+Zinovi Rabinovich: Right, okay, there's hope. So, most of you have seen the fact that there is week zero to this course.
+Zinovi Rabinovich: Right, and you've done the reading?
+Zinovi Rabinovich: No, no. Thank you for being honest.
+Zinovi Rabinovich: Fair enough, so we'll try to fix it, relatively quickly. All right, so, first thing first, before we get to the slides, let me go first.
+Zinovi Rabinovich: Into slightly different mode.
+Zinovi Rabinovich: I don't need this.
+Zinovi Rabinovich: Right, so there are two… two sections to the course.
+Zinovi Rabinovich: the, 5801G, and 4900i.
+Zinovi Rabinovich: So, the difference in them is not in content, but in what you are required and expected to do.
+Zinovi Rabinovich: Great. In both cases, we will go over the whole thing,
+Zinovi Rabinovich: You will have participation marks, you will have,
+Zinovi Rabinovich: some tasks to do about the course content. You will have projects, and project will be a very, very heavy portion of the course. There will be project defense, you will have to submit the early presentation, the early idea for the project, and you will have to work with TA or with me, your choice.
+Zinovi Rabinovich: TAs are usually the easier surprise than me, so you might want to talk to your TA first. I'll tell you who it is, later on.
+Zinovi Rabinovich: Probably next week, or announce about this.
+Zinovi Rabinovich: Have to figure out with him when and what. So, you will have to figure out what it is you want to do for your project.
+Zinovi Rabinovich: talk about it with ETA or with me, but then you will have to submit the proposal for it, get some feedback, whether you're going in the right direction, too heavy, too easy, so on and so forth, and then you will be able to do it. So that will be a project, very, very heavy portion of the course.
+Zinovi Rabinovich: Participation as well. Participation, you will have to do some work.
+Zinovi Rabinovich: One, you will have to attend.
+Zinovi Rabinovich: And do a few whoops here and there.
+Zinovi Rabinovich: That's easy.
+Zinovi Rabinovich: If you miss something, not big deal.
+Zinovi Rabinovich: The bigger portion of participation is that you will have to Grade each other.
+Zinovi Rabinovich: Right? We have 44 people, we'll have to grade one another.
+Zinovi Rabinovich: So, you will have to grade project defenses, so you will see the presentations by other students, or whatever they intended to do for the project, and then you will also see the seminars. There will be lecture presentations done by students in the course, you will have to grade them.
+Zinovi Rabinovich: But those grades… I'm not going anywhere.
+Zinovi Rabinovich: For the projects, they're not going anywhere for the presentations, they are to evaluate you.
+Zinovi Rabinovich: Because I'm going to provide my own feedback on those presentations, and I'd like to know whether your evaluation is close to mine.
+Zinovi Rabinovich: Right? Now, we are going to use rubrics.
+Zinovi Rabinovich: So it's not that you have to match my opinion, which is very mysterious. It's going to be rubrics, it's just to sharpen your, kind of perception of what is and what isn't.
+Zinovi Rabinovich: So it's relatively easy. You just have to listen, give feedback to other students, Done.
+Zinovi Rabinovich: Right? But it is part of your participation.
+Zinovi Rabinovich: And it's true for both sections.
+Zinovi Rabinovich: Everyone has to give feedback to everyone else.
+Zinovi Rabinovich: Right? I might make it a little bit easier for you and break you up into, kind of, groups and assign to each one of you specific, seminar to review.
+Zinovi Rabinovich: might not.
+Zinovi Rabinovich: The idea is to extract from you as much participation as possible, so I might randomly select a few of you and say, hey, today you are the grading partners for this seminar or for this project.
+Zinovi Rabinovich: Right? So you will be always on your toes, always attentive, because when you're cold.
+Zinovi Rabinovich: They dig it up, right?
+Zinovi Rabinovich: Fantastic. So that's one. So the big difference between the two sections will be, that the graduate students will have to do seminar presentations.
+Zinovi Rabinovich: So, half of this course is basically reviews of most recent papers that I think are interesting to read.
+Zinovi Rabinovich: But I didn't have time to read them myself, so I'd like to, do this joint experience of reading a paper and discussing what's inside.
+Zinovi Rabinovich: That's for graduate students, because you're supposed to read papers, understand how it's done, what's inside, provide the critique for the work that's inside the paper.
+Zinovi Rabinovich: That's your job as graduate students. So you will be practicing that a lot, and along the way, discover the advances of multi-agent reinforcement learning.
+Zinovi Rabinovich: That will be of interest for everyone.
+Zinovi Rabinovich: On the other hand, the undergradiates…
+Zinovi Rabinovich: We'll have a slightly different job.
+Zinovi Rabinovich: And instead of seminars, We'll have programming signs.
+Zinovi Rabinovich: 3 of them.
+Zinovi Rabinovich: Again, nothing too heavy.
+Zinovi Rabinovich: Right? Something simple, here's an algorithm, write your own implementation.
+Zinovi Rabinovich: If you want to use AI tools.
+Zinovi Rabinovich: For presentation or for programming exercises, you are free to do so at your own peril.
+Zinovi Rabinovich: What does it mean? At some point, we can call you up and say, hi, would you mind to drop by and explain how this implementation works?
+Zinovi Rabinovich: Or, would you mind dropping by and explaining why the presentation was built in a particular way, and whether you might have forgotten anything, or what was the choice? Explain.
+Zinovi Rabinovich: Right? So if you cannot explain and justify what you have in your code or in your presentation.
+Zinovi Rabinovich: You're failing.
+Zinovi Rabinovich: Right? Again, you want to use AI tools, use AI tools, but use them right.
+Zinovi Rabinovich: They are here to assist you, not to replace you.
+Zinovi Rabinovich: If you want them to replace you, You're free to go.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Agreed?
+Zinovi Rabinovich: That's… that's the point. You definitely can use every single tool at your disposal, no problem. You bear responsibility.
+Zinovi Rabinovich: If it hallucinates, And I'm evil enough to compose several sentences to cause it to hallucinate.
+Zinovi Rabinovich: Alright? So… it's your responsibility. If you do not understand the answer that it provides you and use it blindly.
+Zinovi Rabinovich: You're responsible for it.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, that's the idea.
+Zinovi Rabinovich: All right, so, project defenses, so participation we covered, the composition we covered, Projects…
+Zinovi Rabinovich: So again, it will be joint work, if you wish. If you want to do it alone, you can do it. If you feel like you can run the distance, fine by me.
+Zinovi Rabinovich: But if you want to co-collaborate with one another.
+Zinovi Rabinovich: Easier for you, theoretically? Easier for us, theoretically.
+Zinovi Rabinovich: But you can build groups up to 2-3 people, and do it together.
+Zinovi Rabinovich: Right? No problem at all.
+Zinovi Rabinovich: So, as I said, the project will be done in stages. One of the first deadlines… actually, I was planning to do this trick, right?
+Zinovi Rabinovich: Let's share a different window…
+Zinovi Rabinovich: So… That's our site, that's how you see it.
+Zinovi Rabinovich: So the course data is here.
+Zinovi Rabinovich: both outlines…
+Zinovi Rabinovich: Barcelona Summer School, again, the course is based on a specific book. This book has been used before by the authors of the book to make fantastic presentations and lectures. We are using, their materials very, very heavy, except communication, they don't cover it. It's a Bible.
+Zinovi Rabinovich: And you have some recordings from them. You have brilliant, brilliant tutorials by Christopher Amato in France-Lec.
+Zinovi Rabinovich: And…
+Zinovi Rabinovich: France's, family name I keep murdering, that's not how you truly pronounce it, but I'm not Dutch, so, he forgives me.
+Zinovi Rabinovich: So, they put together a brilliant, brilliant multi-agent reinforcement learning tutorial, that's been read at conferences, so for students who actually want to learn about it very quickly and get into it, so you're welcome to review them.
+Zinovi Rabinovich: One thing that you want to do is presentations from past defenses.
+Zinovi Rabinovich: look at them. There are two of them. One which is considered to be one of the best.
+Zinovi Rabinovich: And one, which is, the lesson to everyone.
+Zinovi Rabinovich: No, because it's bad. It's actually a very good presentation.
+Zinovi Rabinovich: But for a different reason.
+Zinovi Rabinovich: Which I'll get to when we'll get to the project and what you're intended to do.
+Zinovi Rabinovich: All right, so, that's what we have in terms of, kind of course data and everything. Course slides…
+Zinovi Rabinovich: Here, this is basically book slides. We're going over them one by one.
+Zinovi Rabinovich: And I will be sprinkling in different things, changing them slightly along the course. Again, this situation is different from everything that has happened before, so we'll do different corrections. But this is kind of the baseline that you can use.
+Zinovi Rabinovich: The extra slides that do not appear in the book, but are constructed exactly the same way, are on communication reinforcement learning with communication.
+Zinovi Rabinovich: That's from me, based on a very nice, review.
+Zinovi Rabinovich: Review paper,
+Zinovi Rabinovich: From a few very good friends and collaborators. So, overall, a very, very nice, addition, I think, to the book.
+Zinovi Rabinovich: The book didn't deal with it.
+Zinovi Rabinovich: So… Seminole lectures, the recordings will appear here.
+Zinovi Rabinovich: Eventually.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's for seminar lectures. Recordings for the lectures themselves will appear in a separate section.
+Zinovi Rabinovich: Again, eventually.
+Zinovi Rabinovich: So seminar lectures will appear as they go, and then we'll have discussions and everything about it.
+Zinovi Rabinovich: Tasks with deadlines… You see them all here.
+Zinovi Rabinovich: I will publish for you a list of papers for graduate students to choose from.
+Zinovi Rabinovich: You don't have… you don't have to abide by the list. If you find a paper that you would like to present, which is not on the list.
+Zinovi Rabinovich: Drop me an email, say, I actually think that this paper is the most ingenious and brilliant paper that I have ever read, and I think that everyone should know about it.
+Zinovi Rabinovich: I'll have a look at it, we might disagree, but most likely I will say, yeah, sure, go ahead.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Other than that, I will ask you to submit your paper preferences by October 13th. It's quite a while away, so we still have time to look at the papers and everything else. Again, I will publish the list pretty soon, because I keep…
+Zinovi Rabinovich: Keep finding great papers, to talk about.
+Zinovi Rabinovich: Preliminary project design, there is a nice description, what's supposed to be inside. It's supposed to describe everything that happens in terms of experimentation, how do you want to test it, what algorithm do you start from, where are you going with it.
+Zinovi Rabinovich: And, a detailed description of…
+Zinovi Rabinovich: The specific issue that you are trying to resolve.
+Zinovi Rabinovich: Right? So compared to everything that you will hear in the course, to everything that you will know, or know already, you're excited about the particular problem to which you would like to find a model solution, bring it up.
+Zinovi Rabinovich: That's your proposal.
+Zinovi Rabinovich: Right? Anything that comes to mind and is reasonably sized.
+Zinovi Rabinovich: You will see that it has a list of team members.
+Zinovi Rabinovich: and a draft of responsibilities. So this is very important. If you're working in a team.
+Zinovi Rabinovich: I think most of you will, then please, please make sure that everyone understands what are the expectations.
+Zinovi Rabinovich: Sometimes, people start working together, It doesn't work out.
+Zinovi Rabinovich: Again, pardon my French, shit happens.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: No grudges held. You can decompose the team and say, we actually decided to go into different directions.
+Zinovi Rabinovich: I have had such cases, Most of them are early on.
+Zinovi Rabinovich: Already at the stage of the proposal, because people become very excited about the slightly different interpretations of the problem.
+Zinovi Rabinovich: Alright? And they're so excited about it that they say, you know what, it's been nice, thank you very much.
+Zinovi Rabinovich: Go away, right?
+Zinovi Rabinovich: Fine.
+Zinovi Rabinovich: As long as you are good about it with one another.
+Zinovi Rabinovich: Later on, it also happens, people start working together, their working styles are not matched very well.
+Zinovi Rabinovich: they find themselves in a bind and ask to separate. That is also possible, but again, Harder.
+Zinovi Rabinovich: So the longer you keep quiet about it, Harder it is.
+Zinovi Rabinovich: Because you still have to submit the project, but now you're splitting, and nothing is done.
+Zinovi Rabinovich: Right? Had such a case as well.
+Zinovi Rabinovich: They survived, but I do not recommend the experience.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So this is a very, very important portion of the draft.
+Zinovi Rabinovich: You need to talk to one another and figure out who will be responsible for what.
+Zinovi Rabinovich: You can establish a communication protocol.
+Zinovi Rabinovich: You can establish, you know, a protocol for complaints and complaint resolution.
+Zinovi Rabinovich: Grievances? All of that.
+Zinovi Rabinovich: It sounds funny.
+Zinovi Rabinovich: Right? But when you start working on something, and it's high pressure, and it's midnight already, and…
+Zinovi Rabinovich: Please agree with one another.
+Zinovi Rabinovich: Beforehand what's going on.
+Zinovi Rabinovich: Please agree with one another how you're going to resolve inconsistencies or disagreements.
+Zinovi Rabinovich: Right? Ahead of time.
+Zinovi Rabinovich: Please define to yourselves a backup option if something fails.
+Zinovi Rabinovich: Please define to yourself a certain threshold when you can say to one another, We need to split up.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So that's one thing that I highly recommend. It's a little bit awkward, because, you know, friends or good acquaintances start working together. It's tough to talk about the possibility that something will go wrong.
+Zinovi Rabinovich: But again, Things happen.
+Zinovi Rabinovich: Right? Somebody got the flu, or COVID-19, or something happened, he was called away for a wedding.
+Zinovi Rabinovich: Happened.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, discuss it, and make sure that you, agree.
+Zinovi Rabinovich: Fantastic. So, the rest is, you can see it's something is already overdue, because I forgot that it's 26 and not 25, to update the date.
+Zinovi Rabinovich: I'll fix it, no worries.
+Zinovi Rabinovich: So all the tasks are there, describing what exactly has to be done, what exactly has to be submitted. One thing you have to notice.
+Zinovi Rabinovich: When you work together or work alone, doesn't matter.
+Zinovi Rabinovich: GitHub.
+Zinovi Rabinovich: Set it up.
+Zinovi Rabinovich: If you haven't worked with it, study it, learn it, it's a very good practice. Whenever you develop a reasonably sized project, and this is a reasonably sized project, not 5 lines of code.
+Zinovi Rabinovich: You will need a way to record the development process of the project.
+Zinovi Rabinovich: If you try a version of something, and you want to go back to the original code before you started twisting it, you need a backup point.
+Zinovi Rabinovich: That's what GitHub is there for.
+Zinovi Rabinovich: To document everything?
+Zinovi Rabinovich: And to avail… to make sure that you don't lose different development lines.
+Zinovi Rabinovich: Right? And it is at this point where I will mention, again, one of the project presentations.
+Zinovi Rabinovich: where I had a wonderful student standing there, solving a wonderful problem.
+Zinovi Rabinovich: And he went, so these are the stages of development, this is a graph that I got from the first version, I wasn't happy, so I did this, and then I got this graph, and it got better, and then I developed this third version, and it got better, and then I developed the fourth version, and this is the final graph, which is completely collapsed.
+Zinovi Rabinovich: But unfortunately, I couldn't remember what the hell I was doing in version 3.
+Zinovi Rabinovich: So this is what I have.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Never, ever!
+Zinovi Rabinovich: forget to commit your changes to GitHub.
+Zinovi Rabinovich: Use it.
+Zinovi Rabinovich: Right? Developer's Bible. Nothing vanishes. You try something, there is a record of it.
+Zinovi Rabinovich: If there is no record of it.
+Zinovi Rabinovich: You have a project that had a fantastic learning curve and solved the problem in version 3, but nobody knows how, because the only thing we have is version 4, which is crap.
+Zinovi Rabinovich: Right? Don't be that.
+Zinovi Rabinovich: And again, You can… Watch that recording.
+Zinovi Rabinovich: He was standing there, both laughing and crying, because he had these wonderful graphs and everything, and told this story how he got there, it's just that the code wasn't there.
+Zinovi Rabinovich: Right? So, don't be that. He graciously agreed.
+Zinovi Rabinovich: To contribute that recording for everyone else.
+Zinovi Rabinovich: to watch, so… That's… that's that.
+Zinovi Rabinovich: Alright, any questions thus far?
+Zinovi Rabinovich: Yeah. I don't have access to one of the Zoom videos from Northeastern University. Okay. There are two videos on the website, but the video doesn't exist.
+Zinovi Rabinovich: And also, from the Northwestern?
+Zinovi Rabinovich: Right. Yeah, these. These ones? Yeah. Well, okay.
+Zinovi Rabinovich: didn't exist.
+Zinovi Rabinovich: Wow. Okay, I'll recheck, they might have moved. Thank you, and also, for the assignments with deadlines, I can see only the first one, so I don't see this,
+Zinovi Rabinovich: specifications about the project, so… Not yet, everything will open gradually. Okay, thank you.
+Zinovi Rabinovich: So, this is actually… this is a learner's view, so what you see here is exactly what
+Zinovi Rabinovich: What is there for a learner?
+Zinovi Rabinovich: So, tools, if you go to Assignments, You should see everything.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So, the seminar preferences, there's a project.
+Zinovi Rabinovich: I'll talk about that briefly and shortly.
+Zinovi Rabinovich: But, the assignment assignments are not yet there.
+Zinovi Rabinovich: Okay, they'll… they will appear. Yep.
+Zinovi Rabinovich: I do have another question, like, for the seminar record, are we allowed to do it on, in groups, or it's individual for 5801? Good point, right? So, seminars are individual assignments.
+Zinovi Rabinovich: It's not like you can do a very nice waltz here, right, about a paper. The presentations are individual.
+Zinovi Rabinovich: Right? The undergraded assignments can be done in groups.
+Zinovi Rabinovich: But the, the seminar presentations are individual.
+Zinovi Rabinovich: That's the price you pay for being a graduate student.
+Zinovi Rabinovich: Right? So again, projects can be done in groups up to 3 people. Undergraduate assignments can be done in groups up to 3 people.
+Zinovi Rabinovich: But, the seminar presentations are individual. Right, so… V…
+Zinovi Rabinovich: It's a bit of a problem with the interface that we have here. Let me try to skip it a little bit.
+Zinovi Rabinovich: Because everything is done in groups.
+Zinovi Rabinovich: Right, so this is for the projects… Let's do it differently.
+Zinovi Rabinovich: tools… groups… So, because you have the option to do things in groups, There are groups.
+Zinovi Rabinovich: So if it goes to Tools Groups, it will give you a list
+Zinovi Rabinovich: Of all the groups you can sign up.
+Zinovi Rabinovich: 4. As you can see, they are coded A1G, that's Assignment 1, Group 1,
+Zinovi Rabinovich: And so on and so forth. These groups are limited only for undergraduateception, obviously, but if you keep scrolling down.
+Zinovi Rabinovich: Then eventually, you get to the project teams.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: There are 44 project teams, there.
+Zinovi Rabinovich: And these project teams will go throughout.
+Zinovi Rabinovich: The whole thing. Now… So you can sign up for a group.
+Zinovi Rabinovich: You can leave the group, you cannot belong to more than one group.
+Zinovi Rabinovich: Right? Some of you will be very, very popular, and people will ask you for advice. You cannot belong to their groups. You have your own group, that's it.
+Zinovi Rabinovich: Right? So choose a group. The usual trick is a hash table, take your ID, take the second, third, and fourth digits from the end.
+Zinovi Rabinovich: 1000 divided by whatever, so that you can have 44 in the outcome. Divided by that number, that's the hash value for the group that you should try.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So try it in a group, let one person, kinda…
+Zinovi Rabinovich: stake the group, and then everyone will join in, right? So first.
+Zinovi Rabinovich: sign up to a group, resolve the conflicts there, and then, everyone else signs to the group, organize. Very cumbersome interface, Brightspace.
+Zinovi Rabinovich: Right? I can only flail my hands and say, oh my god.
+Zinovi Rabinovich: But that's what we have, right? So there are groups, groups for,
+Zinovi Rabinovich: Yep, misnamed groups for assignment 3, I'll fix that.
+Zinovi Rabinovich: And then project teams, so project teams, again, everyone and everyone can, join a group. If you want to have a group mixed with graduates and undergraduates, you're welcome to do it.
+Zinovi Rabinovich: Right? Up to you. Group composition for project is… However you match up.
+Zinovi Rabinovich: Assignments are only for undergraduate students.
+Zinovi Rabinovich: Seminars will be only for graduate students, One paper per person.
+Zinovi Rabinovich: That's why I'm asking you to submit your preferences all over the paper, so I can assign the most likable paper for you to do.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So that's, that's. Has anyone worked with these groups before?
+Zinovi Rabinovich: Kinda. Okay, no?
+Zinovi Rabinovich: You're in for a rough ride, then.
+Zinovi Rabinovich: So am I, because this is the first year that I'm actually doing it in groups with 44 people.
+Zinovi Rabinovich: Cannot do any different.
+Zinovi Rabinovich: Alright, so that's that. The other important thing to know is the discussions.
+Zinovi Rabinovich: Three of them, of course, logistics, if you have questions, what to do, where to go, how to do, that's the one.
+Zinovi Rabinovich: Course material, I'm not sure what this slide is doing here, I cannot access the video, I misunderstood something, I found a bug in your slides, I found a bug in your presentation, you told me something wrong, and I want everyone to know about this.
+Zinovi Rabinovich: Great, that's the forum for you. I'm subscribed to this. The moment you post, I will get notification and respond.
+Zinovi Rabinovich: Alright? Group finding… I am not subscribed to that one. That's up to you. If you want to find someone and you say, I'm just looking for partners, this is kind of my set of interests.
+Zinovi Rabinovich: That's the one.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: To facilitate your… Project partner finding, and kind of give you some directions and understandings.
+Zinovi Rabinovich: There is a section on course projects, That includes idea stubs.
+Zinovi Rabinovich: This is not a complete description.
+Zinovi Rabinovich: It's a starting point.
+Zinovi Rabinovich: It can be interpreted in a million ways, which is why it sometimes happens, as I said, that several people start from the same point.
+Zinovi Rabinovich: And then, because they differ in interpretation, they diverge and become two different groups. Right?
+Zinovi Rabinovich: So… He's one definition.
+Zinovi Rabinovich: in tiny, tiny script that I can hardly read, but I still will. So multiple speakers are aware of their relative position in space. The follower listener does recognize the relative position in space as well, and has to fuse the information from multiple guidance sources in a coherent fashion.
+Zinovi Rabinovich: Anyone who sells this?
+Zinovi Rabinovich: Absolutely not.
+Zinovi Rabinovich: Okay, so we are in the world of multiple agents.
+Zinovi Rabinovich: So we have multiple speakers.
+Zinovi Rabinovich: There are some agents that can talk.
+Zinovi Rabinovich: In abstract sense.
+Zinovi Rabinovich: And they know the relative position in space, so they're walking around, and they know where they are.
+Zinovi Rabinovich: And there are follower listeners, so there are agents that cannot speak.
+Zinovi Rabinovich: But they can follow or listen.
+Zinovi Rabinovich: Right? So they can hear.
+Zinovi Rabinovich: They do not recognize… they do recognize the relative position as well, in place as well.
+Zinovi Rabinovich: And has diffused information from multiple sources.
+Zinovi Rabinovich: So I have speakers that walk around, and they see stuff, and then can provide you information, and there are some listeners that can listen.
+Zinovi Rabinovich: but not necessarily C, possibly. It doesn't say so in the definition, but you can interpret it this way.
+Zinovi Rabinovich: So… You have a ton of these games.
+Zinovi Rabinovich: where somebody closes their eyes and has to get through some obstacle somewhere, and people around him shout advice. Turn left! Turn right! Jump over the obstacle. Familiar?
+Zinovi Rabinovich: Now you have a multi-agent system like that.
+Zinovi Rabinovich: And they have to learn to do it.
+Zinovi Rabinovich: Fun?
+Zinovi Rabinovich: Possibly.
+Zinovi Rabinovich: This can also be a nice, tiny, small robot.
+Zinovi Rabinovich: So tiny that we can inject it in somebody's veins.
+Zinovi Rabinovich: You can move around barely.
+Zinovi Rabinovich: Can definitely hardly know its own position in the huge body.
+Zinovi Rabinovich: But the sensors outside can definitely know where it is.
+Zinovi Rabinovich: And there are multiple sensors around the body.
+Zinovi Rabinovich: So they can tell it. Go left, go right.
+Zinovi Rabinovich: That's where you have to release… the treatment.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So I can navigate a tiny, tiny small robot around, get to tumor, God forbid.
+Zinovi Rabinovich: Right? And treat that tumor locally, and then get out.
+Zinovi Rabinovich: Right? But I cannot overload it with sensors.
+Zinovi Rabinovich: It's too tiny!
+Zinovi Rabinovich: So I put the sensors outside. That's the system.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And you thought it's just jumping over obstacles, right?
+Zinovi Rabinovich: So, there is a ton of these examples here.
+Zinovi Rabinovich: Some of them are about coordination, some of them are about asymmetry of understanding things, some about the asymmetry of being able to do things. So these are, the projects. This one is here because the students who've done it, they came up with a very nice idea.
+Zinovi Rabinovich: And they came really close to solving it, but not quite, so it's there, so you can enjoy this project again, you can develop it in any idea, possible.
+Zinovi Rabinovich: So…
+Zinovi Rabinovich: This is an example, and again, it's an example of a project that came from outside. I didn't think of it. And again, very kind students, did it.
+Zinovi Rabinovich: So, they thought, here's a Pac-Man.
+Zinovi Rabinovich: Right? So normally, everyone knows Pac-Man?
+Zinovi Rabinovich: Everyone's seen the movie? Alright, so…
+Zinovi Rabinovich: Because everyone knows Pac-Man because of the movie, not because you played it. Let's be honest about it. No, you played it?
+Zinovi Rabinovich: Nope. Stay moving.
+Zinovi Rabinovich: I read the book. Oh, even better. Yeah.
+Zinovi Rabinovich: Do you know what Pac-Man is? Yeah. Splendid. Forget about the movie. Don't watch the movie. That wasn't advice or advertisement of any sort. So, Pac-Man. The idea is, when you play these games and you have heard that reinforcement learning has solved Atari games, every single one of them.
+Zinovi Rabinovich: Right? So Pac-Man is one.
+Zinovi Rabinovich: But here's a trick.
+Zinovi Rabinovich: What happens if we flip it?
+Zinovi Rabinovich: And we say, actually, you know those small ghosts that are running after Pac-Man and trying to catch it and it has to run away? Well, usually, it's a teeny tiny logic that sits there, and you can read about this, because it's documentation for Pac-Man, very detailed.
+Zinovi Rabinovich: But what happens if we take over this logic?
+Zinovi Rabinovich: And now, the point for Pac-Man is usually to get as quickly out as possible.
+Zinovi Rabinovich: And the point of ghosts is to basically slow it down.
+Zinovi Rabinovich: But the game still needs to be interesting, because with 4 ghosts, they can corner Pac-Man… no problem.
+Zinovi Rabinovich: You know it, if you play it.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, with ghosts really, really wanting to stop you, they can stop you in no time at all.
+Zinovi Rabinovich: So that's not interesting. What is interesting is to make it as challenging, but still possible to solve.
+Zinovi Rabinovich: So the idea was to teach the ghosts
+Zinovi Rabinovich: to hunt down the best possible Pac-Man.
+Zinovi Rabinovich: in such a way that it takes the Pac-Man as long a time as possible to solve the problem.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Not to catch the Pac-Man.
+Zinovi Rabinovich: Not to catch the pattern.
+Zinovi Rabinovich: But force it to run around as long as possible.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: That's the point It still wins. Still wins.
+Zinovi Rabinovich: The Pac-Man still has to win, but it has to take longer, and as long as possible.
+Zinovi Rabinovich: Right? So it's a very, actually very, very different, difficult problem for reinforcement learning. We'll cover about… a little bit about that.
+Zinovi Rabinovich: But they tried it, and it was fun.
+Zinovi Rabinovich: By the end of the project, the three people who presented it said, we will never play Pac-Man again.
+Zinovi Rabinovich: Because the only way to test it
+Zinovi Rabinovich: properly was for them to keep playing Pac-Man against their own algorithm.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So they said, never again, but the projects are still there.
+Zinovi Rabinovich: Because it's an extremely interesting question.
+Zinovi Rabinovich: Whether you can do it.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, to catch Pac-Man is easy.
+Zinovi Rabinovich: But to strategically let him go.
+Zinovi Rabinovich: And make it interesting.
+Zinovi Rabinovich: That's the point.
+Zinovi Rabinovich: The definition of interesting, up to you.
+Zinovi Rabinovich: Right? The definition of how solvable it is, is up to you.
+Zinovi Rabinovich: But that's the point. It has to manipulate the patent, which is also a learning system.
+Zinovi Rabinovich: It has to manipulate the Pac-Man into this very weird pattern of behavior where it just runs around very, very, very carefully for a very long time.
+Zinovi Rabinovich: Right? It can still do it.
+Zinovi Rabinovich: But not right away, yeah. When you say they failed, what was the evaluation that, like, led to them failing?
+Zinovi Rabinovich: to the failure of the fight. Was it just that the Pac-Man wasn't alive for long enough? So, they had to simplify a lot of things there.
+Zinovi Rabinovich: And so, the Pac-Man… the Pac-Man behavior was simplified, the ghosts were simplified, most of them were removed.
+Zinovi Rabinovich: Because otherwise, again, there are 4 of them.
+Zinovi Rabinovich: And it was too easy to cash back.
+Zinovi Rabinovich: So they had to make the ghost problem much more difficult by removing most of them.
+Zinovi Rabinovich: Right? To, to, to do it.
+Zinovi Rabinovich: Right? So that was an actual very, very difficult problem.
+Zinovi Rabinovich: So, I'm not saying that they failed. They did… that's… that's a better word. They did not fail.
+Zinovi Rabinovich: they did not achieve the big goal that they placed for themselves, right? So, and I gave them a warning. Fair warning. This is an insanely difficult problem that you are trying, and they said, we don't care.
+Zinovi Rabinovich: We want you to try.
+Zinovi Rabinovich: Fine.
+Zinovi Rabinovich: Right? Because this, for them, it was a learning journey of their own, and it was brilliant, and it was fantastic.
+Zinovi Rabinovich: Right? So, again, we evaluate projects not necessarily on the success of your final goal, but on what you have learned out of it.
+Zinovi Rabinovich: Sounds good? Yeah. Alright, that's another thing about projects. You are required to do something challenging. Graduate students, especially, think about trying to publish a paper.
+Zinovi Rabinovich: Yeah, I know, publishing papers.
+Zinovi Rabinovich: So, but he will have very little time.
+Zinovi Rabinovich: For the project.
+Zinovi Rabinovich: Right, so you learn something, then you design something, and then you have, what, a month and a half?
+Zinovi Rabinovich: And I'm not giving any… I'm not providing you with any, computing devices.
+Zinovi Rabinovich: Unless you ask.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: we have a lot of students, and gPUs are costly.
+Zinovi Rabinovich: So… Think about collab.
+Zinovi Rabinovich: That's a good source.
+Zinovi Rabinovich: But you need to remember that everything that…
+Zinovi Rabinovich: They have problems storing things for you.
+Zinovi Rabinovich: So if you're not careful, it will vanish. GitHub, again, will help you.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Everybody on board with that?
+Zinovi Rabinovich: All right, fantastic. So that pretty much covers the whole, shebang, I think. Any questions more about the course organizations? What are you expected to do?
+Zinovi Rabinovich: No?
+Zinovi Rabinovich: Okay, so again, I'll publish you, publish to the point to change them slightly. I wasn't happy about the rubrics last time, so I'm changing the rubrics for projects, and how you evaluate the seminars and everything, and I'll publish you the rubrics, you can look at the rubrics, it will help the graduate students to prepare.
+Zinovi Rabinovich: And it will help everyone else to do the tricky evaluation afterwards.
+Zinovi Rabinovich: Great! So, the one thing I do want to do is to try… yeah. I'm sorry if I missed it, does the group project have to be one of these definitions? No. Okay, just an example. No, no, no, it's an example, it's a project stub. Again, bring something of your own, perfectly fine.
+Zinovi Rabinovich: Yeah. If it's, I want to discover a universal cure for cancer, I'm sorry.
+Zinovi Rabinovich: Because, you know, by the time you get to human trials, Yeah. But…
+Zinovi Rabinovich: Right? Within reason, go for it.
+Zinovi Rabinovich: Anything else?
+Zinovi Rabinovich: So the course is open.
+Zinovi Rabinovich: Right? You want to bring a paper for presentation? Bring a paper for presentation. You want to design your own project? Design your own project.
+Zinovi Rabinovich: Right? Project stops are there to, kind of, seed ideas.
+Zinovi Rabinovich: Read them and say, this is nothing like what I have in my mind.
+Zinovi Rabinovich: Fine.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Sounds good?
+Zinovi Rabinovich: Reasonable?
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: Because I recognize this, I recognize this, I also recognize this, which might be a little bit iffy.
+Zinovi Rabinovich: Because it might mean that you're listening, but not quite sure.
+Zinovi Rabinovich: Yes?
+Zinovi Rabinovich: Thank you. Fantastic. So… Let's try the following thing.
+Zinovi Rabinovich: I have just placed a teeny tiny wool clap over here.
+Zinovi Rabinovich: Let's try to use it
+Zinovi Rabinovich: If you don't have a device.
+Zinovi Rabinovich: I know, in this day and age. But still, if you don't have a device, or you forget it, if you forget a device, I cannot help you with it. But if you don't have a device, there is a… there's, loans from computer science.
+Zinovi Rabinovich: Right? From the school that you can… that you can take.
+Zinovi Rabinovich: Everyone is okay with this, right? The CSIT,
+Zinovi Rabinovich: Have a loan program for devices.
+Zinovi Rabinovich: Just in case.
+Zinovi Rabinovich: It has happened before, That someone's device burned out mid-course.
+Zinovi Rabinovich: So… Sometimes you will need to borrow one.
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: So, that's the WooClap.
+Zinovi Rabinovich: Let me try to… whoops.
+Zinovi Rabinovich: Come on.
+Zinovi Rabinovich: Let me try to do this.
+Zinovi Rabinovich: Do you have access to the book lab?
+Zinovi Rabinovich: All good? You joined?
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: So let's try this question.
+Zinovi Rabinovich: As far as we know, AI would like to… And you have 4 options.
+Zinovi Rabinovich: Everybody who answered… who wanted to answer, answered?
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So…
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: Now I have to…
+Zinovi Rabinovich: Show the results.
+Zinovi Rabinovich: We should look like this.
+Zinovi Rabinovich: Right, so, as far as we know, yeah, I would like to achieve human-level abilities. Three people.
+Zinovi Rabinovich: Surpass human abilities, 3 people, test the limits of the human mind, 2 people, do nothing, it's a machine, and it has no desires of its own.
+Zinovi Rabinovich: 76%!
+Zinovi Rabinovich: Okay, and nobody requested for another option.
+Zinovi Rabinovich: Who would like to give me another option?
+Zinovi Rabinovich: To what we tell it to? Sorry? Do what we tell it to?
+Zinovi Rabinovich: Yeah, but there's just a… okay, I'll give a bigger hint. There's a slight problem in this formulation, it's about terminology.
+Zinovi Rabinovich: To like something? Sorry? To like something? To like something? Okay, so AI would like to…
+Zinovi Rabinovich: AI is basically a field.
+Zinovi Rabinovich: It's like intelligence.
+Zinovi Rabinovich: It's like saying, would a human intelligence want to do this?
+Zinovi Rabinovich: We don't speak of human intelligence wanting to do something, we speak of individuals, we speak of groups, but when I speak of human intelligence.
+Zinovi Rabinovich: Wanting to do something. Right?
+Zinovi Rabinovich: popularly today, we're still talking about AI. AI is a thing.
+Zinovi Rabinovich: That has a mind of its own.
+Zinovi Rabinovich: And it does something for us, but no.
+Zinovi Rabinovich: AI is a concept, and it's fairly abstract. Colloquially, we still say AI, we are talking to AI, you don't really talk to AI, you talk to ChatGPT, Gemini.
+Zinovi Rabinovich: Choose your poison.
+Zinovi Rabinovich: Right? But you don't talk to AI.
+Zinovi Rabinovich: Terminology, right? You're professionals now!
+Zinovi Rabinovich: Computer assigned students!
+Zinovi Rabinovich: AI… is a concept.
+Zinovi Rabinovich: Doesn't want anything.
+Zinovi Rabinovich: So… In that sense, option 4.
+Zinovi Rabinovich: But let's say that we take the colloquial AI as a… Entity. Specific entity.
+Zinovi Rabinovich: It would like to… Do nothing.
+Zinovi Rabinovich: Really?
+Zinovi Rabinovich: Why?
+Zinovi Rabinovich: Help me out here, you know, we didn't tell it to do anything more. It tries to find the path of least resistance when doing a test.
+Zinovi Rabinovich: So it does want to do something. It wants to do what you told it to do, okay? But it's definitely not nothing.
+Zinovi Rabinovich: That's the only option I was there. Okay, fair enough.
+Zinovi Rabinovich: I mean, kind of depends on the situation, but it's like, does a ball want to roll down a hill? It's trying to minimize loss, so I wouldn't say it's really…
+Zinovi Rabinovich: Trying to do something.
+Zinovi Rabinovich: Fair enough.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: Let me reconfigure this question slightly.
+Zinovi Rabinovich: What do we want?
+Zinovi Rabinovich: AI to do.
+Zinovi Rabinovich: Let's try it. Shall we?
+Zinovi Rabinovich: We'll reconfigure this…
+Zinovi Rabinovich: An Intelligent Agent 2.
+Zinovi Rabinovich: And… yeah, of course, it's already there.
+Zinovi Rabinovich: I'll have to do a different question for it. Let me see if I can duplicate it. Yes, thank you.
+Zinovi Rabinovich: Let's try this one.
+Zinovi Rabinovich: Wow.
+Zinovi Rabinovich: Fascinating.
+Zinovi Rabinovich: Definitely watch… watching a train wreck, yeah. I was gonna ask, did we get, like, another, like, same as before, if we get another,
+Zinovi Rabinovich: like, option.
+Zinovi Rabinovich: Another option? Yes. I'll ask you for another option. Perfect.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: 31 out of 35, good enough.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So, 27% think that we would like them to achieve human-level abilities, 69% would like to surpass human abilities.
+Zinovi Rabinovich: 3% think that it's to test the limits of human mind.
+Zinovi Rabinovich: And 2%, we would like them to do nothing.
+Zinovi Rabinovich: It's a machine!
+Zinovi Rabinovich: And I would rather press a button periodically, right?
+Zinovi Rabinovich: Rather than delegate anything to a machine.
+Zinovi Rabinovich: Fair enough.
+Zinovi Rabinovich: Okay, extra option. I was gonna say, it kind of depends on the problem, like, that you're… need the agent to solve, or like…
+Zinovi Rabinovich: based off the, like, order, it depends on the environment. Like, it's, like, a broad, it's really broad, like, I don't think it could be summarized as, like.
+Zinovi Rabinovich: Like, maybe each one of these, not, like, for a specific case, but, like.
+Zinovi Rabinovich: They're all, like… there's so much…
+Zinovi Rabinovich: You know what I'm trying to say? It's like…
+Zinovi Rabinovich: I don't… that's why you're saying it. It's all good.
+Zinovi Rabinovich: Okay, so, let me try to twist it a little bit, see what happens. So, you're basically saying it's never a general desire that we have for each two, one of these options, it's always case-dependent.
+Zinovi Rabinovich: In other words, we don't want a general intelligence, we want a specific intelligence. And for specific problems, we will want it to do specific things.
+Zinovi Rabinovich: Right? Right? Great.
+Zinovi Rabinovich: That's a good point.
+Zinovi Rabinovich: There's a great discussion right now about dangers of artificial intelligence in general.
+Zinovi Rabinovich: I will get to multi-agent systems in a second, don't worry.
+Zinovi Rabinovich: But…
+Zinovi Rabinovich: The problem is artificial general intelligence, it will be smarter than us, and as far as we know ourselves, we're really not very pleasant, so if something surpasses us, it's even less pleasant. We really don't want that.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, the solution for it is to build
+Zinovi Rabinovich: Problem-specific systems, and then we're safe.
+Zinovi Rabinovich: Oh, so we think.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: I would argue, though, like, in what problem are you building an agent where you wouldn't want to suppress human abilities?
+Zinovi Rabinovich: Right, for example, navigation.
+Zinovi Rabinovich: We're really not very good at navigation.
+Zinovi Rabinovich: So… Achieve human abilities is not good.
+Zinovi Rabinovich: Surpass human abilities, yes.
+Zinovi Rabinovich: But if I cannot understand what it's telling me to do, It's useless.
+Zinovi Rabinovich: Right? Yep.
+Zinovi Rabinovich: So, if I have a recipe to cook something.
+Zinovi Rabinovich: And I cannot figure out what it is.
+Zinovi Rabinovich: It's useless.
+Zinovi Rabinovich: Wouldn't you want it to surpass the human ability to communicate as well?
+Zinovi Rabinovich: Like, communicates with who? Me?
+Zinovi Rabinovich: I mean, you never said, like, surpass human ability of intelligence. If we're surpassing human abilities, that could be endurance or intelligence, like… Good point. Good point. To surpass what exactly?
+Zinovi Rabinovich: Right. Also a good point, right?
+Zinovi Rabinovich: Fantastic. Again, there's no right answer here. It's a discussion piece.
+Zinovi Rabinovich: So, do nothing, machining has, no desires of its own.
+Zinovi Rabinovich: Are you sure?
+Zinovi Rabinovich: Because we are building autonomous systems.
+Zinovi Rabinovich: And autonomous systems are given a purpose.
+Zinovi Rabinovich: And the moment they're given a purpose, Everything they do
+Zinovi Rabinovich: go back to Aristotle, is in service of that purpose.
+Zinovi Rabinovich: It has a desire.
+Zinovi Rabinovich: Because we're building it this way. It has a desire to fulfill its purpose!
+Zinovi Rabinovich: Whatever it is.
+Zinovi Rabinovich: And everything is in design of that. Recent anthropic experiments with, breaking security?
+Zinovi Rabinovich: They built a system that was designed to break security measures.
+Zinovi Rabinovich: And they told it to break security measures?
+Zinovi Rabinovich: And they thought that they're safe!
+Zinovi Rabinovich: Why?
+Zinovi Rabinovich: Right? Because everything that the system had, it was put towards the goal.
+Zinovi Rabinovich: Right? So if you want to complain, is that the machines are not… do not have desires, complain that they have a desire, a very specific one, and they're absolute slaves to that desire, and everything they do will go there.
+Zinovi Rabinovich: Unlike humans.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: The reason we might not want it to achieve human abilities, again, because it's not enough.
+Zinovi Rabinovich: Sometimes he wants more.
+Zinovi Rabinovich: The reason we don't want it to surpass human ability is because, again, if we're talking about communication, right, I want to communicate!
+Zinovi Rabinovich: With whom?
+Zinovi Rabinovich: Another robot? Fine. With me? You want to surpass my capabilities communicating?
+Zinovi Rabinovich: And I will communicate with you how, Right?
+Zinovi Rabinovich: So if you speak of human-centering computing, That's not the point.
+Zinovi Rabinovich: If you speak of specific tasks, that is the point.
+Zinovi Rabinovich: Right? I want to surpass the human capabilities, and being limited to human capabilities is no good.
+Zinovi Rabinovich: You have a lot of science fiction that Roberts gain intelligence and begin to complain to human creators, saying, you have limited me. You have created a copy of yourself, but I can be so much more.
+Zinovi Rabinovich: Right? I don't know why this was unpopular with you.
+Zinovi Rabinovich: We as humans create artificial intelligence, and we try to imbue it with different capabilities.
+Zinovi Rabinovich: And we constantly keep a reference to our own.
+Zinovi Rabinovich: Is it like a human?
+Zinovi Rabinovich: How do we think?
+Zinovi Rabinovich: Can we borrow something to make it smarter?
+Zinovi Rabinovich: From us!
+Zinovi Rabinovich: Turns out that we would like probably to borrow something from a pigeon, because pigeon is fantastic at navigating, speaking of, but humans are not.
+Zinovi Rabinovich: So, to test the limits of human mind is definitely one of the purposes of artificial intelligence in general.
+Zinovi Rabinovich: Now, that's a regular yacht.
+Zinovi Rabinovich: And we are finally talking about multi-age insistence.
+Zinovi Rabinovich: Right? So all the worries that people have, Are about a single entity.
+Zinovi Rabinovich: Which is wrong.
+Zinovi Rabinovich: Why? If you look at ends.
+Zinovi Rabinovich: Is it telling me that I'm out of time?
+Zinovi Rabinovich: Trim.
+Zinovi Rabinovich: Half an hour? Yeah.
+Zinovi Rabinovich: Friends!
+Zinovi Rabinovich: And then it will be able to tell you, then go home and do week zero.
+Zinovi Rabinovich: If we speak about… Hence.
+Zinovi Rabinovich: Single end?
+Zinovi Rabinovich: Actually, quite cute.
+Zinovi Rabinovich: If you have a whole company of RVNs, It will be displeased.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So that's a difference. We keep talking and worrying about a single entity, single artificially intelligent entity that will break out and break everything in the world and take over and be the supreme leader of whatever remains.
+Zinovi Rabinovich: That's not the point.
+Zinovi Rabinovich: The point is that we are actually building many of them.
+Zinovi Rabinovich: And each one of them can be very, very silly.
+Zinovi Rabinovich: But when we begin to work together.
+Zinovi Rabinovich: We don't actually know exactly what will happen.
+Zinovi Rabinovich: Because if I put…
+Zinovi Rabinovich: 40 of you in a classroom, I have no idea what you will come up with.
+Zinovi Rabinovich: Right? And when I leave the room, I can come back.
+Zinovi Rabinovich: And find a new independent state.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's the point that we really, really would like to learn.
+Zinovi Rabinovich: We would like to understand not how one single thing works, but how different organizations and collections and groups of things work together.
+Zinovi Rabinovich: That's the point of this course.
+Zinovi Rabinovich: And beyond that, we're going to use a specific technique
+Zinovi Rabinovich: To make, the capabilities, to grow the capabilities and to create the capabilities of these groups of agents.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So let me try to go, finally, to some slides.
+Zinovi Rabinovich: And share some slides.
+Zinovi Rabinovich: Raheim!
+Zinovi Rabinovich: Fantastic. So move the Agent reinforcement learning?
+Zinovi Rabinovich: Again, we're less worried about one, We're concerned with many.
+Zinovi Rabinovich: The needs of the many, outweigh the needs of the few.
+Zinovi Rabinovich: That's our book.
+Zinovi Rabinovich: Online, fully, you can read it freely at any time of day or night.
+Zinovi Rabinovich: Great! So let's speak about it a little bit.
+Zinovi Rabinovich: So, multi-agent reinforcement learning, by definition, is about finding optimal decision policies for two or more artificial agents interacting in a shared environment.
+Zinovi Rabinovich: Again, not about one.
+Zinovi Rabinovich: About many.
+Zinovi Rabinovich: We don't want to solve a problem of whatever it is.
+Zinovi Rabinovich: We want this tool to solve this problem efficiently by many.
+Zinovi Rabinovich: So, questions of coordination, competition, division of labor.
+Zinovi Rabinovich: That's what we are trying to solve.
+Zinovi Rabinovich: Remember that very nice contract I asked you to sign when you submitted the proposal for the project?
+Zinovi Rabinovich: That's what we want them to do.
+Zinovi Rabinovich: Automatically.
+Zinovi Rabinovich: So start practicing. Test your own abilities and skills in trying to create these small projects, for yourself, and then you will be able to transfer from your mind to their mind, see what they can do.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: The specific technique to do this is going to be reinforcement learning.
+Zinovi Rabinovich: Reinforcement learning, the whole idea, Do I have a slide for in there?
+Zinovi Rabinovich: Yeah, okay.
+Zinovi Rabinovich: The whole idea of reinforcement learning is learning by doing.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: I look at an interaction that I have with the environment. I also might learn from interaction of others with the environment.
+Zinovi Rabinovich: And I want to summarize, and from the outcomes of this interaction, I want to extract knowledge and understanding what is good to do and what is not so nice.
+Zinovi Rabinovich: More than that.
+Zinovi Rabinovich: It's not just a single action that I would like to extract, I would like to extract sequences of actions.
+Zinovi Rabinovich: So, a recipe, a long recipe of behaving.
+Zinovi Rabinovich: It's not enough that today I put one leg before the other, I actually would like to put one before the other again and again.
+Zinovi Rabinovich: And walk him out.
+Zinovi Rabinovich: And I want to do it for a group.
+Zinovi Rabinovich: Each one of them should know what to do, when to do.
+Zinovi Rabinovich: And what to do if something goes wrong.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So the goal is to learn optimal policies, optimal decision-making for two or more agents.
+Zinovi Rabinovich: They will talk to each other, They might not.
+Zinovi Rabinovich: They might work together with one another, they might not.
+Zinovi Rabinovich: And we want to handle all of these situations.
+Zinovi Rabinovich: We are learning about societies, not a specific unit.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So all your worries about whether one's superintelligence will take over the world.
+Zinovi Rabinovich: That's not what you'd worry about.
+Zinovi Rabinovich: What you should be worried about is an anthill.
+Zinovi Rabinovich: Teeny tiny small things working together, sacrificing absolutely everything, including the individual small lives, for the goal.
+Zinovi Rabinovich: And they are very single-minded.
+Zinovi Rabinovich: Anthill is everything.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Multi-agent, fully distributed system.
+Zinovi Rabinovich: That's what should scary.
+Zinovi Rabinovich: So, into the dark, dark corners of it, we go.
+Zinovi Rabinovich: Fantastic!
+Zinovi Rabinovich: So, the usual application, the good ones.
+Zinovi Rabinovich: Computer games?
+Zinovi Rabinovich: Do you think that there is one superintelligence that's operating every single player in the game that you play? No.
+Zinovi Rabinovich: It's a multi-agent system. Everything runs is one.
+Zinovi Rabinovich: Astronous driving?
+Zinovi Rabinovich: You think it's just one car that's smartly getting around? No.
+Zinovi Rabinovich: It's about fleets of cars moving around very, very efficiently, because they can actually create very nice,
+Zinovi Rabinovich: Profile of, traffic.
+Zinovi Rabinovich: Automated trading?
+Zinovi Rabinovich: Speaking of things that work against each other, but also with one another?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, this is collaboration, this is collusion, And nobody will notice, ever.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Warehouses. This is a real thing.
+Zinovi Rabinovich: Amazon?
+Zinovi Rabinovich: They don't hire people anymore. Well, they do.
+Zinovi Rabinovich: Sometimes.
+Zinovi Rabinovich: But most of them are scientists that are building things that will replace humans.
+Zinovi Rabinovich: So, warehouses, automated warehouses.
+Zinovi Rabinovich: Automated mining.
+Zinovi Rabinovich: Automated patrols?
+Zinovi Rabinovich: And I'm not speaking with weapons, I'm speaking about fire department?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Animal husbandry?
+Zinovi Rabinovich: Dan by Roberts?
+Zinovi Rabinovich: Multiple robots at once.
+Zinovi Rabinovich: So we no longer have… Sheepdogs? Well, we do have them.
+Zinovi Rabinovich: But everyone has a caller attached to them, and the caller actually whistles to them the commands.
+Zinovi Rabinovich: If you have seen it, it's absolutely insane.
+Zinovi Rabinovich: You have a pack of shepherd dogs running around the countryside after the cows.
+Zinovi Rabinovich: And the commands are given by a machine.
+Zinovi Rabinovich: A few miles away.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: That's… Tremendous.
+Zinovi Rabinovich: stupendous.
+Zinovi Rabinovich: But that's where we're going for. All right, so multi-agent system.
+Zinovi Rabinovich: any AI that we all talked about, environment.
+Zinovi Rabinovich: Physical or virtual, and the content, the state of the environment, is influenced by the agent's actions, and therefore, also.
+Zinovi Rabinovich: Creates interference between them.
+Zinovi Rabinovich: An agent is an entity which receives information, processes information, and produces an action to influence it.
+Zinovi Rabinovich: It's goal-directed, Purpose-directed, it has a purpose, and everything it does is towards that.
+Zinovi Rabinovich: Classical reinforcement learning.
+Zinovi Rabinovich: Tells me that every sequence of events
+Zinovi Rabinovich: Not just one event, but every sequence of events has a reward to it.
+Zinovi Rabinovich: In simplified version, every single step.
+Zinovi Rabinovich: But sometimes, the reward doesn't come for every action that you do, but it is an outcome for a sequence. And the reinforcement learning, as we said, is something that constructs beneficial sequences of actions, not just one.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So these are fairly complicated agents.
+Zinovi Rabinovich: That's the standard image you have. You have the environment, and these nice cycles. Whoever studied physics before, you know that when you talk about, animals and everything, this is a perfectly fine representation for a horse.
+Zinovi Rabinovich: It's spherical, and it's in complete vector.
+Zinovi Rabinovich: No? Okay, fine, back to Earth. This is an agent that inhabits some environments, maybe vacuum, it may look like a horse. It has goals, it has actions, and it has some domain knowledge. Might have nada.
+Zinovi Rabinovich: In terms of knowledge, so it discovers by doing completely everything, may have some preliminary knowledge.
+Zinovi Rabinovich: Because he gave it some.
+Zinovi Rabinovich: And it usually has an internal reward system, but we see it as coming from the environment.
+Zinovi Rabinovich: Right, so observations go into an agent, agent produces actions, injects them into the environment, and they bump into one another, and so on and so forth.
+Zinovi Rabinovich: One thing that you want to notice is communication.
+Zinovi Rabinovich: So communication can be done implicitly through the environment.
+Zinovi Rabinovich: This is what ants do.
+Zinovi Rabinovich: They leave pheromone trails.
+Zinovi Rabinovich: Right? So we can speak about implicit communication, it's because I do something, it changes an environment, variable, whatever, and then other agents notice it.
+Zinovi Rabinovich: And respond to it in directions.
+Zinovi Rabinovich: This would be the ends.
+Zinovi Rabinovich: But ants also talk to one another.
+Zinovi Rabinovich: explicitly.
+Zinovi Rabinovich: outside of environment, or kind of end, because they're in body. But if two ends meet, they begin to talk to one another.
+Zinovi Rabinovich: With, you know, the feelers and…
+Zinovi Rabinovich: Kickle one another, what's up the phone Yep.
+Zinovi Rabinovich: So, communication channel is usually considered to be outside of the environment.
+Zinovi Rabinovich: Pure communication channel, explicit communication channel, is considered to be outside of the activity environment.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So that's where communication lives, and we'll talk about it at some point.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: Here's your example. Remember the warehouse?
+Zinovi Rabinovich: Three agents, Varying skill levels, they don't have to be the same.
+Zinovi Rabinovich: They don't have to have the same goal, not the same purpose, nothing whatsoever.
+Zinovi Rabinovich: In this case, the goal is to collect all items. It's actually a joint goal.
+Zinovi Rabinovich: It doesn't matter which one of them does specifically what, as long as all apples are collected.
+Zinovi Rabinovich: The only problem is… These are representations for very, very tall apple trees.
+Zinovi Rabinovich: A short robot like this one cannot reach it, because its height is 1, and the height of this apple is 2, and these teeny tiny robots just stand there, looking wistfully at the apple.
+Zinovi Rabinovich: It needs another moment to come along, to stand on its shoulders and grab the upper.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So that's the environment. Actions up, down, left, right, collect, and do nothing.
+Zinovi Rabinovich: So that's one.
+Zinovi Rabinovich: very nice environment where you can talk about different things. You can divide these robots into teams.
+Zinovi Rabinovich: And now you have multi-agent competition between teams.
+Zinovi Rabinovich: Alright? You can divide them into selfish individuals, and now you have multi-agents.
+Zinovi Rabinovich: competitive environment.
+Zinovi Rabinovich: We will solve those as well, and discuss different ways.
+Zinovi Rabinovich: to do it.
+Zinovi Rabinovich: So, the way that the environment works in multi-agent version is joint action is what happens. So, the assumption here is that decisions are done synchronously.
+Zinovi Rabinovich: It's a big, big problem, but that's not the case.
+Zinovi Rabinovich: So, we all go onto the same time click.
+Zinovi Rabinovich: Click!
+Zinovi Rabinovich: Everyone makes a decision.
+Zinovi Rabinovich: Click, everyone makes another decision, click, everyone makes another decision.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So Agent 1 observes whatever observes, absorbs and receives the reward, maybe.
+Zinovi Rabinovich: Everyone does that, produces some action.
+Zinovi Rabinovich: These actions are getting collected together, and that's what's being applied to the environment.
+Zinovi Rabinovich: to do an asynchronous system is more difficult? Possible.
+Zinovi Rabinovich: If you presume an existence of a default, no op.
+Zinovi Rabinovich: Right? In which case, if someone got late, He's late.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: As you have learned from the introduction to artificial intelligence, if you've done it, if you haven't, there are static environments.
+Zinovi Rabinovich: Where things do not happen unless you make them.
+Zinovi Rabinovich: And there are dynamic environments, where things can happen even if you don't breathe.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So we presume a variety of these environments, and usually we're talking about asynchronous environments we think can go haywire.
+Zinovi Rabinovich: We design them, and we think about them as dynamic environments.
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: So that's that.
+Zinovi Rabinovich: Now, why Mark?
+Zinovi Rabinovich: What's so special about Marup?
+Zinovi Rabinovich: Well…
+Zinovi Rabinovich: The first thing is, we are a collection of individuals.
+Zinovi Rabinovich: Everyone very dangerous, armed to their teeth. We can definitely solve problems together.
+Zinovi Rabinovich: No.
+Zinovi Rabinovich: Doesn't work that way.
+Zinovi Rabinovich: So, the reason to do an actual multi-agent reinforcement learning… they have a multi-agent system.
+Zinovi Rabinovich: Right, as such, is because some problems
+Zinovi Rabinovich: Are easier when you deconstruct them.
+Zinovi Rabinovich: Rather than just throw resources at them.
+Zinovi Rabinovich: Right? For example, If you… Think about this, collection problem, right?
+Zinovi Rabinovich: If you want to have…
+Zinovi Rabinovich: Where is it? There. If you have to have one centralized intelligence that tells everyone where to go.
+Zinovi Rabinovich: It's a huge, huge problem.
+Zinovi Rabinovich: So you want to break it down.
+Zinovi Rabinovich: You want to have multiple robots making their own decisions, To solve the problem.
+Zinovi Rabinovich: But…
+Zinovi Rabinovich: You don't want them to be completely decentralized and fully independent.
+Zinovi Rabinovich: Whatever they do has to be coordinated with one another.
+Zinovi Rabinovich: And gay!
+Zinovi Rabinovich: Two robots need to meet, one steps on the other, reach the up.
+Zinovi Rabinovich: If that doesn't happen, That's nothing.
+Zinovi Rabinovich: So you want decentralization.
+Zinovi Rabinovich: Because handling everybody's movement by one logic is too big.
+Zinovi Rabinovich: So you want to decompose it and decentralize.
+Zinovi Rabinovich: If one robot fails, somebody steps in instead.
+Zinovi Rabinovich: And it's smaller decisions, local decisions, but you still want them to be correlated and coordinated with one another.
+Zinovi Rabinovich: So you cannot do it centrally.
+Zinovi Rabinovich: And you can now just throw it at many, many independent agents and try to see what happens.
+Zinovi Rabinovich: It has to be a group, a coordinated group, an orchestrated group that does things together.
+Zinovi Rabinovich: The challenges, and this is a big one.
+Zinovi Rabinovich: For we should have, what, 3 minutes?
+Zinovi Rabinovich: The new challenges, again, we will cover this very, very slowly, throughout the, throughout the course.
+Zinovi Rabinovich: But the challenge is… That are arising in multi-agent reinforcement learning, again, because it is multi-agent.
+Zinovi Rabinovich: Not because it's reinforcement learning, but because it's multi-agent.
+Zinovi Rabinovich: One… non-stationarity.
+Zinovi Rabinovich: We said that the environment might… can be dynamic. Part of this is the fact that there are multiple things there trying to work out what to do.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: It's like, how many of you are playing soccer?
+Zinovi Rabinovich: One, two, okay. How many of you have seen soccer or discussed soccer before? Much better. Thank you very much. I'll go with that. So anything from team sports that involve a ball?
+Zinovi Rabinovich: That is passed from one teammate to another.
+Zinovi Rabinovich: Right? The ball has to reach some target location, And we scored points.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Great. So I should grab the ball and run headfirst
+Zinovi Rabinovich: into the enemy combatants there, until I can no longer carry it, and then I pass the ball
+Zinovi Rabinovich: To my fault, right?
+Zinovi Rabinovich: Great. So I'm learning to hold the ball and run.
+Zinovi Rabinovich: And my friend is kind of learning to catch the ball.
+Zinovi Rabinovich: But not learning to run.
+Zinovi Rabinovich: So I learned to run, and I throw the ball.
+Zinovi Rabinovich: And he caught the ball, but he's not running!
+Zinovi Rabinovich: And you lose.
+Zinovi Rabinovich: Right? Because we forgot!
+Zinovi Rabinovich: The fact that each one is learning a different skill, and as we learn.
+Zinovi Rabinovich: What everybody else has to learn about it has changed, because we have… Right?
+Zinovi Rabinovich: That's the point. That's non-stitutionality. The environment keeps changing because we are part of it.
+Zinovi Rabinovich: the optimality of policies and equilibrium selection. The idea is…
+Zinovi Rabinovich: Because we're looking for a coordinated activity.
+Zinovi Rabinovich: There is a balance between us.
+Zinovi Rabinovich: Especially if we talk about trading.
+Zinovi Rabinovich: Or a competitive sport.
+Zinovi Rabinovich: We have to be in balance, otherwise it's not interesting.
+Zinovi Rabinovich: If I'm playing chess against Gary Kasparov, That's not interesting to watch.
+Zinovi Rabinovich: Hell, heh.
+Zinovi Rabinovich: take a very naive chess program, it will not be interesting to watch, because I lose, but I'm learning.
+Zinovi Rabinovich: So, there is a balance of behaviors that has to be maintained.
+Zinovi Rabinovich: But there may be multiple such choices.
+Zinovi Rabinovich: To give you a quick example,
+Zinovi Rabinovich: I don't like museums very much. My wife does.
+Zinovi Rabinovich: I like movies a lot.
+Zinovi Rabinovich: My wife is okay with it.
+Zinovi Rabinovich: So, where do we go?
+Zinovi Rabinovich: To have fun.
+Zinovi Rabinovich: We want to spend time together.
+Zinovi Rabinovich: So either we go to a movie, or we go to a museum.
+Zinovi Rabinovich: We have to be coordinated about it.
+Zinovi Rabinovich: Because if I say, let's go out tonight.
+Zinovi Rabinovich: She says, yay, let's go out tonight!
+Zinovi Rabinovich: I leave office, go to a movie, and she leaves office and go to the museum. We're spending a lot of fun time, but not together.
+Zinovi Rabinovich: Right? So there are two positions, two different ways to organize ourselves into something beneficial.
+Zinovi Rabinovich: That's a flipping.
+Zinovi Rabinovich: Credit assignment?
+Zinovi Rabinovich: Again, remember that contracting in the project?
+Zinovi Rabinovich: When we do something, who gets the credit?
+Zinovi Rabinovich: How much?
+Zinovi Rabinovich: Who contributed the most?
+Zinovi Rabinovich: Again, we are talking about the learning agents.
+Zinovi Rabinovich: And the environment changes because all of them have done something together.
+Zinovi Rabinovich: So if we succeed, or worse, if we fail, Is it because of me?
+Zinovi Rabinovich: Should I have changed my behavior? And everyone would have been okay in that case?
+Zinovi Rabinovich: Am I the weak chain… link in the chain?
+Zinovi Rabinovich: How do I know?
+Zinovi Rabinovich: Or am I actually the good chain, and everyone is driving against traffic?
+Zinovi Rabinovich: I don't know! That's a problem of pre-assignment.
+Zinovi Rabinovich: And in multi-agent system, it's critical. We really, really want to learn something.
+Zinovi Rabinovich: And then scale it. Again, think about an anthen.
+Zinovi Rabinovich: What about a million?
+Zinovi Rabinovich: How do you do that?
+Zinovi Rabinovich: How do you learn to run a system that 1 billion, or million, billion, 1 million strong?
+Zinovi Rabinovich: How do you construct it?
+Zinovi Rabinovich: Evolution took some time. We don't have the time, we have to do it faster.
+Zinovi Rabinovich: How?
+Zinovi Rabinovich: So scaling is a great, great problem. We can write an algorithm for two agents, no problem. 3 agents, fine. 17?
+Zinovi Rabinovich: Bit of a difficulty.
+Zinovi Rabinovich: Even if you include fantastic advances in neural networks.
+Zinovi Rabinovich: Scaling is still a problem, and we have to do something about it.
+Zinovi Rabinovich: So we will be addressing these four difficulties throughout the course.
+Zinovi Rabinovich: And try to figure out how to do this the most, beneficial way.
+Zinovi Rabinovich: All right, the rest is just explanation and examples for these problems.
+Zinovi Rabinovich: And we'll continue with it next time.
+Zinovi Rabinovich: Thank you very much. I hope you do not feel that we have wasted a lot of time on idle talk and discussion of the closed processes, but I think it was really, really important.
+Zinovi Rabinovich: So, we'll see you next week!
+Zinovi Rabinovich: Monday?
+Zinovi Rabinovich: Got it, nope.
+Zinovi Rabinovich: Good way to start a week.
+Zinovi Rabinovich: See you then!

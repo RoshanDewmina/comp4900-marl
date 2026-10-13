@@ -1,0 +1,891 @@
+Zinovi Rabinovich: Thank you, Memphis.
+Zinovi Rabinovich: Good morning, Gish.
+Zinovi Rabinovich: So I still owe you publishing of the recording from last week, I think.
+Zinovi Rabinovich: For some reason, the media library has issues.
+Zinovi Rabinovich: Zoom has the recording, but Media Library, for some reason, got stuck processing it.
+Zinovi Rabinovich: and I had looked at the transcript. It looks very weird. So something went wrong there. I'll investigate and try to publish something alternative, I guess.
+Zinovi Rabinovich: Or recovered by different means. So that's one.
+Zinovi Rabinovich: 2… I'll go to our webpage.
+Zinovi Rabinovich: And I will proudly, ever so proudly scroll to seminal lectures.
+Zinovi Rabinovich: And in seminar lectures.
+Zinovi Rabinovich: You will finally find the paper list.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: Which has been completed.
+Zinovi Rabinovich: With a long, long… Long, long, long, long list of papers from which you can choose.
+Zinovi Rabinovich: Those of you who are doing grad.
+Zinovi Rabinovich: 30-something papers.
+Zinovi Rabinovich: from various years, most of them from the last 2, and there are some general interest links. If anyone is interested.
+Zinovi Rabinovich: If you… The kind of course-oriented… We can have a look.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Okay, doing undergrad, you can still have a look.
+Zinovi Rabinovich: Doesn't hurt to know what's the edge. Besides, it might help you to find baseline or an idea for your project. So have a look.
+Zinovi Rabinovich: Many times, just repeating the run is quirky enough and justified enough if it's a reasonably interesting algorithm.
+Zinovi Rabinovich: So that's that's that for the news.
+Zinovi Rabinovich: Any questions thus far?
+Zinovi Rabinovich: Besides, where is our exercise one? And, so, official advertisement repeated again.
+Zinovi Rabinovich: No worries, you will have an exercise to justify the exercises portion, broken down into whatever small sections.
+Zinovi Rabinovich: And…
+Zinovi Rabinovich: end of the day, it looks like it will just borrow an exercise from the book, and then it will be even easier than that. Of course, you will have to find the library, which is not trivial, but okay.
+Zinovi Rabinovich: Anything else that I forget?
+Zinovi Rabinovich: Probably there is, but he will remind you what it is.
+Zinovi Rabinovich: Right. So one last thing I wanted to do, but I'll do it later.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So, we started delving into, proper Ruby agent reinforcement learning, and came out with the centralized Advent Objective Critic.
+Zinovi Rabinovich: Hmm.
+Zinovi Rabinovich: It was centralized for a very interesting reason. It's still fairly independent, because every agent has its own, has its own critical sign, value reference. It's the same structure of the network, so it uses the same letter and everything, but they're parameterized differently.
+Zinovi Rabinovich: And the key, why is it centralized? Because it has some centralized signal, some centralized information that it receives from the system during training that is common to everyone.
+Zinovi Rabinovich: So everyone receives the centralized signal to basically synchronize them and allow them to correlate activities with one another.
+Zinovi Rabinovich: Right? So this was the, centralized advantage at a critic, so centralized A to C. It's a simple extension, right? Again, the idea is that there is a centralized signal that everyone receives, and it's some common statistic about the.
+Zinovi Rabinovich: About the… about the state of the environment at that time.
+Zinovi Rabinovich: Alright, so we looked at the…
+Zinovi Rabinovich: Speaker-listener game. Again, it wasn't about hierarchy or codependency or any such thing.
+Zinovi Rabinovich: It's just two agents, one of them speaks, the other receives the message and acts on this message, and the question is how well it is doing, and we see that the centralized critic agency is slightly better in terms of performance, has a narrower variance as well, so all good.
+Zinovi Rabinovich: So the next thing that we want to do is to step forward and say, great. So we have this common evaluation.
+Zinovi Rabinovich: Right? That we do. It's not a common evaluation that we kind of evaluate the joint action, still evaluate just the action that we do based on our local observation. And the only difference is that
+Zinovi Rabinovich: Thus far, in the extra critic that we have seen, there's just centralized signal that everyone can see.
+Zinovi Rabinovich: But there is still no awareness.
+Zinovi Rabinovich: between the agents. I'm training in my small silo, yes, I receive a common signal that kind of synchronizes between every agent and agent, that's fine, but now we want to step one step ahead and forward, I'm not sure forward, but, sidestep, and begin to make sure that agents are aware of what
+Zinovi Rabinovich: And to be made them aware of one another, we're basically saying, great, you know what?
+Zinovi Rabinovich: You need to think how the actions of others will influence your choice of action.
+Zinovi Rabinovich: because at the background of their activities some of my actions may be more beneficial, and some of them may be less beneficial.
+Zinovi Rabinovich: So I began to introduce awareness of others.
+Zinovi Rabinovich: And the way that I do it.
+Zinovi Rabinovich: Sorry. The way that I do it is basically, again, I have the history of my local observations, right? And I have the central signal.
+Zinovi Rabinovich: that's nothing changed from before. Let me kind of scroll back to it so you can clearly see this, right? So this is our original network, local observation, centralized signal, and it produces a value, right? Value for the state.
+Zinovi Rabinovich: That I'm in, and this central, information. Now we're stepping forward, we're introducing something more, we're introducing the set of actions by other agents.
+Zinovi Rabinovich: A little bit weird.
+Zinovi Rabinovich: But basically, what we're looking for, we're saying, you know what, I will consider all possible actions, so you will see that I'm considering actions of me.
+Zinovi Rabinovich: Right? My actions.
+Zinovi Rabinovich: I'm considering my actions, but I consider them as the background of what others do, or what others would do.
+Zinovi Rabinovich: Right, so my…
+Zinovi Rabinovich: Q function, not just value function, but Q function has been extended and it includes the history of observation, my local ones, the centralized signal that everyone gets, and this weird assumption that says at the background of actions of other players, this is what I will receive for every single one of my actions.
+Zinovi Rabinovich: Question is, where does this come from?
+Zinovi Rabinovich: We'll get there, but again, the principle, at the background of what everyone is doing, how well would I fare with different actions?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So the question is.
+Zinovi Rabinovich: What for?
+Zinovi Rabinovich: Centralized action value critic can reason about joint action space.
+Zinovi Rabinovich: That's the idea. I can… should be broken down. Should be a question, and then an answer. But you didn't see this.
+Zinovi Rabinovich: So what for, and the idea is, again, as the background of actions of others, I can judge what I do. I can begin to reason about reciprocity of actions. I can begin to reason about various equilibria, because again, I'm aware of other players, and I can consider the set of directions, and I can do something else.
+Zinovi Rabinovich: I can do… counterfactual.
+Zinovi Rabinovich: Advantage Critic.
+Zinovi Rabinovich: Counterfactual means… Okay.
+Zinovi Rabinovich: So, I know what happened.
+Zinovi Rabinovich: I calculate the advantage. Everyone has done what they have done.
+Zinovi Rabinovich: And now I can look at this and figure out something very quirky.
+Zinovi Rabinovich: I can say, well, this is what happened. That view over there, this is what happened.
+Zinovi Rabinovich: right?
+Zinovi Rabinovich: That's what happened. But I will consider all other alternatives.
+Zinovi Rabinovich: We need a baseline, right?
+Zinovi Rabinovich: So, previously, I would just grab the queue and grab the value, and I would be done.
+Zinovi Rabinovich: Now I'm doing something else. I'm saying, this is what happened.
+Zinovi Rabinovich: What else could have happened if I acted differently? Remember the regret principle?
+Zinovi Rabinovich: The difference between what happened and what could have been?
+Zinovi Rabinovich: Safe.
+Zinovi Rabinovich: So I do counterfactual baseline. I'm asking, what would have happened if I acted in a different manner?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's a counterfactual. So previously we couldn't do it.
+Zinovi Rabinovich: Again, because we weren't aware of the actions of others.
+Zinovi Rabinovich: We were doing just what we do. We still can do counterfactual. But what what does that mean?
+Zinovi Rabinovich: I did something different, but I already chose the optimal one.
+Zinovi Rabinovich: Doesn't matter. But now that I acted the background of the actions of others, I can start thinking about what other things I should have done in that particular case.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: Expected returns when applying joint action, and applying what I have applied. In counterfactual, expected return when agent I samples action from its policy, and all other agents apply the same actual thing.
+Zinovi Rabinovich: Right? That's a counterfactual. I did something, that's what actually happened. What would be the expected error?
+Zinovi Rabinovich: That's Eddie.
+Zinovi Rabinovich: And it basically helps to identify contribution of agent I received.
+Zinovi Rabinovich: With respect to everybody else.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: You got this?
+Zinovi Rabinovich: I average over all possible actions that I have done, that I could have done.
+Zinovi Rabinovich: Not have done, could have done, right?
+Zinovi Rabinovich: And now there's a difference between what I did.
+Zinovi Rabinovich: And the average of all possible things that could have happened.
+Zinovi Rabinovich: If I chose different actions.
+Zinovi Rabinovich: Right? Which is basically a contribution of me. Having chosen that specific action to the overall performance.
+Zinovi Rabinovich: Because if I were to choose something else, I would have gotten something else.
+Zinovi Rabinovich: So this is the advantage of me having performed that specific action, as opposed to the image.
+Zinovi Rabinovich: So, my contribution to the whole thing.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: It's counterfactual.
+Zinovi Rabinovich: Because it considers things that didn't actually happen.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: So that's a counterfactual writing.
+Zinovi Rabinovich: Now, another problem that we have to face… is the equilibrium selection.
+Zinovi Rabinovich: Again, once we start considering So this algorithm is basically ready, right?
+Zinovi Rabinovich: You plug in Q instead of the value.
+Zinovi Rabinovich: You receive something like this.
+Zinovi Rabinovich: Then the question becomes the next one that you tackle.
+Zinovi Rabinovich: is the probable equilibrium selection.
+Zinovi Rabinovich: So we begin to train and begin to train and figure out this balance of actions and everything else, and we probably will arrive to some point.
+Zinovi Rabinovich: Where we look at this and we say, none of us can do anything to change the situation and benefit from it.
+Zinovi Rabinovich: Competitive, cooperative, doesn't matter.
+Zinovi Rabinovich: We're just at this balance point where none of us individually can do anything smarter.
+Zinovi Rabinovich: To benefit from it.
+Zinovi Rabinovich: That hunts?
+Zinovi Rabinovich: That hunt and climbing metrics.
+Zinovi Rabinovich: Well, this is a fun one.
+Zinovi Rabinovich: The climbing mattress.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: Let's try to do this.
+Zinovi Rabinovich: So… If we are playing Cnc.
+Zinovi Rabinovich: Can I do better?
+Zinovi Rabinovich: Yeah, me, the column player.
+Zinovi Rabinovich: Colin Clare can go, yes.
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: And now the role player will go, yeah, I can do better.
+Zinovi Rabinovich: I'll get here.
+Zinovi Rabinovich: But then… You cannot climb any higher alone.
+Zinovi Rabinovich: You cannot get through these barriers. You need to have a common decision to shift here.
+Zinovi Rabinovich: None of them alone.
+Zinovi Rabinovich: Can reach this particular thing.
+Zinovi Rabinovich: Right? Any error here, and we know that all these symmetric patterns are very difficult to maintain. If we start the game randomly, we will have some
+Zinovi Rabinovich: punishments around, and actions… Action A will probably be abandoned, unless it's forcibly forced.
+Zinovi Rabinovich: And then these things will all collect into B.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So this is They're very nice to prove it.
+Zinovi Rabinovich: So this one is better.
+Zinovi Rabinovich: So how do we get there?
+Zinovi Rabinovich: Stag hunt we have seen.
+Zinovi Rabinovich: Again, initial asymmetry breaks it down and converge to 2-2, rather than this one.
+Zinovi Rabinovich: And we really, really want… To reach the highest.
+Zinovi Rabinovich: Common benefit.
+Zinovi Rabinovich: There is.
+Zinovi Rabinovich: So all agents prefer the Pareto optimal equilibrium. Pareto optimal equilibrium is equilibrium where nobody can move without damaging the other.
+Zinovi Rabinovich: This equilibrium is an equilibrium.
+Zinovi Rabinovich: But it's Pareto-dominated equilibrium. There is a solution where both players can get more.
+Zinovi Rabinovich: That one.
+Zinovi Rabinovich: The AA one.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: But… Any kind of deviation, From the equilibrium by any player is severely punished.
+Zinovi Rabinovich: And because the risks of deviations.
+Zinovi Rabinovich: As it often converges to the safer or at the optimal.
+Zinovi Rabinovich: This one.
+Zinovi Rabinovich: or even the suboptimal solution. CC.
+Zinovi Rabinovich: Because in that case, whatever happens, the punishment.
+Zinovi Rabinovich: is much lower.
+Zinovi Rabinovich: So if I'm playing C, it doesn't matter what my opponent is playing, I'm not getting minus 30.
+Zinovi Rabinovich: So this… Is a safe strategy.
+Zinovi Rabinovich: And again, because you start learning and your opponent is still flaking and freaking out.
+Zinovi Rabinovich: He will not converge to AA.
+Zinovi Rabinovich: very unstable and tricky to maintain.
+Zinovi Rabinovich: So how can we overcome this problem?
+Zinovi Rabinovich: Right? How can we overcome these problems?
+Zinovi Rabinovich: How we can… how can we?
+Zinovi Rabinovich: Start learning this game, or start learning behaving in this game, and actually converge to the highest point.
+Zinovi Rabinovich: So… You remember when we started talking about.
+Zinovi Rabinovich: different solution principles and very, very initial ideas. We said, we had this iteration, and we spoke of 2000 and 2002 papers and 1999 papers that said, we start playing the game, and when I choose my actions.
+Zinovi Rabinovich: I assume something about everybody else in the game.
+Zinovi Rabinovich: And the first one we did, we said, we will assume that everybody is after me.
+Zinovi Rabinovich: and I presume that whatever they do is the worst possible thing.
+Zinovi Rabinovich: So I need to learn the safest action possible. Remember that one?
+Zinovi Rabinovich: And then we introduced additional knowledge about my opponents, and then we could do a correlated equilibrium.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Still not enough.
+Zinovi Rabinovich: Because the AA is correlated to the equilibrium, but it's very, very dangerous instead of a way to converge it.
+Zinovi Rabinovich: So in comes an idea, and it's a very weird idea, and it goes right.
+Zinovi Rabinovich: So let's say, let's presume that we know something about the game.
+Zinovi Rabinovich: What is it that we know about the game? We know that it's a no-conflict Game.
+Zinovi Rabinovich: What does that mean?
+Zinovi Rabinovich: Well, it means… That if we will look at joint policies, The Art Max of me.
+Zinovi Rabinovich: From all possible joint policies, And Argmax…
+Zinovi Rabinovich: For you, from all joint policies, it's the same.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: You get it?
+Zinovi Rabinovich: Argmax, from all joint policies. Argmax, not the max itself, because the utilities may differ.
+Zinovi Rabinovich: But the RMAX…
+Zinovi Rabinovich: Which is to say that joint policy that promises me the best outcome is the same joint policy that promises you the optimal outcome.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: It's not that there is completely no conflict as such, but the best thing that both of us can do together is the best thing that both of us can do together for all of us.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: The best joint policy.
+Zinovi Rabinovich: That is best possible thing for me is the same just policy. That is the best thing for you.
+Zinovi Rabinovich: See the difference?
+Zinovi Rabinovich: Very tiny thing. So, if I know this about the game.
+Zinovi Rabinovich: What changes?
+Zinovi Rabinovich: Well, we can use this property.
+Zinovi Rabinovich: During training, when I learned what to do, I can do it very… weird thing.
+Zinovi Rabinovich: Instead of assuming that everyone is off to me.
+Zinovi Rabinovich: And they will do the worst possible thing for me. I will assume something else.
+Zinovi Rabinovich: I will do something good.
+Zinovi Rabinovich: For me.
+Zinovi Rabinovich: And because we are in a no-conflict game, the best thing for everyone is the best thing for everyone. Let me assume that they will realign and do the best thing for me.
+Zinovi Rabinovich: Isn't that weird?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: again, because I assume that all of us are going to that Utopia.
+Zinovi Rabinovich: But we're looking for the best thing for all of us, because it's indeed the best thing for all of us. Then if I'm making a mistake, or I'm trying something weird. Everyone will realign themselves and do the best possible thing.
+Zinovi Rabinovich: For me.
+Zinovi Rabinovich: Right? Because it's a joint venture.
+Zinovi Rabinovich: So we can use this property during training.
+Zinovi Rabinovich: The agent assumes that all other agents will follow the policy that is the best for the agent.
+Zinovi Rabinovich: Which is to say, I'm doing whatever I'm doing, and everybody else…
+Zinovi Rabinovich: will do the best possible thing to make sure that I'm there.
+Zinovi Rabinovich: But I'm well off.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: We can compute it.
+Zinovi Rabinovich: By using centralized critic, remember the counterfactual one that said this is the Q and value of function, as opposed to? You can definitely do it now, bless you.
+Zinovi Rabinovich: Mind you, function!
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: My local history, centralized information.
+Zinovi Rabinovich: and joint action.
+Zinovi Rabinovich: So I assume that what they're going to do is argmax of this function over all completions of actions.
+Zinovi Rabinovich: See?
+Zinovi Rabinovich: I'm estimating… The benefit of various actions that I can choose.
+Zinovi Rabinovich: And the background… Of actions that others will produce.
+Zinovi Rabinovich: In the previous version, right, the advantage calculated, I calculated, well, relatively to everything that they did.
+Zinovi Rabinovich: How did… how well was my action?
+Zinovi Rabinovich: Now, I'm saying, forget about this for a second.
+Zinovi Rabinovich: Everyone is doing the best thing because they want me to succeed!
+Zinovi Rabinovich: No conflict gain.
+Zinovi Rabinovich: What's good for me, good for you. So if I'm doing something, you will do everything that you can do.
+Zinovi Rabinovich: To make me better off!
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: That's our Max.
+Zinovi Rabinovich: I'm looking for the combination of actions that do this.
+Zinovi Rabinovich: So during training, the agent optimizes its policy by minimizing this Very, very long expression.
+Zinovi Rabinovich: It's an expectation based on my actions and the actions of others, but the actions of others are sampled from this
+Zinovi Rabinovich: Let's make Zinovi better off.
+Zinovi Rabinovich: strategy.
+Zinovi Rabinovich: and I do log again. That's the log file for me, right? And that's the direction in which I optimize.
+Zinovi Rabinovich: So this is… The famous log trick.
+Zinovi Rabinovich: I'm aligning the probabilities of choosing particular action in my policy.
+Zinovi Rabinovich: in this direction. What is this direction?
+Zinovi Rabinovich: This direction is… You! 5+?
+Zinovi Rabinovich: Right? That one? This one?
+Zinovi Rabinovich: right of the joint action, and that minus V.
+Zinovi Rabinovich: right?
+Zinovi Rabinovich: You see the quark.
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: And that's Eddie.
+Zinovi Rabinovich: So this is the centralized A to C. This is that, advanced objector critic algorithm with this.
+Zinovi Rabinovich: With the full benefit, of,
+Zinovi Rabinovich: With the full benefit of,
+Zinovi Rabinovich: updated value, right, with a centralized thing. You can even twist it into advantage that balances out everything else.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: versus Pereira.
+Zinovi Rabinovich: So Pareto AC is very weird.
+Zinovi Rabinovich: It doesn't learn pretty much anything for a very long time, and then suddenly.
+Zinovi Rabinovich: swoosh up, Way, way above.
+Zinovi Rabinovich: Everything else.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So great algorithm.
+Zinovi Rabinovich: Great algorithm. Kind of.
+Zinovi Rabinovich: This… He's very unpleasant.
+Zinovi Rabinovich: When we start training an algorithm, and we see 100,000 steps.
+Zinovi Rabinovich: And nothing happened?
+Zinovi Rabinovich: We begin to suspect that either the problem is too difficult for the algorithm, or we fumbled with the hyperparameters, or whatever.
+Zinovi Rabinovich: Again, this is a very simple game, right?
+Zinovi Rabinovich: Just small matches gained. 100,000 is, quite a bit.
+Zinovi Rabinovich: 200,000.
+Zinovi Rabinovich: Still nothing.
+Zinovi Rabinovich: I really begin to tremble, especially where the simpler and more naive algorithm has actually already produced quite a bit of result.
+Zinovi Rabinovich: And then suddenly, somewhere around 250,000.
+Zinovi Rabinovich: I begin to see some improvements.
+Zinovi Rabinovich: And by 4,
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: Which is why, when you try to solve a problem, you run several algorithms to try and solve the problem.
+Zinovi Rabinovich: One of them will give you something very, very cheap and bad, not very good, but it will be kind of a solution.
+Zinovi Rabinovich: And one… You will keep for a while hoping that it's hiding this very, very sharp spike.
+Zinovi Rabinovich: Right? You may never find it.
+Zinovi Rabinovich: because it's quite possible that it just doesn't work.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: But apparently she does.
+Zinovi Rabinovich: There's a formal proof for it that it does work, but it requires time.
+Zinovi Rabinovich: Vendetta. Bless you.
+Zinovi Rabinovich: Sorry.
+Zinovi Rabinovich: No, you're good.
+Zinovi Rabinovich: I never know what to say when people cough.
+Zinovi Rabinovich: I mean, I'll take the bless you.
+Zinovi Rabinovich: Thank you.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Any questions about this?
+Zinovi Rabinovich: Are we clear about what happened?
+Zinovi Rabinovich: I don't understand how the, like, error bars work. Like, there's this, like, field of where the… where the loss, like, might actually be.
+Zinovi Rabinovich: Why is there no chance of it, like, shooting up sooner, or, or, like, taking longer? Like, why is it exactly 250,000? Well, it's not exactly 250, it's just in this particular game, it's 250.
+Zinovi Rabinovich: So when when they're generating this graph and have this like blue field. Several seeds.
+Zinovi Rabinovich: Yeah. So how come every seed converges at exactly the same time? How come that you can't just get lucky. This one is actually a little bit earlier.
+Zinovi Rabinovich: Right? This one is a little bit early.
+Zinovi Rabinovich: And this one is related.
+Zinovi Rabinovich: So there is a rate.
+Zinovi Rabinovich: Okay. Great.
+Zinovi Rabinovich: There is a risk.
+Zinovi Rabinovich: again, right? So, so here you have…
+Zinovi Rabinovich: That difference. So, one of them got hired much sooner.
+Zinovi Rabinovich: And one of them waited until later.
+Zinovi Rabinovich: But still, I'd imagine, like, a much wider range.
+Zinovi Rabinovich: Maybe I don't understand. It's a small game. It's a small game. So, there is a click that happens, statistically, at some point.
+Zinovi Rabinovich: And that's it.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So you're waiting for this quick.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: Any other questions.
+Zinovi Rabinovich: It's a good question.
+Zinovi Rabinovich: Why wouldn't it be, you know, like, this very wide sleeve that slowly converges?
+Zinovi Rabinovich: Doesn't work.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Because… You can hope for a very long time that everyone will do the right thing.
+Zinovi Rabinovich: For you, until actually it happens more and more and more, and then strengthens, and then shoots up.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Because again, I keep assuming that everyone is doing the right thing for me, but that's not true.
+Zinovi Rabinovich: But again, because I keep randomizing over it, some of this will eventually happen, and I will pick it up and concentrate on it, and then we…
+Zinovi Rabinovich: It'll take over.
+Zinovi Rabinovich: But it takes a long time.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: It is explicitly It's more of a problem of the game setting rather than the algorithm itself.
+Zinovi Rabinovich: Because we have set the game explicitly to have this very, very sharp boundary.
+Zinovi Rabinovich: Where every small deviation is very severely punished.
+Zinovi Rabinovich: From this very small point.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Yeah.
+Zinovi Rabinovich: My geography is off.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: But if this is the curse, and this is La.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And again.
+Zinovi Rabinovich: Don't laugh at my geography. And this… is the Death Valley.
+Zinovi Rabinovich: So, when you are stuck between the ocean, which is not quite hospitable by itself.
+Zinovi Rabinovich: And you need to get here.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's not.
+Zinovi Rabinovich: Unless you happen to wander into it periodically.
+Zinovi Rabinovich: They're not getting that.
+Zinovi Rabinovich: So it's a small spike… That's my climbing game, right?
+Zinovi Rabinovich: It's a small spike of AA.
+Zinovi Rabinovich: Surrounded by complete death and destruction, Compared to AI itself.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And to get there through the death valves and everything, you have to have correlated, coordinated efforts of everyone.
+Zinovi Rabinovich: No mistakes.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Never mind.
+Zinovi Rabinovich: No questions. You have no idea where we're going from here.
+Zinovi Rabinovich: Neither am I, because I don't know what's on the next slide.
+Zinovi Rabinovich: This I know.
+Zinovi Rabinovich: alright? So, you have…
+Zinovi Rabinovich: This wonderful algorithm… There is A to C with counterfactual.
+Zinovi Rabinovich: You have the slide algorithm before, where we have the centralized critic.
+Zinovi Rabinovich: This one?
+Zinovi Rabinovich: So this is a centralized critic.
+Zinovi Rabinovich: You can slightly improve it if you can afford something.
+Zinovi Rabinovich: So this looks at my history.
+Zinovi Rabinovich: Common information, parametrized by things for me.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: That's fine. And now… I begin to use this.
+Zinovi Rabinovich: And this network has my local observations.
+Zinovi Rabinovich: Common information, and all possible joint actions of others.
+Zinovi Rabinovich: J. As input. And it produces Q values for every single action that I can do in response.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: I'll get there in a second. And then on top of this. I'm saying, okay, so I can use it if I can afford it, and in a second I will ask you why I'm talking about being able to afford it. If I can afford it, then I can do counterfactual baseline instead of regular V. Still the original algorithm running.
+Zinovi Rabinovich: albert cuiaseto: Alright? And if I can afford that.
+Zinovi Rabinovich: And I also can afford something else.
+Zinovi Rabinovich: I can afford calculating the best possible action for me.
+Zinovi Rabinovich: Then, I can run… The Pareto optimal variation, this one.
+Zinovi Rabinovich: And I get this fantastic capability of hitting that one small spot in LA.
+Zinovi Rabinovich: Although today it's more of the people running away from LA.
+Zinovi Rabinovich: Expensive.
+Zinovi Rabinovich: Tooth.
+Zinovi Rabinovich: Many reasons.
+Zinovi Rabinovich: to survive the Death Valley and get out.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So now the big question.
+Zinovi Rabinovich: Why, when I why, why
+Zinovi Rabinovich: Way, way even before… well, no, I still caught it, I still caught him.
+Zinovi Rabinovich: There was a French actor called Louis de Senes.
+Zinovi Rabinovich: If you've never seen him act on people.
+Zinovi Rabinovich: Find a few old movies with him, watch. If you don't speak French.
+Zinovi Rabinovich: Don't worry, he's sufficiently expressive without knowing the language.
+Zinovi Rabinovich: you'll get why people… But anyways, so why do I keep talking about being able to afford it? I'm not talking about the length, but this algorithm.
+Zinovi Rabinovich: Right? So I'm doing this RMAX here.
+Zinovi Rabinovich: I'm going through all… Possible joint actions of others?
+Zinovi Rabinovich: So if everyone has just 2 actions, and there are 7 people there.
+Zinovi Rabinovich: That's 2 to the 7th?
+Zinovi Rabinovich: How on earth did I do this RMAX here?
+Zinovi Rabinovich: That's a bit much.
+Zinovi Rabinovich: And then I have this function.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: This very nice queue that I built here.
+Zinovi Rabinovich: to do the counterfactual reasoning.
+Zinovi Rabinovich: Without this, Fun. With it, I have an input of actions.
+Zinovi Rabinovich: From every single of my teammates.
+Zinovi Rabinovich: It's still going to have all possible combinations as inputs.
+Zinovi Rabinovich: I have just a list of actions from everybody.
+Zinovi Rabinovich: But this makes my network that much bigger.
+Zinovi Rabinovich: And it's… Not very scalable.
+Zinovi Rabinovich: Because I have a ton of parameters in this network.
+Zinovi Rabinovich: That I have to learn.
+Zinovi Rabinovich: How exactly everyone changing their actions influencing mine?
+Zinovi Rabinovich: That's a total order of business.
+Zinovi Rabinovich: Every single combination here may lead to slightly different outcome for me.
+Zinovi Rabinovich: And I have to learn it.
+Zinovi Rabinovich: That's a lot.
+Zinovi Rabinovich: Which explains… Rather well.
+Zinovi Rabinovich: this delay.
+Zinovi Rabinovich: Before I managed to do anything at all.
+Zinovi Rabinovich: I have to figure out.
+Zinovi Rabinovich: what happens when everybody's doing whatever they're doing, and I'm doing what I'm doing.
+Zinovi Rabinovich: And then I actually have to figure out which one of those specific combinations is the beneficial for everyone, and then finally I can do it.
+Zinovi Rabinovich: As opposed to something silly that goes.
+Zinovi Rabinovich: Let me just concentrate on my bubble.
+Zinovi Rabinovich: Please?
+Zinovi Rabinovich: Everyone is nuts, especially in LA.
+Zinovi Rabinovich: I'm just in my bubble.
+Zinovi Rabinovich: That's it.
+Zinovi Rabinovich: And if anyone here is from LA and gets insulted by this, I apologize, I could pick a different city.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, anything that can give me feedback about the behavior and allows me to improve my behavior right now.
+Zinovi Rabinovich: We'll climb much sooner, much faster.
+Zinovi Rabinovich: But… Because it's so greedy, it can get stuck.
+Zinovi Rabinovich: So this one, that I should investigate all nooks and crannies.
+Zinovi Rabinovich: of the possible behavior landscape finds the best one.
+Zinovi Rabinovich: But it pays for it.
+Zinovi Rabinovich: A lot of payment.
+Zinovi Rabinovich: And it could be much worse.
+Zinovi Rabinovich: This is just for 2 agents. Game 3 by 3.
+Zinovi Rabinovich: right?
+Zinovi Rabinovich: could be much, much more sensitive.
+Zinovi Rabinovich: So it's there.
+Zinovi Rabinovich: But we With all due respect.
+Zinovi Rabinovich: to Albrecht, who came up with this algorithm, that's where it appears in his book.
+Zinovi Rabinovich: It's not… it's not very feasible.
+Zinovi Rabinovich: You need huge amount of machinery around it to actually be able to do it reliably and quickly.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And if it's… Convenient enough… To do those approximation things, then it becomes obsolete.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So it works. It works for no conflict games. That's fine. But the landscape of policy is sufficiently complicated.
+Zinovi Rabinovich: For this to be very, very, very costly.
+Zinovi Rabinovich: So we are trying to do everything that we can do.
+Zinovi Rabinovich: To avoid this situation.
+Zinovi Rabinovich: This begins here.
+Zinovi Rabinovich: with problem design.
+Zinovi Rabinovich: Do we have any kind of information that will allow us to get to where we want without this complete, deadly landscape in the middle? We look for clues.
+Zinovi Rabinovich: We design reward structure.
+Zinovi Rabinovich: We do specific domain reward formulations that provide us with better feedback.
+Zinovi Rabinovich: Then this spike in the middle, everything is dead.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Questions about this?
+Zinovi Rabinovich: No.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So that's that.
+Zinovi Rabinovich: Speaking of which… If we are talking about.
+Zinovi Rabinovich: Some computational help.
+Zinovi Rabinovich: With figuring out these Q values, because it's a huge function.
+Zinovi Rabinovich: Huge function with many, many parameters, many, many inputs. Very, very inconvenient.
+Zinovi Rabinovich: So we want this benefit of counterfactual and everything else, but we want it cheaper.
+Zinovi Rabinovich: So we try to break it down into some structural elements that we can exploit.
+Zinovi Rabinovich: That's the whole point.
+Zinovi Rabinovich: So in comes value decomposition in common reward games.
+Zinovi Rabinovich: So… We address, challenge, in policy, gliding algorithm, but using centralized critic.
+Zinovi Rabinovich: We can also use centralized value function.
+Zinovi Rabinovich: Which we nearly have done.
+Zinovi Rabinovich: When we spoke about the Pareto, we looked at the Q function.
+Zinovi Rabinovich: Right? We still reorganized it into policy iteration, but there was a huge centralized critic that knew everything. About every single combination of different actions, how good it will be for this agent or for the other.
+Zinovi Rabinovich: So now we're going to say, if we have this huge critic in the middle, maybe we should just go back to value-based algorithms.
+Zinovi Rabinovich: Then see what they give us!
+Zinovi Rabinovich: So, in comes value decomposition.
+Zinovi Rabinovich: So the problem originally was that in value-based model.
+Zinovi Rabinovich: Independent, for example, agents.
+Zinovi Rabinovich: They need to learn… value function and derive policy from
+Zinovi Rabinovich: Problem was, deriving a policy from centralized value function.
+Zinovi Rabinovich: would prevent Decentralized execution.
+Zinovi Rabinovich: I have one centralized value.
+Zinovi Rabinovich: I'm gonna learn it.
+Zinovi Rabinovich: That gives me the value for every combination of actions.
+Zinovi Rabinovich: So, how do I break it down so that every single agent on his own knows what to do?
+Zinovi Rabinovich: in the policy. That was the problem during training. We had this huge value function, but then it disappeared.
+Zinovi Rabinovich: If we go back and actually fully rely on value of function to define what to do, we run back into the problem of
+Zinovi Rabinovich: There's a single value somewhere, and it tells every single agent what to do, but that's a problem. It can find joint action, but it cannot be done in a decentralized fashion. So we want to…
+Zinovi Rabinovich: Somehow… break it down.
+Zinovi Rabinovich: We won both worlds.
+Zinovi Rabinovich: We want, during training, the capability of looking absolutely at everyone.
+Zinovi Rabinovich: But when we act, We somehow want this centralized critic, centralized queue evaluation to be broken down into chunks.
+Zinovi Rabinovich: Into individual chunks, so each one of us can apply it by themselves.
+Zinovi Rabinovich: So that's what decomposition will be about.
+Zinovi Rabinovich: So value decomposition, value decomposition.
+Zinovi Rabinovich: goes… Great.
+Zinovi Rabinovich: again, common reward. So it's a team game. Everyone in the same boat.
+Zinovi Rabinovich: And everyone benefits the same way from coordinate connections. Fantastic. So we have this Q function here.
+Zinovi Rabinovich: Based on common history, Centralized signal…
+Zinovi Rabinovich: And an action that is joint, I'm parameterizing it.
+Zinovi Rabinovich: And I want to take this centralized function, and I want to break it down into components.
+Zinovi Rabinovich: I want to break it down so that I can have some local evaluation that tells me local history, local action.
+Zinovi Rabinovich: What do I need to do?
+Zinovi Rabinovich: How good is my behavior locally?
+Zinovi Rabinovich: With my local history in mind.
+Zinovi Rabinovich: For the greater good. That looks like that.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: So we want agents to benefit from centralized information during training. That's clear. That's fine.
+Zinovi Rabinovich: We want to simplify learning.
+Zinovi Rabinovich: By replacing this huge singular function by something that is composed of individual blocks.
+Zinovi Rabinovich: Which will make it simpler to learn. Any structural change makes it easy.
+Zinovi Rabinovich: And two, agents will learn individual utility functions of this one.
+Zinovi Rabinovich: So the idea is, To somehow align the two things.
+Zinovi Rabinovich: venettisg: my local contribution that I can learn, and the big social good.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: We can do this by looking at credit assignment problem again.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So, let's see.
+Zinovi Rabinovich: In comes… funky thing. It's called individual global Max property.
+Zinovi Rabinovich: With a ton of dashes in between, and the idea is this.
+Zinovi Rabinovich: I want… Maybe not Q value function.
+Zinovi Rabinovich: Maybe not actually Q value function, because Q value function has a meaning to it.
+Zinovi Rabinovich: If I plug it into, bellman update.
+Zinovi Rabinovich: Right? It's self-stable and everything is fine. That's the definition of Q function.
+Zinovi Rabinovich: I don't want Q function as such.
+Zinovi Rabinovich: I want to have something that looks like U-function.
+Zinovi Rabinovich: Let's call it, maybe, Q Factor?
+Zinovi Rabinovich: All right? And this Q factor is aligned with the global bit.
+Zinovi Rabinovich: What does it mean if I will learn this factor, and this factor will be used as a guide to choose my actions.
+Zinovi Rabinovich: Just like a Q function would be.
+Zinovi Rabinovich: Right? Which is why I'm still calling it Q.
+Zinovi Rabinovich: But it just looks like Q function. It's not really Q function. It's just a local factor. And the idea is that if you look at this local factor.
+Zinovi Rabinovich: and I make my behavior so that this local factor goes up.
+Zinovi Rabinovich: I will know for sure that the global evaluation will go up as well.
+Zinovi Rabinovich: So I'm looking for a way to take big function and break it down into components in such a way that if I optimize local opponent up.
+Zinovi Rabinovich: The global theme will go up and up.
+Zinovi Rabinovich: And it's done with… These are masses.
+Zinovi Rabinovich: The AgMax goes… Pearl joint actions.
+Zinovi Rabinovich: I'm taking a which is a star of this thing. Only if There is some local function.
+Zinovi Rabinovich: That is maximized as well. So, A star.
+Zinovi Rabinovich: is argmax over all joint actions.
+Zinovi Rabinovich: Of the global queue.
+Zinovi Rabinovich: And A star is the argmax over local actions of the local queue.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: And Gabe.
+Zinovi Rabinovich: The idea is… If I take an action, joint action, that maximizes the global queue.
+Zinovi Rabinovich: And I break it down into components.
+Zinovi Rabinovich: Then the individual elements of that joint action will be optimal for the local queue.
+Zinovi Rabinovich: and vice versa. If I will take local actions that are optimized for my local queue, and I put them together, the result will be an action that optimizes the global queue.
+Zinovi Rabinovich: Fully aligned!
+Zinovi Rabinovich: You got this?
+Zinovi Rabinovich: Nokia.
+Zinovi Rabinovich: Yeah. Why is a star a set of which a can be an element? Because there can be multiple. Argmax is a set by definition.
+Zinovi Rabinovich: Oh, because there might be multiple actions, multiple joint actions that maximize this question.
+Zinovi Rabinovich: Okay. Right.
+Zinovi Rabinovich: Possibly.
+Zinovi Rabinovich: Possibly multiple actions that optimize this expression.
+Zinovi Rabinovich: Possibly multiple actions that optimize that expression.
+Zinovi Rabinovich: So if I'll and this is actually very constrictive. If I mix and match locally optimal actions, they combine into globally optimal actions.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So this is very, very constrictive thing.
+Zinovi Rabinovich: Again, full joint history and everything else.
+Zinovi Rabinovich: has the following tricks. So it's effective decentralized execution.
+Zinovi Rabinovich: Because I'm looking just on my local factor.
+Zinovi Rabinovich: and greedy joint action with respect to centralized action value function can be efficiently obtained by selecting greedy actions.
+Zinovi Rabinovich: For everything else.
+Zinovi Rabinovich: So, two things. It's effective decentralized execution, and it is efficient centralized training.
+Zinovi Rabinovich: What does it mean? If I have the central Q function, and the central Q function knows exactly what the joint should be.
+Zinovi Rabinovich: I can break it down and send to every one individual factor and say, this is what you should have done, and this is what you should have done.
+Zinovi Rabinovich: You understand?
+Zinovi Rabinovich: So, the feedback on what's good and what's bad decomposes naturally, and it makes
+Zinovi Rabinovich: For effective centralized training, and then, because it has been broken down, once we actually begin to act, we can act by local information only, and survive pretty well.
+Zinovi Rabinovich: It is not guaranteed that for a given environment, there exists a decomposition of centralized action value function that satisfies this property.
+Zinovi Rabinovich: Has to be specific time environment where it happens.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: If two dogs… Have to drag a sleigh.
+Zinovi Rabinovich: across tundra.
+Zinovi Rabinovich: One of them is running as hard as he can. The other dog is running as hard as he can, whatever he contributes.
+Zinovi Rabinovich: contributes to the sleigh getting where it should go.
+Zinovi Rabinovich: Correct?
+Zinovi Rabinovich: It's that kind of environment.
+Zinovi Rabinovich: Everything that I do from my local perspective that I think is best for us is indeed best for us.
+Zinovi Rabinovich: Anything that is globally best for us can be translated into something that is locally best from my perspective.
+Zinovi Rabinovich: So we are given the global action value function and tasked with creating individual action value functions. And you're saying we're not guaranteed to be able to. So we would like.
+Zinovi Rabinovich: to have this ability to have local factors. Yeah.
+Zinovi Rabinovich: But why? So if I have my global action value function, and it has a global maximum.
+Zinovi Rabinovich: Why can't I just arbitrarily decide that the individual action value functions are such that they satisfy this property kind of naively just make that the highest value. So you can impose this, but it doesn't mean it will work.
+Zinovi Rabinovich: Right? That's what this no guarantee says.
+Zinovi Rabinovich: You can force this decomposition.
+Zinovi Rabinovich: But it doesn't mean that it will actually work. In what way could it fail to work?
+Zinovi Rabinovich: Because again, in reality, the local information doesn't provide you sufficient input.
+Zinovi Rabinovich: Right? So again, the idea, we're looking for local
+Zinovi Rabinovich: It's a local factor that depends on local information only. Right?
+Zinovi Rabinovich: And this is a global factor that depends on the global information.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: because nobody says that in any problem it will be possible to do.
+Zinovi Rabinovich: Correct?
+Zinovi Rabinovich: So this doesn't happen always, but we can try.
+Zinovi Rabinovich: So here is the first attempt that goes right.
+Zinovi Rabinovich: Ha ha!
+Zinovi Rabinovich: Let's say… Then it's a linear decomposition.
+Zinovi Rabinovich: As you said, impose the structure. Let's just impose the structure.
+Zinovi Rabinovich: The strategy goes, the global queue is supposed to be the sum of local evaluations.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: It satisfies the IJ property.
+Zinovi Rabinovich: If you join the optimize, yeah.
+Zinovi Rabinovich: And the loss function is, this.
+Zinovi Rabinovich: for centralized learning.
+Zinovi Rabinovich: When I'm trying to learn decentralized queue, I just substitute
+Zinovi Rabinovich: Instead of doing argmax on the global queue, it's a sum of local maxima.
+Zinovi Rabinovich: And I'm done.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: As always, I have a target network.
+Zinovi Rabinovich: Here?
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: So again, I'm saying it may not be true.
+Zinovi Rabinovich: It may not be true.
+Zinovi Rabinovich: It is quite possible that if I look at the actual Q value of everyone in joint actions, that's not true.
+Zinovi Rabinovich: It's quite possible that that's not true. But that's how I choose to see the world.
+Zinovi Rabinovich: I impose destruction.
+Zinovi Rabinovich: And I'm saying, let's assume that the global queue is indeed like this.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: That's a value decomposition.
+Zinovi Rabinovich: VDF.
+Zinovi Rabinovich: Initialize and utility networks.
+Zinovi Rabinovich: Target networks… One per agent, Initialize shared replay buffer.
+Zinovi Rabinovich: Value, so we're off policy, shared buffer is back.
+Zinovi Rabinovich: Number of steps for every step, collect current observations from every agent, collect the best local action, apply, receive reward, store the transition.
+Zinovi Rabinovich: Sample mini batch… targets, is this.
+Zinovi Rabinovich: Right? Write it down, sum it up, see what happens.
+Zinovi Rabinovich: Loss function, the difference between that and my predictions.
+Zinovi Rabinovich: you Okay?
+Zinovi Rabinovich: update parameters, intervals.
+Zinovi Rabinovich: That's VDN.
+Zinovi Rabinovich: And then you look at this and you say, this is silly.
+Zinovi Rabinovich: This is silly.
+Zinovi Rabinovich: I mean, you're telling me that every agent locally learned something about himself, and then figured out, this is the best thing I can do for everyone, and that's actually true.
+Zinovi Rabinovich: But it's more likely.
+Zinovi Rabinovich: That I have learned something about locally, about the world.
+Zinovi Rabinovich: That I can contribute, that's true, but it's not going to be really the actual value.
+Zinovi Rabinovich: In other words, I can tell you that this action of mine is slightly more beneficial, again, locally, slightly more beneficial than this action.
+Zinovi Rabinovich: By 15%.
+Zinovi Rabinovich: But I can't actually say that this 15% translate into the actual value of joint action. It's not just a sum.
+Zinovi Rabinovich: So, in comes a slightly smarter idea that goes… You know what?
+Zinovi Rabinovich: Why don't I look at the decomposition?
+Zinovi Rabinovich: When I look at the, again, enforced decomposition, it's not the actual structure. I'm enforcing this decomposition. I assume that that's how the world works. I can do something slightly different.
+Zinovi Rabinovich: I can have… this global representation
+Zinovi Rabinovich: That is kind of weird, and we'll see how weird it can get.
+Zinovi Rabinovich: And I have this local evaluation.
+Zinovi Rabinovich: It can be somewhat weird, but it tells me the preference between left and right.
+Zinovi Rabinovich: Right? The only thing that I really need to know
+Zinovi Rabinovich: Is that if I improve myself.
+Zinovi Rabinovich: The global will improve as well. That was the idea, right?
+Zinovi Rabinovich: Global good decomposes, and the local good and the local goods are recomposing back.
+Zinovi Rabinovich: To the global.
+Zinovi Rabinovich: That's what it is!
+Zinovi Rabinovich: If I take the derivative of the global burden with respect to the local one, it will be greater than 0.
+Zinovi Rabinovich: So if I locally improve, the global performance will improve as well.
+Zinovi Rabinovich: So that's a monotonic value decomposition.
+Zinovi Rabinovich: And in… comes the QMix algorithm, that is, working horse
+Zinovi Rabinovich: Of recent years, there are Better things, I guess.
+Zinovi Rabinovich: But this one is still one of the go-to solutions.
+Zinovi Rabinovich: And it goes like this.
+Zinovi Rabinovich: I will actually learn!
+Zinovi Rabinovich: I will actually learn a function.
+Zinovi Rabinovich: That's a mixing function.
+Zinovi Rabinovich: That will take in, through local evaluations, And we'll put them together into a glove.
+Zinovi Rabinovich: Which is to say, this local thing that you tell me doesn't have to be an actual Q function.
+Zinovi Rabinovich: You just have to know what's better, and by how much.
+Zinovi Rabinovich: in whatever units these guys can be working in horses. These guys can be working in dollars, and these guys in the middle in unicorns.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: These guys can be working with faster, better horses.
+Zinovi Rabinovich: These guys go, so many colors, much more colors! And these guys go, right, bottom line, 17% revenue more, right? The QMITS function will take all of these together and say, okay.
+Zinovi Rabinovich: This is my global value of performance of these joint actions.
+Zinovi Rabinovich: And I'm going to learn how to mix horses, unicorns, and dogs.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: And that's the structure.
+Zinovi Rabinovich: In go local observations.
+Zinovi Rabinovich: I have a local Q factor, not a Q function. Q factor.
+Zinovi Rabinovich: These factors are joined. They're not summed up, they're joined in a huge vector, and go into that mixing function. And this mixing function is actually controlled.
+Zinovi Rabinovich: But in other small network, On the side that tells us how to recombine.
+Zinovi Rabinovich: these values together.
+Zinovi Rabinovich: And it knows how to recombine them based on the global information.
+Zinovi Rabinovich: Right? So recombination can depend on the global picture of the world.
+Zinovi Rabinovich: That you know during training.
+Zinovi Rabinovich: locally, the factors, the factors that distinguish which action is better than the other. It's not a few functions. It's a factor, but it is enough because it can compare which action is better and which is not.
+Zinovi Rabinovich: So local factors are just comparing different actions based on local observations.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: QMates, based on global information, merges this together, produces the key.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: The hyper network is organized. So to ensure that the derivative is always positive.
+Zinovi Rabinovich: And this one happens.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Feel my loss?
+Zinovi Rabinovich: This is Max of the global queue.
+Zinovi Rabinovich: And this is a global queue.
+Zinovi Rabinovich: So it's a centralized learning of centralized huge Q function.
+Zinovi Rabinovich: But it is broken down. It is broken down because to obtain this queue, I apply small local network on
+Zinovi Rabinovich: local factors.
+Zinovi Rabinovich: and the Max Actually breaks down to this.
+Zinovi Rabinovich: It's a mixture.
+Zinovi Rabinovich: of local maximum.
+Zinovi Rabinovich: Mixture of experts. Sorry? It's like the idea of mixture of experts. It's, again, mixture of experts will be… each one of them is proposing a specific action, and only one of these actions will be adopted.
+Zinovi Rabinovich: That's why it's a mixture of experts. End of the day, all of them propose the same space of actions.
+Zinovi Rabinovich: These guys are not.
+Zinovi Rabinovich: These are local factors. Each one of them suggests which one of the agents have to do something specific, and the mixture combines it into a common policy to join it.
+Zinovi Rabinovich: So this is a joint action.
+Zinovi Rabinovich: And that is a joint cube.
+Zinovi Rabinovich: So it's just… just… so just that,
+Zinovi Rabinovich: What is the best possible solution?
+Zinovi Rabinovich: So, when I learned Q, the idea, I'm trying to learn the global Q function. Global Q function that knows which joint action is best.
+Zinovi Rabinovich: Okay? But I'm constraining this representation of the global Q function to be broken down into this structure.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Again, my approximation of the global Q function is structured this way.
+Zinovi Rabinovich: And because Q, because F makes has been coded so that the derivative is positive.
+Zinovi Rabinovich: I can do… instead of the global max, I can do mixture of the local maximum.
+Zinovi Rabinovich: Because they are alive.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Because the derivative of Q mix… of this mixing function is positive with respect to its factors.
+Zinovi Rabinovich: Global Max?
+Zinovi Rabinovich: It's the nature of local maximum.
+Zinovi Rabinovich: We are assuming that they are monotone. Maybe they are not, maybe…
+Zinovi Rabinovich: In reality, maybe. We're assuming that everything is nice and pretty, all right?
+Zinovi Rabinovich: That's assumption.
+Zinovi Rabinovich: As you said, why don't we just assume
+Zinovi Rabinovich: We assume right again. Reality may not be pretty like this.
+Zinovi Rabinovich: Reality may be much harsher and much more difficult.
+Zinovi Rabinovich: But… We assume this structure.
+Zinovi Rabinovich: And we are asking, out of all possible functions that look like this.
+Zinovi Rabinovich: Which one best describes the reality?
+Zinovi Rabinovich: We are dealing with an approximation.
+Zinovi Rabinovich: Yeah.
+Zinovi Rabinovich: Based on the example you gave before, on, like, one's focusing on courses, one's on money, one's on unicorns. Yep. Does this mean that we can have, like, agents that are specialists in their own way, and then the mix is just taking
+Zinovi Rabinovich: those specialist recommendations.
+Zinovi Rabinovich: Left fielder, right fielder, goalie, they're specialists in their own way? Okay.
+Zinovi Rabinovich: Does that mean also they can be solving multiple different problems together, so that way they're all complete?
+Zinovi Rabinovich: Whatever cost they can.
+Zinovi Rabinovich: Or is this all working to the same problem?
+Zinovi Rabinovich: The best way to think about it.
+Zinovi Rabinovich: I'm trying to remember when it came last. What it's called.
+Zinovi Rabinovich: So… Quite a few of you have seen the A-Team.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: and mission impossible.
+Zinovi Rabinovich: Sounds good. Relatively recent.
+Zinovi Rabinovich: The idea is, in different places, At the same time, different specialists.
+Zinovi Rabinovich: do something locally.
+Zinovi Rabinovich: And they are organized in such a fashion.
+Zinovi Rabinovich: That if locally they do what they have to do.
+Zinovi Rabinovich: Then, globally, their efforts are combined
+Zinovi Rabinovich: to the general solution of the problem.
+Zinovi Rabinovich: Does that make sense?
+Zinovi Rabinovich: Alright. So again, mission impossible, and everything is built on this price.
+Zinovi Rabinovich: no matter how difficult is the problem, we bring in a set of specialists, and we break down the problem into individual local
+Zinovi Rabinovich: Optima, that combine… Internet Wobble.
+Zinovi Rabinovich: That's the big plan that we all love when it comes together.
+Zinovi Rabinovich: All right? But they have different roles. But they have different roles.
+Zinovi Rabinovich: Absolutely.
+Zinovi Rabinovich: Right? Different factors, different roles.
+Zinovi Rabinovich: Is this what they would use on like Teslas, for example, where each car in different environments is considered?
+Zinovi Rabinovich: An agent to control them in.
+Zinovi Rabinovich: It would combine to.
+Zinovi Rabinovich: I could just learn from.
+Zinovi Rabinovich: The correct thing it's doing.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: I'm sure if you… This is what you would do if you were doing doc Ross.
+Zinovi Rabinovich: Doc Roth?
+Zinovi Rabinovich: No. Any multiplayer strategy game.
+Zinovi Rabinovich: We have a team that'll have to stand on different things. Sorry?
+Zinovi Rabinovich: There's a game where you have, like, cars, like, doing soccer, essentially.
+Zinovi Rabinovich: I think it's popular nowadays. Software is there, hockey is there, every team sport with different roles, different team members is there.
+Zinovi Rabinovich: right?
+Zinovi Rabinovich: Fleet of cars, yes, but it would probably be more like a fleet of military units.
+Zinovi Rabinovich: Good.
+Zinovi Rabinovich: That will be that.
+Zinovi Rabinovich: Is it because they have different roles? Because… because they can have different roles. Right? Can't be the same, but then it will be boring.
+Zinovi Rabinovich: right? The whole trick is that you can have different roles in the team.
+Zinovi Rabinovich: That's the beauty of it.
+Zinovi Rabinovich: right?
+Zinovi Rabinovich: So if you are trying to coordinate police firefighters and ambulance.
+Zinovi Rabinovich: That's it.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: This is also very good for things like Rescue scenarios?
+Zinovi Rabinovich: There is a fantastic competition still runs.
+Zinovi Rabinovich: children. First of all, Robocop soccer.
+Zinovi Rabinovich: and the other one is Robocop rescue.
+Zinovi Rabinovich: Robocop Rescue is limited robots in terms of sensory and capability, and they have to find and evacuate A group of people in disaster area.
+Zinovi Rabinovich: Disasters vary from forest fires to collapsed building in an earthquake.
+Zinovi Rabinovich: desktop.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: and they run in establishing communication, preventing leaks of hazardous materials.
+Zinovi Rabinovich: right deliberately delivering medicine. All of that stuff.
+Zinovi Rabinovich: Introduction.
+Zinovi Rabinovich: All right, give a specialist.
+Zinovi Rabinovich: Sounds good.
+Zinovi Rabinovich: again, the easiest. I don't like these examples, but they're easiest to give to the military examples.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: A special forces unit is what? Maybe 7, maybe 10 people?
+Zinovi Rabinovich: Drop summer?
+Zinovi Rabinovich: They don't look.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: There's a… there's the air… air rescue there.
+Zinovi Rabinovich: right?
+Zinovi Rabinovich: Spy planes are flying over the whole things. Satellites.
+Zinovi Rabinovich: Right? A small submarine.
+Zinovi Rabinovich: It's floating along the coast.
+Zinovi Rabinovich: Right? It's not… it's not just 7 people going somewhere.
+Zinovi Rabinovich: That's the whole truth.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Civilian scenario for you, operating room.
+Zinovi Rabinovich: I have the anesthesiologist, Right?
+Zinovi Rabinovich: I have the operating nurse, Two of them, three of them, depending on what you do.
+Zinovi Rabinovich: I have the… technology, the engineer, basically, that sits there depends what you're doing.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: I have the surgeon, Have the second surgery?
+Zinovi Rabinovich: All of them are different agents, possibly different robots.
+Zinovi Rabinovich: And they have to do the operations, all together.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: One is responsible for me making sure that the the patient doesn't bleed out.
+Zinovi Rabinovich: Why is it possible for the patient waking up at the right time, but not in the middle of the operation?
+Zinovi Rabinovich: Not very pleasant experience.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: and the surgeon.
+Zinovi Rabinovich: Steady hands, who doesn't know anything.
+Zinovi Rabinovich: He doesn't care about the interaction of different drugs being injected into the patient, just needs a clean operation area so he can cut out whatever needs to be cut out.
+Zinovi Rabinovich: And stitch whatever has to be stitched.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: That's a cumulus.
+Zinovi Rabinovich: And in that optimistic note.
+Zinovi Rabinovich: So, value decomposition in matrix games…
+Zinovi Rabinovich: How much time? How much time?
+Zinovi Rabinovich: No time at all. How does it happen?
+Zinovi Rabinovich: I need to decompose my lectures a little bit better. So,
+Zinovi Rabinovich: Linear game, monotonic game, and climbing game.
+Zinovi Rabinovich: So linear decomposable.
+Zinovi Rabinovich: Yep.
+Zinovi Rabinovich: Monotone decomposable, yup. Monotony game, yup.
+Zinovi Rabinovich: Climbing game?
+Zinovi Rabinovich: No.
+Zinovi Rabinovich: Which is why that Pareto optimization was flat and then spiked.
+Zinovi Rabinovich: It's really, really not nice game.
+Zinovi Rabinovich: Designed specifically to demonstrate the principle.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: But if you look at it, If you run…
+Zinovi Rabinovich: The whole decomposition, you see, they begin to learn the value of joint actions, right?
+Zinovi Rabinovich: So for linear decomposable thing.
+Zinovi Rabinovich: 2 rewards are 1, 5, 5, 9. You run the thing. Vdn decomposition.
+Zinovi Rabinovich: Individual factors… And decomposable, perfectly nice. Very clean. They all know what to do.
+Zinovi Rabinovich: So Vdn and Qmix are able to learn the true central action value function.
+Zinovi Rabinovich: But… The factors?
+Zinovi Rabinovich: The factors are not necessarily value functions as you see them.
+Zinovi Rabinovich: They do not directly tell you.
+Zinovi Rabinovich: What the value of that action is.
+Zinovi Rabinovich: QMix specifically, explicitly doesn't tell you what the value of the action is. It tells you a factor, which one is better.
+Zinovi Rabinovich: That's a question, or… But the mixing network kind of regularizes that, right? That's why… So each Q factor is whatever it wants to be, but then the… So, the local factors can be roughly whatever they want to be, unicorns and everything else, but the mixture puts them right together.
+Zinovi Rabinovich: When you say the learned decompositions are not unique, surely, like, once you account for the mixture network, they are unique, because there's only one true value. But that's the point. I can learn different decompositions for the same function, and it will be okay.
+Zinovi Rabinovich: So I can learn multiple decompositions, and all of them will be correct, but they will be different.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: All right, That's the monotone one.
+Zinovi Rabinovich: Video video decompositions begin to falter.
+Zinovi Rabinovich: It's monotonic, but it's not linear.
+Zinovi Rabinovich: And Qmix does pretty well. And then finally.
+Zinovi Rabinovich: Only Cumix is able to represent the nonlinear
+Zinovi Rabinovich: But monochromatic relationship between individual utility functions.
+Zinovi Rabinovich: right? The contributions of every one of them can be nonlinear. In effect. Cumix can do it. Vdn cannot.
+Zinovi Rabinovich: And finally, for the climbing game, this is a very interesting situation. PDN Found something.
+Zinovi Rabinovich: Humix, interestingly enough, found a better spot.
+Zinovi Rabinovich: Remember the original matrix? 5, 6, 7… 11?
+Zinovi Rabinovich: So, none of them… Good find, because again, this problem doesn't decompose nicely.
+Zinovi Rabinovich: So it doesn't decompose nicely. But you will notice that Cumix found slightly better solution.
+Zinovi Rabinovich: NVIDIA.
+Zinovi Rabinovich: It's more flexible, so we find it something slightly better.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: The rest we will cover next time, on Wednesday.
+Zinovi Rabinovich: Is, you have to go… And, enjoy… Sunny day outside.
+Zinovi Rabinovich: Lessons again.
+Zinovi Rabinovich: The whole thing is approximations. That's what we came for in terms of neural networks, right? Approximations.
+Zinovi Rabinovich: Up front.
+Zinovi Rabinovich: Not specific right function, but approximation of.
+Zinovi Rabinovich: So all the compositions work on this idea. We impose this structure.
+Zinovi Rabinovich: and we hope for the best.
+Zinovi Rabinovich: Out of this structure, how close can we get to the real value?
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: Trade-off. Generalization and representation ability.
+Zinovi Rabinovich: Thank you very much. See you on Wednesday.

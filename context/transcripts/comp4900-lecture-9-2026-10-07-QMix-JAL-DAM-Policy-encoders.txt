@@ -1,0 +1,884 @@
+Zinovi Rabinovich: Great. So we are recording great so the project.
+Zinovi Rabinovich: So, the projects are going in several stages. Again, it's recommended
+Zinovi Rabinovich: I know I have some emails for you.
+Zinovi Rabinovich: follow my own recommendation. But we also have the ta.
+Zinovi Rabinovich: Who's Now doing a lot of stuff, but he's committed to listening to you as well.
+Zinovi Rabinovich: So run your project ideas by your TA, or by me. Apparently, running them by me takes a very long time, so try the TA.
+Zinovi Rabinovich: So figure out the projects. The project's deadline is what? 20th right?
+Zinovi Rabinovich: So the 20th is still within the semester before.
+Zinovi Rabinovich: The break?
+Zinovi Rabinovich: Start thinking what's going on.
+Zinovi Rabinovich: Then you get the feedback.
+Zinovi Rabinovich: And after the break you will be able to
+Zinovi Rabinovich: begin processing what has to be done.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: The undergrads among you are less lucky, because I still have to give them at least one assignment.
+Zinovi Rabinovich: Which at some point the shoe will drop.
+Zinovi Rabinovich: What else? What was the question?
+Zinovi Rabinovich: Do the presentations. Right, correct. So project role presentations, part of what you are submitting is actually submitting a presentation. So you're submitting two things, a document describing what and how you're gonna do, and a brief presentation.
+Zinovi Rabinovich: So will it be a recorded video recorded video?
+Zinovi Rabinovich: I don't mean high production value Hollywood stunts.
+Zinovi Rabinovich: You can talk over your slides. That will be okay. Right? So short presentation kind of explains what you do and how you do a little bit more interactive.
+Zinovi Rabinovich: It's quite often easier to spend 15 or 20 min listening to your presentations that reading your
+Zinovi Rabinovich: kind of technical stuff. and it helps to have them both.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So that's what you're required to do.
+Zinovi Rabinovich: Have you seen the rubrics? No, you haven't seen the rubrics.
+Zinovi Rabinovich: They will get over it.
+Zinovi Rabinovich: to use your pain on the subject.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: There is a project that I'm currently running with A student…
+Zinovi Rabinovich: about how turn Qmix into something even more expressive.
+Zinovi Rabinovich: Just to say that… Qmix is not something dead.
+Zinovi Rabinovich: It's still being used.
+Zinovi Rabinovich: As a baseline?
+Zinovi Rabinovich: And, otherwise, for, different tricks and studies, we can figure out.
+Zinovi Rabinovich: One of the key problems with QMIS and in general with And moral
+Zinovi Rabinovich: So when you try to figure out the central critic and everything else, and you try to figure out the responsibility for what's happening in the multi-agent system, that's a credit assignment problem.
+Zinovi Rabinovich: There's sometimes the issue of a lazy… Agent.
+Zinovi Rabinovich: The idea being… And if you haven't noticed, I just moved into the lecture.
+Zinovi Rabinovich: Without warning. So, the issue with the centralized credit, again, in general, with, with Marley, the credit assignment problem, it is quite possible
+Zinovi Rabinovich: That's, the feedback… that they receive. The individual agents receive is slightly skewed.
+Zinovi Rabinovich: For whatever reasons.
+Zinovi Rabinovich: Symmetry was broken with a tilt with some bias inside.
+Zinovi Rabinovich: It will be broken.
+Zinovi Rabinovich: Very, un-uniformed.
+Zinovi Rabinovich: Which means, basically, The most… Improvements will be introduced.
+Zinovi Rabinovich: By a certain subset of agents.
+Zinovi Rabinovich: And one of them will be good enough.
+Zinovi Rabinovich: davidmcnasby: So, that's the issue of a lazy engine. He could have done something
+Zinovi Rabinovich: But either didn't get a signal, or something happened, he's not producing
+Zinovi Rabinovich: anything, it's not improving. The system is working, the system is learning, the problem is being solved, potentially even optimally, but one of them is kind of obsolete.
+Zinovi Rabinovich: So that's something to watch out for in general when you train these systems. They will find you a solution, but
+Zinovi Rabinovich: The shape of the function they're optimizing in this space of possible behaviors is quite complex.
+Zinovi Rabinovich: So you might find either local optimum.
+Zinovi Rabinovich: In which case… solution is suboptimal in general, or even if you find there may be several
+Zinovi Rabinovich: Pretty much global, optimal, close by.
+Zinovi Rabinovich: That differ dramatically from one another, and it's quite possible that solution will not involve all of the agents.
+Zinovi Rabinovich: Right? So there is a lazy agent doesn't do is going along.
+Zinovi Rabinovich: The whole thing.
+Zinovi Rabinovich: Right, so parameter optimization of QMIX.
+Zinovi Rabinovich: We have kind of said what's going on. It's still the direct update that you see in Q-learning. There's nothing new there, except that When we look at the loss.
+Zinovi Rabinovich: these internal components that we see are breaking down and decomposing, using the, the structure, imposed by the QMIX. So, in particular, when we calculate the target, we're using the, we're using the reference target network.
+Zinovi Rabinovich: And instead of directly calculating the max of this network, We… Do the trick!
+Zinovi Rabinovich: the same trick of alignment between individual benefits and the global optimum. And we say, maximize the actions locally.
+Zinovi Rabinovich: And then run FMIX to predict the global right now.
+Zinovi Rabinovich: Right? That's what we worked for, basically. Very, very hard to ensure that the global maximum is aligned with the ability of agents to maximize local features, local factors.
+Zinovi Rabinovich: So, this is a direct use of the thing. Every… everything in this formula, in this loss, is decomposed into the structure.
+Zinovi Rabinovich: And then I think we have discussed this last time.
+Zinovi Rabinovich: What they learn and what they don't.
+Zinovi Rabinovich: So Qmix is the only one among the linear Vdn. And and anything else that is capable, remotely capable by structure of nonlinear composition of of local signals. So that's very, very beneficial.
+Zinovi Rabinovich: There are a few papers that discuss
+Zinovi Rabinovich: The question, so there is this mixing network, how deep should it be?
+Zinovi Rabinovich: Then it can be a single layer.
+Zinovi Rabinovich: But if you do a two layer network and again it's an MLP basically.
+Zinovi Rabinovich: So fully connected with a nonlinear activation, that's it. So if you stack two of them, it performs much better.
+Zinovi Rabinovich: Has a few drawbacks, but, again, it's a bigger network, more samples than S3 to train it, but it may be worthwhile in terms of overall performance.
+Zinovi Rabinovich: To do. Right. So, just to show how it all boils… boils… to what it boils down.
+Zinovi Rabinovich: These are the graphs.
+Zinovi Rabinovich: For the foraging game, The apple foraging game.
+Zinovi Rabinovich: And, these are the performances.
+Zinovi Rabinovich: So independent Dqn.
+Zinovi Rabinovich: Cool.
+Zinovi Rabinovich: He's not good, he's not doing a very good…
+Zinovi Rabinovich: Performance. It's walking around until they find something, not very good.
+Zinovi Rabinovich: If you plug in VDF, Which is one of the ways to assign responsibilities.
+Zinovi Rabinovich: and credit assignment, or blame assignment between the agents, then you get a marked improvement in performance, and then QMIX
+Zinovi Rabinovich: Manages to push it even further.
+Zinovi Rabinovich: by the virtue of being able to do new nonlinear presentations of local features. So he can even better assign the blame and credit overall.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: This is a very simple problem for graded assignment.
+Zinovi Rabinovich: Right? If I… Pick these apples.
+Zinovi Rabinovich: Who's to blame, who's to credit?
+Zinovi Rabinovich: If I pick this apple, and I pick this apple, and then this apple never gets picked because we didn't coordinate. Who's to blame?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: If I have both of these agents trying to hunt down the same apple twice.
+Zinovi Rabinovich: Wasteful.
+Zinovi Rabinovich: So I need to break down the responsibilities and Qmix is much better at it than anything else.
+Zinovi Rabinovich: Any questions about this. This is kind of the the tail end of it. Yeah. I'd like to go back to what you said about Qmix. You said that.
+Zinovi Rabinovich: It doesn't necessarily imply that every agent performs their best of it. Yeah, but
+Zinovi Rabinovich: every agent performing their best does not necessarily imply that the system does its best. Am I correct? So
+Zinovi Rabinovich: in the assumption… and again, that was a big discussion, right? So, we are not pursuing a 100%
+Zinovi Rabinovich: correct representation of the Q function.
+Zinovi Rabinovich: Because it's too complicated.
+Zinovi Rabinovich: We prefer to give it structure.
+Zinovi Rabinovich: that may be suboptimal. So, out of all Q functions that you can write in this form of QMICS.
+Zinovi Rabinovich: The best one isn't there.
+Zinovi Rabinovich: Right? So you're trying to approximate out of all the possible functions that I can think of, a few, but…
+Zinovi Rabinovich: For Q, I can only work in a certain subspace of them.
+Zinovi Rabinovich: Right? So that's a limitation. What I meant is when you said that some Asians end up lazy. Yeah.
+Zinovi Rabinovich: maybe that could it be that that laziness actually benefits the entire system sort of something like, you know, the difference between system optimum and user equilibrium. Yeah, in a sense.
+Zinovi Rabinovich: So is it? Does this mean that the system benefits better? The entire thing as a collective is better with some being lazy as opposed to each one doing their best.
+Zinovi Rabinovich: Is that what Qmix essentially? So I'll give you a slightly different example.
+Zinovi Rabinovich: If you play StarCraft.
+Zinovi Rabinovich: No? Still no? Okay. Multi-agent role-playing game, basically, but you're commanding multiple units to do something. It's a battle, basically. So, depending on the setting, it's quite possible that
+Zinovi Rabinovich: One of the agents has to… has to sacrifice itself.
+Zinovi Rabinovich: So the team wins.
+Zinovi Rabinovich: locally.
+Zinovi Rabinovich: It's not good.
+Zinovi Rabinovich: And still QMix manages to learn.
+Zinovi Rabinovich: Right? So, as you said, is it possible that it's beneficial for the system overall that I do nothing? Right? So…
+Zinovi Rabinovich: taken to extreme, I'm sacrificing the agent entirely.
+Zinovi Rabinovich: Right? And the trick there is how exactly do you measure local benefit?
+Zinovi Rabinovich: Right? So this is common reward games.
+Zinovi Rabinovich: So, what we may perceive as something that is detrimental to the agent locally is actually beneficial to the team.
+Zinovi Rabinovich: That's what the benefit is.
+Zinovi Rabinovich: Because it's a common reward game.
+Zinovi Rabinovich: Which means that the signal that I receive from my actions, even if it means to sacrifice that unit.
+Zinovi Rabinovich: is positive.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, that's one thing that kind of runs under the radar. We lose track of… it's lazy, so it's not doing anything, but overall, it's good, so it must be that he's doing something good.
+Zinovi Rabinovich: That's the right way of thinking about it, but the link is that way exactly.
+Zinovi Rabinovich: It's not that I'm saying that he's lazy, he could have done better and he could have improved the system.
+Zinovi Rabinovich: The system is in sort of equilibrium that him doing nothing.
+Zinovi Rabinovich: doesn't improve anything, or if I'm doing anything extra, doesn't improve things.
+Zinovi Rabinovich: But it doesn't mean that the system couldn't be shifted into slightly different equilibrium, where he would have had to do something, and the system would be even better.
+Zinovi Rabinovich: It's just that he cannot… he cannot contribute enough to drag the system out of the equilibrium.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: This is understood. So that's the problem of lazy. I found an optimum.
+Zinovi Rabinovich: And then this optimal decision.
+Zinovi Rabinovich: He's not doing anything.
+Zinovi Rabinovich: That's an issue.
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: So that's the answer to the question? Yeah. Not sure. No, no, I mean, it's…
+Zinovi Rabinovich: It's a great response. Is that clear?
+Zinovi Rabinovich: So the question was, is it possible that it's actually that the agent is not doing anything is is the benefit of the system.
+Zinovi Rabinovich: Yes, but that means he's actually doing the right thing for the system.
+Zinovi Rabinovich: The problem is… That we do not necessarily find the global optimum.
+Zinovi Rabinovich: So in this local optimum, him not doing anything is beneficial to the system. But that's the problem. We should have found a different optimum when he did do something.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: That's… that's… that's… that's a tricky one, and that's a possibility.
+Zinovi Rabinovich: So, that's Eddie.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So that's the performance. Again,
+Zinovi Rabinovich: Why leave you with half answers?
+Zinovi Rabinovich: So current project, so credit assignment is again a big problem, the variety of ways to do it.
+Zinovi Rabinovich: So, one of my current undergrad kind of thesis…
+Zinovi Rabinovich: Why kind of undergrad thesis students?
+Zinovi Rabinovich: Is running a project?
+Zinovi Rabinovich: When he's trying to figure out whether information from QMICS during training.
+Zinovi Rabinovich: Can serve as a signal.
+Zinovi Rabinovich: to… Get rid of the extras.
+Zinovi Rabinovich: So if the agent is indeed spare.
+Zinovi Rabinovich: And the system can benefit from removing the spare.
+Zinovi Rabinovich: Let's do it.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So it's a very, kind of, brutal idea, but it actually boils down to something very interesting. If I have a team. And one of the team members, and let's put it into robots. I have 3 robots, 2 of them are doing the task, and third one is half broken, so he interferes with the task rather than help.
+Zinovi Rabinovich: I would like to know.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And I'd rather take that third robot apart for spare parts.
+Zinovi Rabinovich: Then have them on the team and interfering with the activity.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: And he's trying to figure out it from these internal signals of Qmix during training.
+Zinovi Rabinovich: Because it provides credit assignment signal, essentially.
+Zinovi Rabinovich: So, it's trying to figure out that thing.
+Zinovi Rabinovich: So, still a lot of questions can be asked.
+Zinovi Rabinovich: of QMix and any other algorithms.
+Zinovi Rabinovich: So that's that's a very cute kind of project.
+Zinovi Rabinovich: And the project is called for the greater good.
+Zinovi Rabinovich: Right? So, that's… that's that. Right. So, summary of this part, and we'll shift it
+Zinovi Rabinovich: quickly to the next one. So, training and execution modes. The key point was centralized training, decentralized execution. That's what that introduced.
+Zinovi Rabinovich: Independent learning with deep reinforcement learning, that's IDQN.
+Zinovi Rabinovich: Or.
+Zinovi Rabinovich: IPPO or anything else, the idea that you just disregard
+Zinovi Rabinovich: Everybody else, and just concentrate on your own work.
+Zinovi Rabinovich: Then we reframed it and said, this is not enough, because we need explicit coordination, and disregarding everyone in the world doesn't play well.
+Zinovi Rabinovich: So we introduced multi-agent policy gradient.
+Zinovi Rabinovich: That's how variety of critics came into play.
+Zinovi Rabinovich: various forms of centralization. This is where we first saw the centralized critic.
+Zinovi Rabinovich: And decentralized execution, so policies that are shaped for decentralized execution.
+Zinovi Rabinovich: And then we figured out value decomposition, basically taking all the tricks and machinery that we learned from policy networks into the world, back into the world of value functions, see if we can use those
+Zinovi Rabinovich: As well.
+Zinovi Rabinovich: And next we'll do, right, we will move forward. So, once we've done with simple, kind of, break down the task ideas.
+Zinovi Rabinovich: We begin with even more understanding and recognition of our teammates. So we will do into agent modeling.
+Zinovi Rabinovich: Exactly as we've done with the core algorithms, same progression.
+Zinovi Rabinovich: We will do in… go into agent modeling, and then we will do something even more interesting, because.
+Zinovi Rabinovich: We will speak of sharing.
+Zinovi Rabinovich: We'll speak of parameter sharing and we'll speak of experience sharing. So if I have multiple agents and they experience the world in some fashion, it's a multi-agent system, especially during training, why not exploit this knowledge?
+Zinovi Rabinovich: So already in the discrete and in tabular case, right, without the deep neural networks, we have this idea where I have multiple agent experiencing different copies of the environment.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And I then aggregated this together to update the policy.
+Zinovi Rabinovich: Remember that one?
+Zinovi Rabinovich: Roughly, we had multiple threads, we have two variants. Either I took the same policy and just experienced multiple things and collected them.
+Zinovi Rabinovich: Or I sent out to different agents to experience and update the policy, and then collected the updates to the policy together, right? So this will be a similar thing. Either I will share parameters.
+Zinovi Rabinovich: So, updates from the network, or I will show experiences.
+Zinovi Rabinovich: to just share information that I have seen in the world.
+Zinovi Rabinovich: and then we'll speak again about playing games. The population-based training will be the funkiest one, and probably the most useful.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So let's try to do that.
+Zinovi Rabinovich: Still sharing the right thing, right?
+Zinovi Rabinovich: Okay, let's do this one. We're running out of the book.
+Zinovi Rabinovich: And I very much hope that we will run out very, very quickly and start with
+Zinovi Rabinovich: Communications a little bit, to have something extra to play.
+Zinovi Rabinovich: Right, so, again, modeling, parameter sharing, self-play in different varieties, and population training.
+Zinovi Rabinovich: Right, so again, the idea, we've seen it, it is much better, I can plan my activity better, I can train better, I can eliminate additional non-stationarity if I'm aware of what happens with other agents.
+Zinovi Rabinovich: If I can model them, if I can track their behavior, then I can eliminate the difference in my experiences that stem from their changes and mine.
+Zinovi Rabinovich: At least I can try.
+Zinovi Rabinovich: So, so we need to do this.
+Zinovi Rabinovich: So, what we have seen before in the tabular, it was the distribution of training data is dependent on the policies of all agents.
+Zinovi Rabinovich: And… right.
+Zinovi Rabinovich: The slide says what I said. So training centralized critic conditional reactions of other agents. We have seen this, right?
+Zinovi Rabinovich: Distribution of training data is dependent on the policies of other agents. We have seen this, so we are trying maybe to schedule the training between… training sessions between different agents.
+Zinovi Rabinovich: If we do centralized, centralized training, that was the benefit, so we can still do it.
+Zinovi Rabinovich: But again, we had a great benefit of introducing model of other agents.
+Zinovi Rabinovich: Because we can coordinate better, and we can figure out things like equilibria.
+Zinovi Rabinovich: explicitly, locally, from that joint information, and so on and so forth. We don't have to assume anything about everybody else.
+Zinovi Rabinovich: Right? So we you remember the parental optimal one that assumed that everyone is doing the best thing for me.
+Zinovi Rabinovich: And you also remember the minimax assumption, that everyone doing this worst thing for me. So modeling others' agent, water agents, eliminates these assumptions. I don't have to assume anything and just look what they do.
+Zinovi Rabinovich: If I have a model of another agent, I can know exactly how good or how bad their behavior relatively to what I need.
+Zinovi Rabinovich: So I definitely want to, to know this.
+Zinovi Rabinovich: So if we provide agents with more explicit information about the policies of others, it helps us to coordinate better and to better respond to their changes.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So, quick reminder, right? So, I have the observations, and I have an agent model, and the model predicts a variety of things. It can predict
+Zinovi Rabinovich: Things like what exactly the other agent is after.
+Zinovi Rabinovich: The goal, it can predict the actions.
+Zinovi Rabinovich: Of the other agents, and can tell me what the agent believes or knows.
+Zinovi Rabinovich: Because from the actions and behavior of the other agent, I can potentially gleam the information that he has.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: To give you this experience, if you are walking somewhere and you suddenly begin to glimpse people ahead of you, or if you're driving, you see the people in the cars kind of trying to swerve to one side.
+Zinovi Rabinovich: They know something that you don't.
+Zinovi Rabinovich: And you can figure out that probably the lane you're in is closed.
+Zinovi Rabinovich: down the line.
+Zinovi Rabinovich: So you also begin to move to the left lane.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, from observations, the agent model, if you actually can model the thinking of other people on the street or the other cars, you can figure out what are they doing, why they are doing what they're doing, what they know, potentially, that you don't know right now, and predict their actions.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: So predict their actions.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: So…
+Zinovi Rabinovich: We learned by table, right? We summarized, we did a summary, and we said, hey, I just run the tally of different actions.
+Zinovi Rabinovich: and I see how frequently that action appears in this state, and that was it. I just recreated a table that says how frequently things appear.
+Zinovi Rabinovich: Problem is, if I'm in a slightly more complicated
+Zinovi Rabinovich: Domain, there are too many actions to create a table.
+Zinovi Rabinovich: And also, if I'm in a continuous domain, I cannot create a table.
+Zinovi Rabinovich: I need a function.
+Zinovi Rabinovich: So in comes deep learning and says, I'm here for you to serve as this model for very large behaviors, so that you can infer
+Zinovi Rabinovich: and generalize between samples of activities rather than having to go through every single possibility overall.
+Zinovi Rabinovich: Right, so we have done the joint action learning with agent modeling.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: So, agents learn model of other agents' conditioning states, Something like this.
+Zinovi Rabinovich: And the Lord… Right? This is basically a joint trip.
+Zinovi Rabinovich: So the joint critic, so this is my value from joint action.
+Zinovi Rabinovich: And if I have the model, the idea was that I can possibly likely figure out
+Zinovi Rabinovich: What is the expected performance of any one of my choices?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So I could factor out.
+Zinovi Rabinovich: The policies of other agents from the world.
+Zinovi Rabinovich: And leave myself with my own responsibilities.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: That was the idea.
+Zinovi Rabinovich: And then AVI was used to select the updates.
+Zinovi Rabinovich: So How do we do this with deep learning?
+Zinovi Rabinovich: We create a deep neural network, That represents… An agent.
+Zinovi Rabinovich: So, from the perspective of Agent I,
+Zinovi Rabinovich: The policy of agent J looks like that pi ij thingy.
+Zinovi Rabinovich: Right? From the perspective of I, so he's looking from above, onto J, and sees, the behavior of the J that way.
+Zinovi Rabinovich: So if I have the observation history.
+Zinovi Rabinovich: of Agent I.
+Zinovi Rabinovich: Its model for Agent J outputs probability distribution over actions.
+Zinovi Rabinovich: Which is to say, I have seen things in the past.
+Zinovi Rabinovich: That told me something about the behavior of this agent.
+Zinovi Rabinovich: That's what I'm after.
+Zinovi Rabinovich: I have seen different things.
+Zinovi Rabinovich: Either I need a pointer, Why do you need a pen?
+Zinovi Rabinovich: I have seen different things, me and Jedi.
+Zinovi Rabinovich: And out of these experiences, I predict
+Zinovi Rabinovich: Again, I have a variety of different things. I can predict actions, knowledge, and goals. In this particular case, I will predict actions of the other player.
+Zinovi Rabinovich: Right? So I need a network, which looks pretty much like my own.
+Zinovi Rabinovich: Notice this, right?
+Zinovi Rabinovich: I have my own policy network that looks exactly the same. Out of the history of different actions.
+Zinovi Rabinovich: Of, of, interactions, what should be my… Action.
+Zinovi Rabinovich: So I use pretty much the same structure.
+Zinovi Rabinovich: To predict actions of others.
+Zinovi Rabinovich: Right? I'm not trying to get into the shoes.
+Zinovi Rabinovich: I'm rather trying to mirror They behavior through my perception.
+Zinovi Rabinovich: Right? If I were in their shoes.
+Zinovi Rabinovich: What would I do?
+Zinovi Rabinovich: Right? That's the idea.
+Zinovi Rabinovich: So out of my experiences, I'm constructing a model for the other agent.
+Zinovi Rabinovich: So Agent I can train its model for Agent J by minimizing the cross-entropy loss between the predicted policy and the observed actions. Again, the idea, if I see the actions of the other player.
+Zinovi Rabinovich: So there is still joint operation. I don't just observe my own world and my own actions.
+Zinovi Rabinovich: I observe my own world, but I see the actions of everyone.
+Zinovi Rabinovich: So it is still joint action.
+Zinovi Rabinovich: Right? I understand what everyone is doing at any given time.
+Zinovi Rabinovich: It's a big assumption.
+Zinovi Rabinovich: But if I do, if I actually can see the actions of the other player, I can simply learn by minimizing the discrepancies between the predictions of my model and what I have seen in the data.
+Zinovi Rabinovich: Right? Straightforward. It's a class… essentially, it's a classifier.
+Zinovi Rabinovich: Right? Different histories should be classified into different actions.
+Zinovi Rabinovich: So I just do standard either regression or a classification loss that tells me how different are my predictions from what I have actually seen.
+Zinovi Rabinovich: And then I can compute this!
+Zinovi Rabinovich: Again, presuming that I… Can do this overall summation.
+Zinovi Rabinovich: Which is a bit much.
+Zinovi Rabinovich: Then we'll try to get rid of it.
+Zinovi Rabinovich: Okay, so the structure is the same. We're just introducing deep neural networks into every single calculation we can find.
+Zinovi Rabinovich: Right? So previously, we had a huge table. Now we just do a regression from the data.
+Zinovi Rabinovich: Everything else remains the same.
+Zinovi Rabinovich: Thank you very much.
+Zinovi Rabinovich: Right.
+Zinovi Rabinovich: Problem?
+Zinovi Rabinovich: It's a big problem.
+Zinovi Rabinovich: This summation below. This one.
+Zinovi Rabinovich: To figure out my contribution, to the whole thing, I have to fact around the behavior of others.
+Zinovi Rabinovich: Which is a fine idea, but it costs me. I have to go through all possible action combinations.
+Zinovi Rabinovich: If it's a large system, that's very costly.
+Zinovi Rabinovich: If it's a continuous system.
+Zinovi Rabinovich: Good luck.
+Zinovi Rabinovich: You can still write down the integral, but you don't want to play with it.
+Zinovi Rabinovich: So, we can't do… the real thing.
+Zinovi Rabinovich: It's infeasible.
+Zinovi Rabinovich: Not gonna do it.
+Zinovi Rabinovich: But we have standard tools.
+Zinovi Rabinovich: If we cannot do something straightforward, we replace it by approximation.
+Zinovi Rabinovich: What's the best approximation? Reality.
+Zinovi Rabinovich: Sampled!
+Zinovi Rabinovich: A ton of actions, and approximate.
+Zinovi Rabinovich: So instead of doing a complete approximation, instead of going through all possible actions.
+Zinovi Rabinovich: I have a representation for their policies.
+Zinovi Rabinovich: So, imagine that you are playing with them.
+Zinovi Rabinovich: Imagine that they're actually acting on these policies.
+Zinovi Rabinovich: Create a bunch of samples, and everything.
+Zinovi Rabinovich: Sounds possible and feasible? Much better?
+Zinovi Rabinovich: So I'm not doing a total sum. I'm simulating the sum.
+Zinovi Rabinovich: I'm approximating the sum by sample.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: And if you're thinking, oh my god, I'm losing here a lot of information, yeah, you have to sample smartly.
+Zinovi Rabinovich: But this is what you do in any case.
+Zinovi Rabinovich: Any Monte Carlo approximation is doing just that.
+Zinovi Rabinovich: I sample a ton of things, and I sum over them.
+Zinovi Rabinovich: Thanks.
+Zinovi Rabinovich: So nothing strange happened here.
+Zinovi Rabinovich: This is the way that… Stochastic gradient works. This is how we do mini-batches.
+Zinovi Rabinovich: So, what's different?
+Zinovi Rabinovich: Nothing. Let's review the technology at higher level.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: In which case, to optimize the joint action value function, I'm doing this.
+Zinovi Rabinovich: So AV, noted it's the target network.
+Zinovi Rabinovich: And AV is basically being updated.
+Zinovi Rabinovich: From this, by creating samples, Right? So AV is not being computed, it's being sampled.
+Zinovi Rabinovich: And then I choose the best action from my perspective.
+Zinovi Rabinovich: again, relatively to the sampled Eddie.
+Zinovi Rabinovich: minus the actual network. And that's my loss.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: That's the batch.
+Zinovi Rabinovich: You recognize it?
+Zinovi Rabinovich: Right? So, AV was done by sample, that's my bench.
+Zinovi Rabinovich: Leon?
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So… That's the independent queue.
+Zinovi Rabinovich: And you're asking, wait a second, that's not… that's not possible. We have seen independent queue to do much better than this.
+Zinovi Rabinovich: In this kind of domain, with apples and everything.
+Zinovi Rabinovich: We've seen DQN kind of going this way. Why is it suddenly underperforming?
+Zinovi Rabinovich: It's the same domain.
+Zinovi Rabinovich: Just a different setting.
+Zinovi Rabinovich: In this domain, Coordination has to happen.
+Zinovi Rabinovich: In the previous example that I showed you, there was a few apples they could pick up on the road.
+Zinovi Rabinovich: And only Alana have all that required coordination. Here, if they miscoordinate, they will fail.
+Zinovi Rabinovich: And they have two points.
+Zinovi Rabinovich: They have to correctly coordinate twice.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So this is a super hard instance of this domain.
+Zinovi Rabinovich: So, independent view learning is not doing very well there.
+Zinovi Rabinovich: If I'm doing… joint action learning Approximate. Sorry, exact.
+Zinovi Rabinovich: I'm doing this.
+Zinovi Rabinovich: And if I'm doing an approximation with a sample, MSU is doing much better.
+Zinovi Rabinovich: Ain't it weird?
+Zinovi Rabinovich: Any suggestions why?
+Zinovi Rabinovich: If I'm doing straightforward, exact calculation of the policy, I'm not doing very well.
+Zinovi Rabinovich: This one? I'm doing perfectly well.
+Zinovi Rabinovich: But yes.
+Zinovi Rabinovich: The x-axis has…
+Zinovi Rabinovich: Something weird, like, oh, are those, like, millions? Yeah. Okay, so I was thinking, like, maybe the fact that it's more expensive means that, like, the scale changes? Well, the… yeah, still in 2 million iterations, not doing very well.
+Zinovi Rabinovich: Okay, second guess is overfitting.
+Zinovi Rabinovich: Oh, this? Yeah, like, it somehow, like, tried too hard and didn't… Close.
+Zinovi Rabinovich: Close. Concrete results. Close, yeah.
+Zinovi Rabinovich: Any ideas? If it's exact, it's getting stuck in local optima, but… It's approximate.
+Zinovi Rabinovich: It's more likely to fall into… So, if I do exact agent modeling, it means that I'm taking
+Zinovi Rabinovich: An estimate.
+Zinovi Rabinovich: Of the policy of the other agent.
+Zinovi Rabinovich: And then I calculate my… action according to that estimate. Exactly.
+Zinovi Rabinovich: But the estimate is off.
+Zinovi Rabinovich: Right? The estimate is completely off.
+Zinovi Rabinovich: There's a bias inside.
+Zinovi Rabinovich: And it's this bias inside that keeps me I'm with it.
+Zinovi Rabinovich: when I sample, I allow myself some realistic data and some opportunistic.
+Zinovi Rabinovich: 80%.
+Zinovi Rabinovich: Which exact calculation prevents me from doing?
+Zinovi Rabinovich: It's basically the data, like, the oversampling stuff.
+Zinovi Rabinovich: That's why it was related to overfitting and everything else, right? It's overfitting the momentary decision to whatever imperfect idea you had about the world. But it's still the random something, right? It is? Yeah.
+Zinovi Rabinovich: But if there is an idea, it comes out.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So… Question number 2, and again, it's a rather weird situation.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: But sampling saves us here.
+Zinovi Rabinovich: Sampling saves us here.
+Zinovi Rabinovich: It allows us to absorb, basically freak accidents much better.
+Zinovi Rabinovich: This one prevents freak accidents.
+Zinovi Rabinovich: This one allows for freak accidents.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: It climbs up.
+Zinovi Rabinovich: A bit quicker.
+Zinovi Rabinovich: So… AM combines ancient models and centralized value functions to compute best response policies.
+Zinovi Rabinovich: Yep.
+Zinovi Rabinovich: Can we integrate agent models into multi-agent policy graduates?
+Zinovi Rabinovich: Again, the standard joint action learning with agent modeling is based on Q function.
+Zinovi Rabinovich: How about using modeling of other agents?
+Zinovi Rabinovich: for policy update.
+Zinovi Rabinovich: Straightforward.
+Zinovi Rabinovich: right policy granted.
+Zinovi Rabinovich: Can we do it?
+Zinovi Rabinovich: And it's a fun, funky question here, right? We're saying we condition policies on agent models.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So our decision, our behavior.
+Zinovi Rabinovich: Is conditioned on how others behave.
+Zinovi Rabinovich: So I'm learning something much more complicated. I'm not just learning in terms of I have my observation.
+Zinovi Rabinovich: And I'm doing an action.
+Zinovi Rabinovich: I'm learning something much more complicated. I'm saying, if these guys behave like pigs.
+Zinovi Rabinovich: I will behave longer.
+Zinovi Rabinovich: If they're all very, very kind people, I will behave in a different way.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So I want to condition my behavior on behavior of others.
+Zinovi Rabinovich: Sounds very social science, right?
+Zinovi Rabinovich: But, you can create an algorithm.
+Zinovi Rabinovich: So the problem is that to condition policies and value functions on agents.
+Zinovi Rabinovich: On policies of other agents, we need something interesting.
+Zinovi Rabinovich: If I want to condition my behavior and the behavior of others, I need to somehow represent it very
+Zinovi Rabinovich: Concise.
+Zinovi Rabinovich: Right? In my intuition that I gave you, I described them kind people and pigs.
+Zinovi Rabinovich: Right? I basically gave them a class.
+Zinovi Rabinovich: The label. And that was enough.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So I didn't exactly describe the complete behavior that they're doing, I shrunk it into one single label.
+Zinovi Rabinovich: I need a compact representation for the behavior of others.
+Zinovi Rabinovich: Because if I have to deal with.
+Zinovi Rabinovich: minutiae, very specific, whether today he drank his coffee at 9am or 10am, That's an issue.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Incidentally, if you have to modulate your behavior depending on whether the other person drank his coffee at 9 or 10, run.
+Zinovi Rabinovich: But staying in computer science, compact representation. Question? There's also, like, if I'm trying to model you, but I have an understanding that you're trying to model me.
+Zinovi Rabinovich: I can't do it in full detail or I get like an infinite regress of. Fantastic question.
+Zinovi Rabinovich: So… If I represent… the other agent. And I know that he's representing me.
+Zinovi Rabinovich: So now I'm representing how he represents me as well or not.
+Zinovi Rabinovich: And then, wait a second, if he knows that I know that he knows.
+Zinovi Rabinovich: Have you ever watched the very old series called Friends? Yes.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Does he know that we know?
+Zinovi Rabinovich: Oh, but they don't KNOW that we know they know we know.
+Zinovi Rabinovich: That's the elephant.
+Zinovi Rabinovich: There are models like this.
+Zinovi Rabinovich: That deal with, internally inside the model.
+Zinovi Rabinovich: With this nested understanding and nested node.
+Zinovi Rabinovich: Right? If you ever come across it.
+Zinovi Rabinovich: Look for the abbreviation IPOMDP.
+Zinovi Rabinovich: I will not tell you what this I stands for, because I don't remember by now, but the idea was, is that
+Zinovi Rabinovich: It's a model of up to a certain level. You define the level of nesting, and up to that level, you model the whole thing.
+Zinovi Rabinovich: Or if I know that he knows that I know.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: In general, in computer science, in model building, there is a concept of common knowledge.
+Zinovi Rabinovich: That relies on this iteration.
+Zinovi Rabinovich: Common knowledge is something that you get at the limit of. I know that you know I know.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So if you take it to the limit, you get common knowledge.
+Zinovi Rabinovich: So common knowledge is something that everyone knows. and everyone knows that everyone knows.
+Zinovi Rabinovich: and everyone knows that they know that you know this is common knowledge.
+Zinovi Rabinovich: If it's indeed a common note.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: and you will catch yourself sometimes that you, especially with your friends, that you think that you know they know.
+Zinovi Rabinovich: But they don't.
+Zinovi Rabinovich: Because not all knowledge is common.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So you have these pleasant surprises. Oh, I didn't know you can dance salsa.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, callback representation, that's what we're after.
+Zinovi Rabinovich: So how can we learn such representations?
+Zinovi Rabinovich: In comes… The famous encoded decoder pair.
+Zinovi Rabinovich: In Core Decoders Go, I have a whole bunch of data and I want to summarize it.
+Zinovi Rabinovich: And I don't want to just summarize and kick everything out.
+Zinovi Rabinovich: I want on the other side somebody to look at my summary and say, right.
+Zinovi Rabinovich: Out of this summary, I can reconstruct To a reasonable precision.
+Zinovi Rabinovich: Not the entire data that you started with.
+Zinovi Rabinovich: But those pieces of the original data that are relevant to me.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: For example, for image compression, I can take a photograph of this glass.
+Zinovi Rabinovich: The encoder will shrink it down, send to the other side, and the decoder will say, right, there were, 26 people in the room.
+Zinovi Rabinovich: Summed up.
+Zinovi Rabinovich: Because that's what was relevant.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: If afterwards the… Canadian Statistical Society. You're kidding me. Try.
+Zinovi Rabinovich: Let's see how my kind of pie catches it. I'm saying about 25 people.
+Zinovi Rabinovich: Let's see how wrong I am. Fun experiment.
+Zinovi Rabinovich: So if Canadian statistical society will come back to me and say, that's not enough, I also need to know, you know, breakdown by gender, age, and everything else.
+Zinovi Rabinovich: I don't know.
+Zinovi Rabinovich: Because my encoder… 28. 28!
+Zinovi Rabinovich: Off by a little bit.
+Zinovi Rabinovich: So, I will not be able to tell them.
+Zinovi Rabinovich: Because my encoder shrunk it to a state where the only relevant thing that remained there was the number of people in the room.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: But I want this.
+Zinovi Rabinovich: I want this because it gives me a compact representation.
+Zinovi Rabinovich: And this compact representation, the quality of this compact representation is judged by how faithfully it represents the relevant pieces of the post.
+Zinovi Rabinovich: So I take history of my observations.
+Zinovi Rabinovich: of everything that I know, and I cook it down into a representation.
+Zinovi Rabinovich: And out of this representation, the decoder is trying to guess what kind of policy.
+Zinovi Rabinovich: I was actually observing.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So I'm trying out of the information that I do have out of my observations.
+Zinovi Rabinovich: To cook a small representation.
+Zinovi Rabinovich: Out of which the decoder will be able to reconstruct as faithfully as possible the actual policy of algorithms.
+Zinovi Rabinovich: That's what I'm looking for.
+Zinovi Rabinovich: And that's how I'm going to train.
+Zinovi Rabinovich: In a centralized fashion, I know exactly what was the net.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So during centralized training, I know exactly what What policy was there?
+Zinovi Rabinovich: So if I look at the observation and it cooks down the representation.
+Zinovi Rabinovich: And this network is trying to guess the weights or feature of that policy. I can take those features in the policy, look at my actual record of training, and say, you're off.
+Zinovi Rabinovich: Bye, three.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: That was the idea.
+Zinovi Rabinovich: So I was playing the encoder, you were playing the decoder.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: We are over 3.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: And all of these are deep neural networks.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: That's the trick.
+Zinovi Rabinovich: Now… Another influence on this message, and another influence on the encoder, will be useful.
+Zinovi Rabinovich: As I said, we don't just want to be able to extract the policy back, that's not the point, as much as extracting the useful portions.
+Zinovi Rabinovich: And the useful portions are how well, Can I use it?
+Zinovi Rabinovich: and defining my own behavior.
+Zinovi Rabinovich: But there are two error signals that will go into this encoder.
+Zinovi Rabinovich: Potentially.
+Zinovi Rabinovich: You can either train the encoder through straightforward representation.
+Zinovi Rabinovich: Be whatever it is.
+Zinovi Rabinovich: Or, you can use two source signals.
+Zinovi Rabinovich: How useful will this representation for me?
+Zinovi Rabinovich: To construct my policy.
+Zinovi Rabinovich: Yeah. So the idea is like, I guessed wrong about how they would behave, but the action I took in response to the guess was still the best action. So the guess was like the right sort of guess. So it's okay. Yeah.
+Zinovi Rabinovich: That's that's the idea. That that's.
+Zinovi Rabinovich: that favors, like, Cautious, or like…
+Zinovi Rabinovich: Not necessarily, because, again, so this signal is still there. I'm still trying to know what they're doing. Yeah. So this pressure exists.
+Zinovi Rabinovich: But, but like, let's say, let's say we're like driving a car and, if.
+Zinovi Rabinovich: if I guess wrong what the other driver's gonna do in a way that caused us to crash, that's very, very bad. Yeah. But if I guess wrong in a way that causes me to be too careful, and actually we were safe, that's a little bad, you know, I lost half a second of driving time. That's fine. That's fine. But it's in the same way it encourages recklessness.
+Zinovi Rabinovich: Because you got away with it.
+Zinovi Rabinovich: But… In particular, like, if we're learning, like, whether I took the right action.
+Zinovi Rabinovich: Crashing the car is a very, very wrong action, but being a little bit slow is fine. So instead of saying like both times I predicted wrong, it's like predicting wrong in a way that caused me to behave cautiously is better somehow because the resulting action.
+Zinovi Rabinovich: So let's notice something tricky here.
+Zinovi Rabinovich: This history goes into that… into my own policy.
+Zinovi Rabinovich: Straightforward as well.
+Zinovi Rabinovich: Right? So, it's like, I have the same input twice.
+Zinovi Rabinovich: Judgment history.
+Zinovi Rabinovich: And also, the squeezed version of my history of observation.
+Zinovi Rabinovich: By itself, it will not give me any new information.
+Zinovi Rabinovich: The only reason it is useful at all is because it was trained.
+Zinovi Rabinovich: On a real signal.
+Zinovi Rabinovich: And it tells me a little bit more about the other person.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So my policy will have two signals.
+Zinovi Rabinovich: The clean record And distilled records specialized for a particular purpose.
+Zinovi Rabinovich: telling me what the other thing, what the other side is doing.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: I want it to be useful for my decisions.
+Zinovi Rabinovich: As much as possible.
+Zinovi Rabinovich: But again, it doesn't, strictly speaking, add any information to it.
+Zinovi Rabinovich: Unless it's about the other person.
+Zinovi Rabinovich: That's it.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: So that function tries to do two things.
+Zinovi Rabinovich: Do the right thing, given the observations.
+Zinovi Rabinovich: Oh, by the way, if you can interpret this in a different way, as a model of the other person, it might work.
+Zinovi Rabinovich: We have the secondary channel. Are we ever punishing the encoder for actions taken based on a bad prediction of other people's behavior?
+Zinovi Rabinovich: That's a possibility. So that's what I was saying. There are 2 ways to train.
+Zinovi Rabinovich: Either first thing that I do, He's just straightforward trading.
+Zinovi Rabinovich: Disregarding the link. Yeah.
+Zinovi Rabinovich: Or… I actually… Use this link.
+Zinovi Rabinovich: And then this encoder is being punished.
+Zinovi Rabinovich: When the action that was taken is not good.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: 2 versions.
+Zinovi Rabinovich: 2 variants.
+Zinovi Rabinovich: You'll you'll see it happening. So Think of it this way.
+Zinovi Rabinovich: Let's disregard the, the uplink.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: It goes, I model the world.
+Zinovi Rabinovich: So, I want to learn this through Bath.
+Zinovi Rabinovich: And then once I have learned the world, I will take it, and then I will learn what's the best thing to do, given this knowledge.
+Zinovi Rabinovich: 2 stages of training.
+Zinovi Rabinovich: I can combine them together.
+Zinovi Rabinovich: By forcing this to provide me something useful for me.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: So it's not just about shrinking the information and predicting the policy.
+Zinovi Rabinovich: It's predicting the policy in in a in a reasonable way.
+Zinovi Rabinovich: To give you an example, if I want to predict
+Zinovi Rabinovich: If I want to predict trajectory of the car.
+Zinovi Rabinovich: That's useful.
+Zinovi Rabinovich: Right? But if I'm, for some reason, capable to predict the taste for music of the driver.
+Zinovi Rabinovich: Whether he will be listening to Channel 7, or Channel 5, or Channel 4, I might!
+Zinovi Rabinovich: Right? Because it's a style of driving. So the idea is that this lower training path does not privilege trajectory of car over taste in music, but this upper path does, because predicting taste in music does not help me make good choices. Correct, correct. So the upper… the path upwards
+Zinovi Rabinovich: privileges encoding that is useful for decision making, and the straight path is just representation.
+Zinovi Rabinovich: I have to be able to represent the policy.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So I have to be… I have to be able to represent the policy, but I have to be able to use… to do it in a useful fashion.
+Zinovi Rabinovich: But we don't want to have a human have to describe precisely what it means to be useful.
+Zinovi Rabinovich: And that's why we do it by regression through the second path. You design a reward structure. So human is there whether you want it or not. But yeah.
+Zinovi Rabinovich: The last remark was.
+Zinovi Rabinovich: Is it by design, or so the human does the whole thing? Yes, the human does the whole thing, you decide where the errors go.
+Zinovi Rabinovich: Well, I'm thinking like, if I can predict their policy.
+Zinovi Rabinovich: I can deliberately say, like, here are the… here are the parts of the policy that affect music taste. I… I can hard-code it to omit that, but that's, like, hard to do in general. I would rather… You can, but you don't know what's relevant to one or another, right? So, if.
+Zinovi Rabinovich: If you can predict.
+Zinovi Rabinovich: a… Death metal fan.
+Zinovi Rabinovich: That listens at top volume everything. It's useful because he will not hear anything else, right? Everyone will hear him.
+Zinovi Rabinovich: Right? But never the other way around.
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: You all have this table.
+Zinovi Rabinovich: Right? You know where he lives, even if he lives 3 streets down.
+Zinovi Rabinovich: He doesn't know anything about you.
+Zinovi Rabinovich: Sounds familiar?
+Zinovi Rabinovich: So it's useful to know this if it's relevant to the decision.
+Zinovi Rabinovich: Great. So, encoder…
+Zinovi Rabinovich: with parameters given observation, history of agent, output, compact representation of the policy of other agents, and decoder.
+Zinovi Rabinovich: Extracts it and tries to figure out, what it means.
+Zinovi Rabinovich: And then the agent can condition its policy on that thing.
+Zinovi Rabinovich: So the encoder decoder are jointly trained to minimize the cross entropy.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: So this is the function that I have the composition of 2 things, and it goes into the error foot.
+Zinovi Rabinovich: So the through thing is basically… right, you had a question. This whole thing is basically pushing something through a bottleneck event.
+Zinovi Rabinovich: Yeah.
+Zinovi Rabinovich: When the encoder and the decoder both do an output, it's both the policies of the other agents. I was just wondering, what's the difference between those policies? Is it not, like, the same thing?
+Zinovi Rabinovich: Say this again? So, it says the encoder outputs a compact representation of the policies of the other agents, while the decoder predicts the policies of the other agents. So they're both outputting the policies of the other agents. I'm just wondering, what's the difference in their outputs? So, so, this is a compact representation.
+Zinovi Rabinovich: And this is a complete representation. So what would a compact representation?
+Zinovi Rabinovich: Let's say that you want to zip a text file.
+Zinovi Rabinovich: This will be the zip file, and this will be the actual text.
+Zinovi Rabinovich: So I start from the text.
+Zinovi Rabinovich: I go through the zip, I open.
+Zinovi Rabinovich: I should be getting the same.
+Zinovi Rabinovich: That's right.
+Zinovi Rabinovich: If you're familiar with the Jpeg format.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: It's a lossy compression.
+Zinovi Rabinovich: So you start with the entire image, high def and everything, and you shrink it down.
+Zinovi Rabinovich: And you hope that you will be able to deconstruct something that is close enough to the original.
+Zinovi Rabinovich: What's the value of shrinking down? What do we gain from that? Compactness. It's a much smaller representation. I don't have to take into account 7 million parameters.
+Zinovi Rabinovich: I can shrink them down to just 5.
+Zinovi Rabinovich: Okay? Something, again, relevant to me to make a decision based on the behavior.
+Zinovi Rabinovich: But then, are we decoding it back to the 7 million parameters? You tried.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Not necessarily 7 million, you can get some designer features.
+Zinovi Rabinovich: and predict them. But if we're sending the 7 million parameters to the model again, does that kind of defeat the purpose of compacting it in the first place? No, because this happens during training. Okay. During execution, it just sees HD.
+Zinovi Rabinovich: Passes through the encoder, done. Okay.
+Zinovi Rabinovich: Thank you very much. You're welcome. Yeah. Can we eliminate the encoder? Keep the decoder, or just one of them?
+Zinovi Rabinovich: You can eliminate the decoder.
+Zinovi Rabinovich: In which case, your policy will be acting as a decoder, essentially.
+Zinovi Rabinovich: Okay, so in that case, is there any advantage to that?
+Zinovi Rabinovich: Yes, it's an additional source of information.
+Zinovi Rabinovich: That's… that's the point, right? So… If without this portion.
+Zinovi Rabinovich: Right? What am I doing here? I'm just taking history and shrinking it down to do something.
+Zinovi Rabinovich: For me. That's it. But I'm doing it in any case.
+Zinovi Rabinovich: Because this policy pie is taking history and shrinking it down to make a decision.
+Zinovi Rabinovich: Didn't do anything different.
+Zinovi Rabinovich: The difference comes because of this decoder. This decoder allows me to inject additional information into the way that the history is represented.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: effort.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: Right, so encoder-decoder agent, integrated into Marl.
+Zinovi Rabinovich: And… that's how it looks like.
+Zinovi Rabinovich: So if you do centralize Acta Critic, Without modeling.
+Zinovi Rabinovich: If you plug in a modeling portion, you suddenly get a much better performance.
+Zinovi Rabinovich: Again, notice the variability in this diagonal algorithm.
+Zinovi Rabinovich: very good in the standard algorithm, because I'm trying to update my policy without taking into account the policy of others.
+Zinovi Rabinovich: It's a non-stationarity issue.
+Zinovi Rabinovich: By allowing myself this extra learning with information about the exact policy of others, I can condition my action on the policy of others, and I get much faster, much further.
+Zinovi Rabinovich: We're there?
+Zinovi Rabinovich: All right,
+Zinovi Rabinovich: Question to science fiction fans. Do you know where the…
+Zinovi Rabinovich: Why a particular network was called Grok?
+Zinovi Rabinovich: Robert Heinlein.
+Zinovi Rabinovich: That was a question to the class. Don't spoil.
+Zinovi Rabinovich: I think it was from the act of grokking, if I'm not mistaken, which is the ability to to generalize
+Zinovi Rabinovich: those certain type of problems. I know it came from some rock model back in a science fiction film in the 80s, but I'm more familiar with the verb than… Okay, same? I was gonna say, like, rocking is, like, a sudden generalization.
+Zinovi Rabinovich: Or understanding, or a variety of other things, yeah. So, in comes Robert Heinlein. Anyways… Well, in particular, it's a, like, religious fact in Stranger in a Strange World. This is the growth point.
+Zinovi Rabinovich: Right? Because they're not getting it, and then they do it.
+Zinovi Rabinovich: But it's… Yeah, too old. Fantastic.
+Zinovi Rabinovich: So.
+Zinovi Rabinovich: Here's a question, right?
+Zinovi Rabinovich: We said we're using a real representation there.
+Zinovi Rabinovich: So basically representing what 5 million parameters of the model not feeling good.
+Zinovi Rabinovich: We can do other things.
+Zinovi Rabinovich: Same thing!
+Zinovi Rabinovich: Instead of predicting the policy of the others, we can predict other things. We can predict observations.
+Zinovi Rabinovich: From what I see in the world, can I predict what other agents see?
+Zinovi Rabinovich: If I see what I see, what are the rewards of the other agent?
+Zinovi Rabinovich: What are they getting out of it?
+Zinovi Rabinovich: Helps me to understand. Because even if I do not understand the policy.
+Zinovi Rabinovich: If I understand the reward structure.
+Zinovi Rabinovich: I understand where he's going with it.
+Zinovi Rabinovich: I can try to predict how his policy will change over time in response to my changes.
+Zinovi Rabinovich: Because I know what he knows.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So I can do a variety of predictions, I can try to learn a variety of predictions about others that can help me to make a decision.
+Zinovi Rabinovich: We done with this?
+Zinovi Rabinovich: Again, this is actually a big thing.
+Zinovi Rabinovich: If you want to see something that, that,
+Zinovi Rabinovich: heavily, heavily relies on this secondary structure of predictors. Look at an algorithm called Dreamer.
+Zinovi Rabinovich: It's not actually multi-agent.
+Zinovi Rabinovich: But it's… it's beautiful.
+Zinovi Rabinovich: Right? It's called Dreamer. There were 3 versions, the last I've seen, maybe 4 by now.
+Zinovi Rabinovich: So it's called dreamer.
+Zinovi Rabinovich: And there is a version one version 2 and version 3.
+Zinovi Rabinovich: If you really, really want to see the power of these combinations.
+Zinovi Rabinovich: Have a look at these algorithms.
+Zinovi Rabinovich: Dreamer 3, okay? Dreamer V3.
+Zinovi Rabinovich: Beautiful. It's, so this algorithm comes from the class of algorithms called world model.
+Zinovi Rabinovich: Where they're trying to learn how the world works.
+Zinovi Rabinovich: And then they use this model of the world to simulate, rather than experience the world, simulate the world, because it's much faster.
+Zinovi Rabinovich: Right? And much cheaper.
+Zinovi Rabinovich: It's not real world, but I can imagine things. And through the imagination, that's why the dreamer. Through this imagination of additional examples generated by the learned model, they learn much better and much, much faster, complicated, complicated domains.
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: So that's about modeling others, right?
+Zinovi Rabinovich: There was nothing much in there except saying, great.
+Zinovi Rabinovich: We had the old modeling ideas. We coming in into the modeling and saying, right, replace the modeling agent with
+Zinovi Rabinovich: and neural network.
+Zinovi Rabinovich: How exactly?
+Zinovi Rabinovich: Encoder to coder.
+Zinovi Rabinovich: How do I use it afterwards? You want the average, you want direct use, use sample.
+Zinovi Rabinovich: Right? So all the tricks that you have seen before, now, again, coming back into play.
+Zinovi Rabinovich: Average.
+Zinovi Rabinovich: Right? Expectation.
+Zinovi Rabinovich: Difficult to compute, costly. Replace expectation with sample.
+Zinovi Rabinovich: All easy tricks.
+Zinovi Rabinovich: Now… Let's say that I'm playing a game without someone, right, with my buddies.
+Zinovi Rabinovich: And, we're playing a game!
+Zinovi Rabinovich: Same game!
+Zinovi Rabinovich: I modeled… Other agents, using a policy network.
+Zinovi Rabinovich: Quite likely, this policy network was a little bit smaller than my own, but I could have used mine.
+Zinovi Rabinovich: But if that's the case, What's the difference between me learning their model
+Zinovi Rabinovich: And just to be using my own.
+Zinovi Rabinovich: Can I model other agents using my own network?
+Zinovi Rabinovich: Yeah.
+Zinovi Rabinovich: That's why in human brain we have mirror neurons.
+Zinovi Rabinovich: that allows to understand what the other person is doing, because it basically goes, this is what I see, what does he think? What's the policy? What's the idea?
+Zinovi Rabinovich: We're actually doing this in quarter portion.
+Zinovi Rabinovich: out of the duration of one person, what does he… what does he want? What's he doing? Where's he going?
+Zinovi Rabinovich: What's the behavior about it?
+Zinovi Rabinovich: We have mirror neurons, because we project the observation on ourselves, and we figured out if I were doing that.
+Zinovi Rabinovich: What would be the point?
+Zinovi Rabinovich: Right? So in comes a variety of sharing techniques.
+Zinovi Rabinovich: Because again, if my policy It's exactly as they said.
+Zinovi Rabinovich: Structurally.
+Zinovi Rabinovich: And possibly even at a deeper level, as everybody else's.
+Zinovi Rabinovich: Then why would I bother?
+Zinovi Rabinovich: To generate multiple copies of the same thing.
+Zinovi Rabinovich: Why don't I reuse it?
+Zinovi Rabinovich: Why don't we share… Our learning experiences, our learning processes.
+Zinovi Rabinovich: So, in comes parameter and experience sharing.
+Zinovi Rabinovich: Let's see how far I can get with… This.
+Zinovi Rabinovich: Right, so to approach this parameter sharing, and again, we have seen this before, we said we send different copies into the world, they learn something, and then we aggregate.
+Zinovi Rabinovich: Well, it works in a multi-agent case as well.
+Zinovi Rabinovich: Because if we do parameter sharing, then we update not multiple agents and multiple networks, but just one network.
+Zinovi Rabinovich: Because everybody's human there.
+Zinovi Rabinovich: And if I can use my own model of my behavior as a model of the other person.
+Zinovi Rabinovich: Federal Fan!
+Zinovi Rabinovich: But to do that, we actually need to train a particular structure that allows us to do it.
+Zinovi Rabinovich: Right? We need to share parameters.
+Zinovi Rabinovich: I need to know and understand how the other person is thinking.
+Zinovi Rabinovich: That's the parameters of the network.
+Zinovi Rabinovich: The other version is experience sharing.
+Zinovi Rabinovich: Which we all do.
+Zinovi Rabinovich: We sit around the fire, and we share experiences.
+Zinovi Rabinovich: Today, I was walking through the forest, and you remember that pink squirrel that was living there? Yeah. It's no longer pink! I don't know why. Maybe it's sick.
+Zinovi Rabinovich: Why? What happened? It was brown. Oh, I've seen a raccoon today, which was also brown, maybe they got the same thing.
+Zinovi Rabinovich: Alright? Training experiences. Sillier the better.
+Zinovi Rabinovich: Give me a sec.
+Zinovi Rabinovich: Now, parameters. Parameter experience sharing assumes certain things.
+Zinovi Rabinovich: They assume that agents are trying to learn similar or identical policies.
+Zinovi Rabinovich: Not necessarily.
+Zinovi Rabinovich: But we can do a trick that basically allows us to use the same policy that potentially can play multiple roles.
+Zinovi Rabinovich: I can think of myself as driving a car.
+Zinovi Rabinovich: I can imagine roughly what the taxi driver work is.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Taxi driver was sitting down, teaching his kid math, that he probably can Relate to me standing here.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Same network, capable of playing slightly different roles, but it's the same network.
+Zinovi Rabinovich: So it's not applicable in all environments, But, if we can call… Such environments homogenous, Then we can do…
+Zinovi Rabinovich: Then we can do parameter sharing.
+Zinovi Rabinovich: So either the optimal policy is exactly the same.
+Zinovi Rabinovich: or weakly homogenous, If I swap them around, nothing much changes.
+Zinovi Rabinovich: Right? If I take my left fielder and send him to the left field… to the left, to the right, and the right fielder to the left.
+Zinovi Rabinovich: I'm not gonna lose too much.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So that's a weekly homogenous agent.
+Zinovi Rabinovich: Weakly homogenous agents need to learn similar policies.
+Zinovi Rabinovich: Strongly homogenous need to learn the same one.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: An approximate match.
+Zinovi Rabinovich: Roughly the same?
+Zinovi Rabinovich: Exactly the same.
+Zinovi Rabinovich: So sharing network parameters can be done in different versions, but it boils down to, if I need to use evaluations.
+Zinovi Rabinovich: And we have seen that the structure of the network was the same, but I used different hyperparameters for different agents.
+Zinovi Rabinovich: Now, I'm going to use the same one.
+Zinovi Rabinovich: So policy is the same thing. I used to have the same structure, but different parameterization.
+Zinovi Rabinovich: Now they're going to be exact same.
+Zinovi Rabinovich: So share parameter parameter functions.
+Zinovi Rabinovich: The only difference will be, What observations they receive.
+Zinovi Rabinovich: Each one of these copies of the same policy will receive different observations and will act differently.
+Zinovi Rabinovich: Because of the difference in observation.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: not because they're different by nature, but because they have been placed in a different role.
+Zinovi Rabinovich: So parameter, the the scalability. So scalability shoots up.
+Zinovi Rabinovich: It doesn't matter how many agents you have. It's the same nip.
+Zinovi Rabinovich: They share the same thing.
+Zinovi Rabinovich: You train it, you distribute the network, you're done.
+Zinovi Rabinovich: Efficiency, shared parameter updates using experiences from all agents. We have seen this. It's a parallelized update.
+Zinovi Rabinovich: Great, fantastic, we have used it, now we boost it up.
+Zinovi Rabinovich: So scalability is fantastic. Efficiency is fantastic.
+Zinovi Rabinovich: The downside, and it should be written in small letters.
+Zinovi Rabinovich: The downside, naive parameter sharing assumes strongly homogenous agents.
+Zinovi Rabinovich: But you can do a small trick.
+Zinovi Rabinovich: You can do an additional… remember, we had character?
+Zinovi Rabinovich: When we did modeling, We said that my behavior will be depending on the model of other agents.
+Zinovi Rabinovich: Use the same thing.
+Zinovi Rabinovich: But instead of saying that it's a model of other agents, it's an encoding of my role in the environment.
+Zinovi Rabinovich: Alright? So, it's the same network, it just has this additional input of character.
+Zinovi Rabinovich: And now you can do this.
+Zinovi Rabinovich: You can do the same thing if you're trying to do multitasking.
+Zinovi Rabinovich: It's the same network, but it has the additional encoding of what kind of task you're going to perform.
+Zinovi Rabinovich: Yes, if if we find some sort of say, translation, or like generalization of all the policies into one.
+Zinovi Rabinovich: You know, we're, taken the agent.
+Zinovi Rabinovich: and then, whatever parameters the agent is taken, it takes me something as
+Zinovi Rabinovich: the policy of that agent would have would have given me. You know what I mean. Does that solve the problem?
+Zinovi Rabinovich: Mental learning.
+Zinovi Rabinovich: You learn to learn.
+Zinovi Rabinovich: You learn to learn, it means that the learning algorithm from initial steps from the environment.
+Zinovi Rabinovich: Knows how to adapt its behavior to solve the problem.
+Zinovi Rabinovich: Very, very similar.
+Zinovi Rabinovich: I I see what you mean. But what I like I'm saying, not meta learning itself, but just me with some sort of regressor, or whatever finding a function
+Zinovi Rabinovich: that takes into account all the all the policies of the other agents right? And then using that to make the system homogeneous.
+Zinovi Rabinovich: You can try, but consider the size of it.
+Zinovi Rabinovich: Right? So if you can do it in a compact fashion, fine.
+Zinovi Rabinovich: Otherwise, again, this is an approximation like in cumix. We assumed
+Zinovi Rabinovich: that the Q value behaves in this structured way. It's not true for all for all problems, but in many problems it will be good enough.
+Zinovi Rabinovich: Same thing here.
+Zinovi Rabinovich: It doesn't mean necessarily that this is the optimal structure and it will solve my domain, but I can start from it.
+Zinovi Rabinovich: I can artificially homogenize the agents.
+Zinovi Rabinovich: Start there, and then figure out the rest.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: This is good!
+Zinovi Rabinovich: All right, so I think we're running out of time.
+Zinovi Rabinovich: But this is parameter sharing.
+Zinovi Rabinovich: So, Electrocritic, one of them. So, if I…
+Zinovi Rabinovich: Do not share parameters, this is one of the gaps.
+Zinovi Rabinovich: Shared parameters of actor only.
+Zinovi Rabinovich: Shared parameters of critic only, and then fully shared parameters.
+Zinovi Rabinovich: So I'm running after Critic, I have two networks.
+Zinovi Rabinovich: They can share the policy of action, or they can share the policy of evaluation.
+Zinovi Rabinovich: Or they can share both.
+Zinovi Rabinovich: That's what you see.
+Zinovi Rabinovich: Alright? Again, this is a cooperative game, so sharing is caring, so it works.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: So we'll stop here.
+Zinovi Rabinovich: And, we'll talk about experience sharing for next time.
+Zinovi Rabinovich: And, we will very, very quickly finish the slides and move into communication, because I really want to show you at least two basic algorithms in communication.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Thank you very much. See you Monday. We have assignments in this class. You haven't done any assignments, you will.
+Zinovi Rabinovich: You missed that. I said that the shoe will eventually drop. The shoe will eventually drop. This is what I said. Okay, so I'll drop the shoe, probably maybe in the second half of the semester.
+Zinovi Rabinovich: So it will be very interesting combination of doing a project and the exercise at the same time.
+Zinovi Rabinovich: Good presentations.
+Zinovi Rabinovich: Right.

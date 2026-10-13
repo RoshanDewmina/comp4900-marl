@@ -1,0 +1,925 @@
+Zinovi Rabinovich: We are recording to the clouds.
+Zinovi Rabinovich: There are fewer people today.
+Zinovi Rabinovich: What have I done? Who haven't?
+Zinovi Rabinovich: Right, so, actually… Let's discover that. So…
+Zinovi Rabinovich: Or maybe not. Let's first go back here. So we finished talking about
+Zinovi Rabinovich: Remind me which slide? This slide?
+Zinovi Rabinovich: Yeah. Roughly?
+Zinovi Rabinovich: For this slide.
+Zinovi Rabinovich: No, this one. All right, fantastic. So, there is a slide with the thorough mathematical definition of non-stationarity, in terms of how exactly we need to write down the probabilistic development
+Zinovi Rabinovich: And what does it mean for the… for the… this dynamic of the world to be stationary or non-stationary? But…
+Zinovi Rabinovich: The intuition tells me The rules of the game are changing.
+Zinovi Rabinovich: On the fly.
+Zinovi Rabinovich: That's what I mean by non-stationary. So I'm interacting with the world, and the world is changing. I cannot figure out exactly what are the rules of the world, and what exactly I should do in that world game.
+Zinovi Rabinovich: So that would be the non-stitutionarity. And non-stitutionarity in… when you have multiple agents, and each one of them learns, then the rule of the game, the rules of interaction with the world keep changing.
+Zinovi Rabinovich: Because everyone decided slightly differently what to do at the next stage of life.
+Zinovi Rabinovich: So my life has changed as well.
+Zinovi Rabinovich: Because everyone around me began to be different.
+Zinovi Rabinovich: The rules of the world have changed.
+Zinovi Rabinovich: So I have to adapt, not just to figure out how to behave in the world, but also figure out where on earth it's all going.
+Zinovi Rabinovich: Obviously down the drain, but you're too young to figure it out yet.
+Zinovi Rabinovich: Right? So, that's the non-stitutionality that I'm facing. The rules of the game that I'm trying to play keep changing.
+Zinovi Rabinovich: And on the fly, I have to find out what's the best thing to do, but also, would it be the best thing to do tomorrow?
+Zinovi Rabinovich: Bit difficult.
+Zinovi Rabinovich: So that's non-sociality that we are facing.
+Zinovi Rabinovich: And we'll go back to this graph again a little bit later today to figure out, but that was the kind of spiral of responses of one agent to the other, because he's changing. I'm not playing the same game again.
+Zinovi Rabinovich: The other difficulty that we need to figure out is the equilibrium selection. The equilibrium selection, again, I mentioned this very, very briefly, but it's possible that there are two different solutions
+Zinovi Rabinovich: We're trying to… we're trying to find one particular one of them. We're trying to find an equilibrium, but it's quite possible there are a few of them, several of them.
+Zinovi Rabinovich: So, that's the snack hunts game.
+Zinovi Rabinovich: Two hunters… are trying to, hunt a stag. It takes two hunters to bring it down.
+Zinovi Rabinovich: So, if both of them are hunting for the stag, they're bringing down the stag, that's a huge meal.
+Zinovi Rabinovich: But obviously, you know, there's… hunting the stag is tiring and everything else, and we might hunt something small.
+Zinovi Rabinovich: For me today, rabbit, or hare.
+Zinovi Rabinovich: Right? So I can go off and hunt for the stack. So if the other fellow keeps hunting for the stack, he's not gonna… he's not gonna get it.
+Zinovi Rabinovich: So if we both hunt for hares, that's fine.
+Zinovi Rabinovich: small meal, For one person each, Redone.
+Zinovi Rabinovich: So that's also an equilibrium. It doesn't… it doesn't make sense for me if the other person is hunting for the stag, it doesn't make any sense for me to deviate and hunt for something else. I better join the hunt.
+Zinovi Rabinovich: But on the other hand, if he's hunting for the hair, and I'm hunting for the hair, I'm not gonna…
+Zinovi Rabinovich: Run off and hunt for the stag alone.
+Zinovi Rabinovich: We both need to do either that, or the other.
+Zinovi Rabinovich: And that would be the equilibrium of the two of them.
+Zinovi Rabinovich: Both are stable.
+Zinovi Rabinovich: Right? So it's a two equilibria. So when I learn how to behave in the world.
+Zinovi Rabinovich: I try a little bit of this, I try a little bit of that, and I figure out that…
+Zinovi Rabinovich: I'm doing what?
+Zinovi Rabinovich: Stag?
+Zinovi Rabinovich: Or hair.
+Zinovi Rabinovich: One of them. But I should converge to one of them. Actually, we both.
+Zinovi Rabinovich: Should converse to just one of them.
+Zinovi Rabinovich: If I keep dithering back and forth, either this or that.
+Zinovi Rabinovich: I'm not gaining much utility at all.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So the problem is, when we learn, we have to coordinate, and we have to converge to one of these points, either both a hunting stag or both a hunting hares.
+Zinovi Rabinovich: One of them cannot run around.
+Zinovi Rabinovich: But which one?
+Zinovi Rabinovich: Can we make sure that if we have several equilibria, we will choose the equilibria that is more beneficial in some sense?
+Zinovi Rabinovich: For example, one that is…
+Zinovi Rabinovich: socially, brings us higher social welfare. Actually, forget about social welfare, just the best one for me.
+Zinovi Rabinovich: Because I have two equilibrials here, right? One with a stand, one with the hair. In one, I get two, in the other I get four.
+Zinovi Rabinovich: You're familiar with this situation slightly differently, as in local maximum and global maximum.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, how can we figure out a way to converge to the global optimum?
+Zinovi Rabinovich: How can we figure out a way to select a specific equilibrium that is most beneficial to all of us?
+Zinovi Rabinovich: So that's a problem of equilibrium selection, and it appears only in multi-agent scenarios, not in a single-agent way.
+Zinovi Rabinovich: Again, so single agent, tells us I can have local optimality or global optimality, but it exacerbates
+Zinovi Rabinovich: when we have multiple agents. We have multiple equilibria, and figuring out which one do we grasp is difficult.
+Zinovi Rabinovich: So… Here's a quirk, right?
+Zinovi Rabinovich: So, independent key learning may be biased towards pairs, For one interesting, reason.
+Zinovi Rabinovich: If the initial action is uncertain.
+Zinovi Rabinovich: Right? If the initial action is uncertain.
+Zinovi Rabinovich: Let's try to see what happens.
+Zinovi Rabinovich: So I'm trying for one, and I'm trying for the other.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: I'm drawing for one, I'm drawing for the other.
+Zinovi Rabinovich: And in the first case, so this is… this is row, this is column, right?
+Zinovi Rabinovich: So I'm trying either for the stand or for the hair.
+Zinovi Rabinovich: And the other one is dithering.
+Zinovi Rabinovich: goes here, or there, or here, or there. So here, I get either 3 or 2.
+Zinovi Rabinovich: The guy got the hair, and the other guy… the other guy went to Japan for the stack, he got nothing.
+Zinovi Rabinovich: Or we both hunted for the hair, so it was a little bit smaller.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So, if I try to hunt for stab, or I try to hunt for hair, What's the balance?
+Zinovi Rabinovich: It's either 4 or 0 if I hunt for stat.
+Zinovi Rabinovich: But it's either 3 or 2.
+Zinovi Rabinovich: if I hunt for the hair.
+Zinovi Rabinovich: What's the average?
+Zinovi Rabinovich: In the first case, it's 2.
+Zinovi Rabinovich: And the second thing is, Two and a half.
+Zinovi Rabinovich: So I will be biased, initially.
+Zinovi Rabinovich: Because it's all uncertain. I will be biased from my experiences, from my real experiences, will be biased towards finding the air.
+Zinovi Rabinovich: And once I'm biased towards hunting the hare, I will more and more start hunting for the hair, because that's the exploitation portion.
+Zinovi Rabinovich: And I will never get a confirmation that hunting stand is actually much, much better.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So independent learning may… So that's the uncertainty. Sorry? So that's the uncertainty. So, this is the result of initial uncertainty. So when we independently learn.
+Zinovi Rabinovich: I'm in trouble. Because initially, from initial experiences, and if you just do this statistic, if I hunt for the stag, again, independent learning doesn't know anything about the other agent, right? He's blind.
+Zinovi Rabinovich: In that sense, right? So sometimes I try to hunt for stats, sometimes it gives me 4, sometimes it gives me 0. So on average, I will get 2.
+Zinovi Rabinovich: And again, independently, I do not take into account the other agent, because it's an independent learner.
+Zinovi Rabinovich: On average, I will get two and a half.
+Zinovi Rabinovich: So, we'll get here.
+Zinovi Rabinovich: But if that's the case, the other fellow will do the same, and slowly will converge to 2.2.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So, in this case, independent learning fails dramatically.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So, early random actions can reinforce
+Zinovi Rabinovich: Hair and hair, because again, initially, if you just random try different things, the averages will be in favor of hunting the hair.
+Zinovi Rabinovich: And then I will start leaning into that more and more. Gone.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So that's a problem.
+Zinovi Rabinovich: It's a current assignment, so we discussed this again.
+Zinovi Rabinovich: Whose action has to be rewarded?
+Zinovi Rabinovich: So it's a serious problem.
+Zinovi Rabinovich: It's a serious problem for centralized learning.
+Zinovi Rabinovich: Because centralized learner has to look at different combinations of actions and figure out, wait a second, whose action do I need to change?
+Zinovi Rabinovich: Right? And it's a difficult problem, because there are so many combinations.
+Zinovi Rabinovich: So the centralized learner is in great, great difficulty because it tries to figure out the multi-agent
+Zinovi Rabinovich: Credit assignment problem.
+Zinovi Rabinovich: That's why when we ran in the performance graph, the centralized learner was kind of lagging and staggering and…
+Zinovi Rabinovich: We didn't succeed very well.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Individual learner will have absolutely no doubt who to blame.
+Zinovi Rabinovich: Right? It's me against the world, so…
+Zinovi Rabinovich: I can either blame me, or blame the world. You make the choice.
+Zinovi Rabinovich: Right? But independent learners say, it's me.
+Zinovi Rabinovich: plus, minus, What was it? Destitudes of Fate?
+Zinovi Rabinovich: Institutes.
+Zinovi Rabinovich: That one.
+Zinovi Rabinovich: Sorry.
+Zinovi Rabinovich: My vocabulary is rich, but not always reproducible.
+Zinovi Rabinovich: Fair enough.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: So that's a problem for centralized learner in this situation. That's why we saw that it doesn't succeed very well.
+Zinovi Rabinovich: So, that's on one hand side, right? I need to figure out what's what.
+Zinovi Rabinovich: On the other hand side, We actually can see
+Zinovi Rabinovich: That the joint actions can actually disambiguate or disentangle agent contributions.
+Zinovi Rabinovich: Which is weird.
+Zinovi Rabinovich: But on one hand side, when I have to figure out
+Zinovi Rabinovich: who's responsible as a centralized learner, I have great difficulty, because I have that much variability.
+Zinovi Rabinovich: I can move credit to one, I can move credit to the other, it's difficult to do.
+Zinovi Rabinovich: But… It has a positive spin on it.
+Zinovi Rabinovich: let's say I'm playing this fantastic game.
+Zinovi Rabinovich: Who can tell me what it is?
+Zinovi Rabinovich: Look at the numbers.
+Zinovi Rabinovich: That one?
+Zinovi Rabinovich: Rock, paper, scissors, right? RPS.
+Zinovi Rabinovich: It's not rotations per second.
+Zinovi Rabinovich: Rock, paper, scissors.
+Zinovi Rabinovich: So, this is rock, paper, scissors.
+Zinovi Rabinovich: So let's consider this situation.
+Zinovi Rabinovich: Agents choose A1, A2, which is rock and scissors.
+Zinovi Rabinovich: Agent 1 receives… Agent 1 receives reward plus 1.
+Zinovi Rabinovich: Agent 2, the column guy.
+Zinovi Rabinovich: Receives minus 1.
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So let's say agents now, dry.
+Zinovi Rabinovich: Rock and paper.
+Zinovi Rabinovich: Agent 1 receives a reward minus 1.
+Zinovi Rabinovich: Agent 2 receives reward.
+Zinovi Rabinovich: Whatever it is.
+Zinovi Rabinovich: So, if I am Agent 1, And now look at this.
+Zinovi Rabinovich: And the information that I have is pretty much my rewards.
+Zinovi Rabinovich: And the actions that I have done.
+Zinovi Rabinovich: Again, think slightly independently.
+Zinovi Rabinovich: I played rock.
+Zinovi Rabinovich: And I go plus one.
+Zinovi Rabinovich: And I played rock, And it'll go to minus 1.
+Zinovi Rabinovich: And they're playing rock, and I go to zero.
+Zinovi Rabinovich: So what's the utility of playing rock?
+Zinovi Rabinovich: Zero?
+Zinovi Rabinovich: Okay, let's try the same for paper.
+Zinovi Rabinovich: It's a paper, and it was 1, and then it was minus 1, and then it was 0.
+Zinovi Rabinovich: So what's the utility of playing paper?
+Zinovi Rabinovich: Zero.
+Zinovi Rabinovich: That's weird.
+Zinovi Rabinovich: So I actually want to do something different. If I know that I had an opponent.
+Zinovi Rabinovich: And the opponent played different actions, and I played the same.
+Zinovi Rabinovich: then I can definitely say, That the outcome is to blame on the other fellow.
+Zinovi Rabinovich: Because I did the same thing.
+Zinovi Rabinovich: I played the rock all the way.
+Zinovi Rabinovich: It's him!
+Zinovi Rabinovich: Who played something different.
+Zinovi Rabinovich: So my outcome… Was controlled by the changes in the behavior of the other person.
+Zinovi Rabinovich: So, who do I need to credit?
+Zinovi Rabinovich: With this fantastic change in my utility.
+Zinovi Rabinovich: The other player.
+Zinovi Rabinovich: Now I understand what's going on.
+Zinovi Rabinovich: So sometimes, Having access to the joint action allows me to disambiguate the situation and figure out
+Zinovi Rabinovich: With the difference, right?
+Zinovi Rabinovich: Who's to credit?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Known as counterfactories.
+Zinovi Rabinovich: I can do it the other way around. I can fix the utility, I can fix the action of the other player, and try something different for myself.
+Zinovi Rabinovich: And then I will disambiguate my degree of control on the other player.
+Zinovi Rabinovich: Clear?
+Zinovi Rabinovich: So that's the disambiguation that we are talking about.
+Zinovi Rabinovich: So, on one hand side, it's very difficult, because if I have a joint action that has been played, and I need to figure out
+Zinovi Rabinovich: To whom do I need to assign the blade?
+Zinovi Rabinovich: It's difficult. How do I know?
+Zinovi Rabinovich: Well… if I actually have a complete record, because I am the centralized learner.
+Zinovi Rabinovich: then I can try to compare the effects of different joint actions and disambiguate.
+Zinovi Rabinovich: One from the other.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Now, with great power comes great responsibility, because how many different combinations have I to take care of?
+Zinovi Rabinovich: Exponential number.
+Zinovi Rabinovich: Whatever number of actions to the power of… The number of players.
+Zinovi Rabinovich: So I can't even bigger this, but I'm playing in this tremendously large field of opportunities and possibilities.
+Zinovi Rabinovich: And that's huge trouble.
+Zinovi Rabinovich: This slows me down, because I need to understand who's to blame, and the space of opportunities and differences is huge.
+Zinovi Rabinovich: So as we learn, slower.
+Zinovi Rabinovich: Again, has great power, but it comes at a cost.
+Zinovi Rabinovich: I can disambiguate, but it comes at a cost.
+Zinovi Rabinovich: So this is a joint action value model.
+Zinovi Rabinovich: I can figure out what is the cost for me if I can think of the other agent as if I'm centralized learner.
+Zinovi Rabinovich: Yes. Okay, so this rule only occurs if Agent 1 is always static on its action, is that correct? So, you can play both ways, right?
+Zinovi Rabinovich: If you, as an agent… so this is the approach you can think of modeling others.
+Zinovi Rabinovich: Right? So if I can capture your behavior in some sense, and I can relate it to mine.
+Zinovi Rabinovich: then I can start figuring out what happens if I fix my behavior, and your behavior slightly changes. Okay. And the other way around as well. What happens if your behavior is fixed, but I change something?
+Zinovi Rabinovich: Right? So I can do this counterfactual dance.
+Zinovi Rabinovich: Worlds would be different if things went differently.
+Zinovi Rabinovich: Yeah, it's the blame that's just, I guess, concerning. The agent understands the environment in what are the probability of each
+Zinovi Rabinovich: action that's done. Yeah, this is… so, it's even before probabilities. I'm not seeing the environment, you're seeing the actions on the output. Okay, that makes sense, right?
+Zinovi Rabinovich: So, because, you know, things can happen. The world maybe can happen.
+Zinovi Rabinovich: But I still have access to the pair.
+Zinovi Rabinovich: Which one of us contributed more?
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So that's the disambiguation. So again.
+Zinovi Rabinovich: Remember, we looked at different shapes of policies?
+Zinovi Rabinovich: We said that sometimes I have a history of interaction with the environment, just me and the stake.
+Zinovi Rabinovich: And if I have a multi-agent system, I might have access to the state and the action of others.
+Zinovi Rabinovich: That's why.
+Zinovi Rabinovich: Because I want the opportunity to disambiguate my effects on the environment.
+Zinovi Rabinovich: I still evaluate it from my perspective. It's still value for Agent 1.
+Zinovi Rabinovich: Kiss, Jeno.
+Zinovi Rabinovich: I'm very, very selfish, I need to know what happens to me.
+Zinovi Rabinovich: But to better understand what happens to me, I now have to think about other people.
+Zinovi Rabinovich: Take them into account.
+Zinovi Rabinovich: Right? Completely selfish.
+Zinovi Rabinovich: I'm not thinking about what will happen to the other person, whatever, I'm just thinking what will happen to me if I behave differently and he stays the same, or vice versa.
+Zinovi Rabinovich: Who will be to… who it will be to blame for what happens to me?
+Zinovi Rabinovich: That's my question, right?
+Zinovi Rabinovich: So that's the immigration.
+Zinovi Rabinovich: And again, centralized learner has to play this.
+Zinovi Rabinovich: Decentralized learners, the individual ones, or individualized.
+Zinovi Rabinovich: They don't have to do this.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: But they might. It helps them to disambiguate their responsibilities.
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: Scaling?
+Zinovi Rabinovich: Again, That's a big, big problem.
+Zinovi Rabinovich: So, how do we scale efficiently to many agents?
+Zinovi Rabinovich: Any suggestions?
+Zinovi Rabinovich: No? Okay. So we'll get to something fantastic as a neural network.
+Zinovi Rabinovich: And you will see that all that it does is generalization.
+Zinovi Rabinovich: Instead of remembering this huge table.
+Zinovi Rabinovich: Of all possible combinations, what it does is try to shrink it down.
+Zinovi Rabinovich: And figure out a way to approximate this big, big, huge function with multiple parameters in it.
+Zinovi Rabinovich: As effectively as possible.
+Zinovi Rabinovich: As efficiently as possible.
+Zinovi Rabinovich: We want to break down the responsibilities as much as possible.
+Zinovi Rabinovich: So we break down the state into portions that are agent-specific and global.
+Zinovi Rabinovich: We break down the policy.
+Zinovi Rabinovich: And the effects that is responsibility of us and responsibility of others. We're trying to make it, for example, editive.
+Zinovi Rabinovich: Right? So, what I do, I do, but then what are the other agents are doing? They're basically adding something or reducing something from my baseline.
+Zinovi Rabinovich: So we want to decompose the responsibilities as much as possible, and hope for the best.
+Zinovi Rabinovich: That's the ideas.
+Zinovi Rabinovich: So, changing number of agents here… From 3 to 5?
+Zinovi Rabinovich: The space of joint actions goes from 216 to 7,776. If you're trying to build a centralized agent who tries to do this, it doesn't work.
+Zinovi Rabinovich: So the only way to do it is to decompose the responsibilities, decompose the representation of policy, of state, everything.
+Zinovi Rabinovich: Break it down as much as you can.
+Zinovi Rabinovich: That's what you do. That's what all algorithms will be trying to achieve.
+Zinovi Rabinovich: Break it down, break it down, break it down.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So, this set covered.
+Zinovi Rabinovich: Learning process, independent versus central. Modes of operation, remember those? Self-learning in algorithm or mixed
+Zinovi Rabinovich: And, let's try to do some foundational stuff.
+Zinovi Rabinovich: But before we do…
+Zinovi Rabinovich: Let's go to… the… We'll clock.
+Zinovi Rabinovich: Book of Time!
+Zinovi Rabinovich: Vocal app number 3.
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: Could be… something… okay.
+Zinovi Rabinovich: That's roughly it.
+Zinovi Rabinovich: Everyone in who can be in?
+Zinovi Rabinovich: You still log in into Brightspace in any case?
+Zinovi Rabinovich: Whatever course.
+Zinovi Rabinovich: And then try to scan the, listening.
+Zinovi Rabinovich: Or… Try to follow the event code.
+Zinovi Rabinovich: Union, Charlie Union, Sierra.
+Zinovi Rabinovich: Who remembers the native alphabet?
+Zinovi Rabinovich: Romeo Lima?
+Zinovi Rabinovich: I think it's uniform, not unim…
+Zinovi Rabinovich: That depends which part of NATO you belong to.
+Zinovi Rabinovich: Or rather, which version you use? Nope. Tire.
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: We are running the poll!
+Zinovi Rabinovich: If I want to wake up in the morning and find that something have… things have moved and others vanished, and there is a strange pizza box in the corner.
+Zinovi Rabinovich: Option one, I would disregard this, because life is mysterious. Sometimes it rains cats and dogs, and sometimes it's pizza.
+Zinovi Rabinovich: Option 2… I would call the police! It's obviously the action of some malicious force that wants to ruin my life.
+Zinovi Rabinovich: Option 3, I would leave a note to my roommate to clean up his, you know, act.
+Zinovi Rabinovich: Option 4, I would run a series of tests to figure out why the pizza is there, and maybe a good source for lunch.
+Zinovi Rabinovich: How many typos have I done?
+Zinovi Rabinovich: Alright, let me hide this, because now you're playing a social game, and…
+Zinovi Rabinovich: And you will be asking, why? Why is he asking these questions? They're so personal!
+Zinovi Rabinovich: It's an abstract situation, it's not personal, and it relates to what we are doing in the course. Trust me.
+Zinovi Rabinovich: So… This is my third.
+Zinovi Rabinovich: Basically, the primary.
+Zinovi Rabinovich: There's, like, all sides of the world.
+Zinovi Rabinovich: We're very welcome to do this model.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Two more, two more!
+Zinovi Rabinovich: No? Alright.
+Zinovi Rabinovich: So, you will notice that this is a poll.
+Zinovi Rabinovich: Rather than a… Correct choice. Correct choices here. So… Here's a funnier questions.
+Zinovi Rabinovich: So, option number one.
+Zinovi Rabinovich: What concept does it relate to?
+Zinovi Rabinovich: Independent… Independent learning.
+Zinovi Rabinovich: Right? Independent learners. Life is serious! I have no idea what this pizza is doing there, and I don't care. I will just concentrate on what I do, and, you know, life will fix itself.
+Zinovi Rabinovich: Somehow.
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: Option number two!
+Zinovi Rabinovich: Singh. Sorry?
+Zinovi Rabinovich: This one's slightly deeper. Okay.
+Zinovi Rabinovich: Anyone?
+Zinovi Rabinovich: I guess it…
+Zinovi Rabinovich: like 3, it understands that there are other agents in the world. Okay, what? But it, like, assumes that they are malicious, or at least that the roommate is malicious, but the police are not, so it, like, doesn't understand that it is able to have
+Zinovi Rabinovich: Like, positive relationships with every other agent.
+Zinovi Rabinovich: Right, okay. Kind of does this…
+Zinovi Rabinovich: Black and white thinking about ways of dealing with other agents.
+Zinovi Rabinovich: That's a good point. There's a concept behind it.
+Zinovi Rabinovich: Krista? Is this a zero-sum system?
+Zinovi Rabinovich: Zero-sum system close. As one agent wins, the other agent… Close, yeah.
+Zinovi Rabinovich: You're almost there.
+Zinovi Rabinovich: Maybe it's, like, a partial, like, it knows something, like, if it's calling a police, it knows that one agent is a police, and I can report to him. Right. Right. So, this is basically a mini-mass. Right? This is why you thought that it's a zero-sum.
+Zinovi Rabinovich: So, Minimax goes… I will assume that everything is against me.
+Zinovi Rabinovich: So, when I choose what I do, my actions.
+Zinovi Rabinovich: I'm thinking, if I do this.
+Zinovi Rabinovich: What's the worst possible thing that can happen to me?
+Zinovi Rabinovich: And I do this for every single action.
+Zinovi Rabinovich: But if I do this, what's the worst thing that can happen to me?
+Zinovi Rabinovich: This worst is much worser than the other worst, so I probably should be still there.
+Zinovi Rabinovich: So I maximize, among all minimas, for my actions.
+Zinovi Rabinovich: Right? It's the ultimate safety.
+Zinovi Rabinovich: Whatever I do, I want to guarantee that the worst possible thing that can happen to me will be the best possible.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: We have to pick the least Of the two weevils?
+Zinovi Rabinovich: Noob? Too older a movie for you? Okay.
+Zinovi Rabinovich: What was it?
+Zinovi Rabinovich: Something, something in Commander.
+Zinovi Rabinovich: Adventures on the Sea…
+Zinovi Rabinovich: Of one of the British captains.
+Zinovi Rabinovich: Master and Commander of the far side of the world. Thank you. Sorry, can I ask about the vicissitudes line? Was that supposed to be V for Vendetta? Of course, okay.
+Zinovi Rabinovich: Right, if you haven't… if you haven't read the comic, It's much better. Right.
+Zinovi Rabinovich: So that's the minimums.
+Zinovi Rabinovich: How about this one? I would leave a note for my roommate to clean up his,
+Zinovi Rabinovich: What's that one?
+Zinovi Rabinovich: But what would it be?
+Zinovi Rabinovich: Go ahead.
+Zinovi Rabinovich: Communication between users. Communication between actions. So, we want to coordinate our actions, and speaking of lame assignment.
+Zinovi Rabinovich: Right? So I can calculate the blade.
+Zinovi Rabinovich: And I can actually assist the situation by signaling my partner, saying, clean up!
+Zinovi Rabinovich: I know you were working late, so it's obviously your pizza.
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: Now, before…
+Zinovi Rabinovich: I would run a series of tests to figure out why the pizza is there. Maybe a good source of lunch.
+Zinovi Rabinovich: What would that be?
+Zinovi Rabinovich: the wrong approach.
+Zinovi Rabinovich: If you have lunch, why would you want to figure out why you have lunch?
+Zinovi Rabinovich: A, you want it to be a reliable lunch, And B…
+Zinovi Rabinovich: Maybe you will get something besides pizza!
+Zinovi Rabinovich: I'd love a steak.
+Zinovi Rabinovich: Which one? Who was first?
+Zinovi Rabinovich: In the back? No? Go for it. It reminds me of the… think of the rock, paper, scissors, where it's, like, the minus 1, and the plus one, and the zero. That reminds me of the number 4. Is that this one being… So that's the modeling of the router agent, basically.
+Zinovi Rabinovich: That's one opportunity. The other one is world model.
+Zinovi Rabinovich: How does an environment respond? Because if I know how environment responds to my actions, I can plan instead of learn.
+Zinovi Rabinovich: More effect, more effect, right? Anything else? Is this related to the exploration-exploitation trade-off? Like, if you were high exploitation, you could just eat it, but high exploration means you want to know everything that would happen to it. Actually, if some serious pizza appears in your dorm room, don't eat it.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: But that's because I imagine all the bad things that can happen.
+Zinovi Rabinovich: Right, so that was that.
+Zinovi Rabinovich: And you thought it's just a naive life question, what you'd… no.
+Zinovi Rabinovich: It's about science!
+Zinovi Rabinovich: That's how I live. I walk around, and I find science.
+Zinovi Rabinovich: Alright, so let's try to do this a bit of a practical.
+Zinovi Rabinovich: Let's turn all these questions of modeling and figuring out and blame and everything else into actionable learning algorithms, shall we?
+Zinovi Rabinovich: Alright!
+Zinovi Rabinovich: So, we'll build stuff.
+Zinovi Rabinovich: So, back in, 1953, apparently, juan Shapley.
+Zinovi Rabinovich: Proposed a value iteration to compute minimax joint policy in zero-sum stochastic games with two edges.
+Zinovi Rabinovich: Right. Many words.
+Zinovi Rabinovich: Many words.
+Zinovi Rabinovich: So… Let's try to do it this way.
+Zinovi Rabinovich: I'm playing a game!
+Zinovi Rabinovich: But the game is very weird.
+Zinovi Rabinovich: It changes state.
+Zinovi Rabinovich: Because, again, sometimes brains… Sometimes it's cats.
+Zinovi Rabinovich: Sometimes it's pizza.
+Zinovi Rabinovich: And sometimes there's a chance for meatballs.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Which movie is that? So what do we do?
+Zinovi Rabinovich: So… Right.
+Zinovi Rabinovich: So let me figure out the following thing.
+Zinovi Rabinovich: In every single state of the game, I will figure out
+Zinovi Rabinovich: What are the payoffs for each one of the tapes?
+Zinovi Rabinovich: Because every day it rains, we will try something different, and slowly, slowly, we'll build up this map
+Zinovi Rabinovich: of utilities.
+Zinovi Rabinovich: Sounds good!
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: So I will build these maps of utilities in that particular state, but that means we will have a game.
+Zinovi Rabinovich: I know that if I do this, and my partner does this, and our guests do something else, I have 3 actions from 3 agents, I can fill this nice table, and I can figure out in every combination how good I feel, and how… what happens to the… to my roommate, and to our guests, and everything else. So we have this game.
+Zinovi Rabinovich: matches game in every single state.
+Zinovi Rabinovich: So in every single state, we can start playing with local games.
+Zinovi Rabinovich: And in these local games, we can figure out what to do, because it's a game.
+Zinovi Rabinovich: It's a nice game, we can, you know, figure out the probabilities, choose the best action, national equilibria, whatever. Choose your poison.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Sounds good!
+Zinovi Rabinovich: So we will solve these lawful games.
+Zinovi Rabinovich: And then, something magical happens.
+Zinovi Rabinovich: Because in every one of the states, we figured out
+Zinovi Rabinovich: What has… what has to be done?
+Zinovi Rabinovich: We can look at the consequences, because again, the game changes.
+Zinovi Rabinovich: We do something, and the state feels ashamed.
+Zinovi Rabinovich: We figured out what to do in each one of the states.
+Zinovi Rabinovich: And now we apply it, and once we apply it, long-term.
+Zinovi Rabinovich: We run through this world again and again and again and again through these transitions from state to state, and we can figure out
+Zinovi Rabinovich: How much do we get out of this long-term?
+Zinovi Rabinovich: Aha!
+Zinovi Rabinovich: Wait a second.
+Zinovi Rabinovich: But if I know how much I get out of a particular behavior long-term.
+Zinovi Rabinovich: And then I can go back.
+Zinovi Rabinovich: And redefine the game.
+Zinovi Rabinovich: And do this again.
+Zinovi Rabinovich: So that's exactly what Shakun did.
+Zinovi Rabinovich: He figured out the value for me in every state before I do anything.
+Zinovi Rabinovich: is zero.
+Zinovi Rabinovich: Remember dynamic programming? The game is over.
+Zinovi Rabinovich: The jig is up?
+Zinovi Rabinovich: Value for the future is zero.
+Zinovi Rabinovich: Now we step back.
+Zinovi Rabinovich: Step number one, We figure out the game.
+Zinovi Rabinovich: Local gate, in this particular state. In this particular state, it goes brakes.
+Zinovi Rabinovich: I do something, my roommate does something, we apply it.
+Zinovi Rabinovich: We get a reward out of it!
+Zinovi Rabinovich: Specifically, me.
+Zinovi Rabinovich: Because this is my matrix, right?
+Zinovi Rabinovich: That's my report.
+Zinovi Rabinovich: And then, the remainder, you know, the future.
+Zinovi Rabinovich: Whatever happens afterwards, because I have this volume function.
+Zinovi Rabinovich: And we have…
+Zinovi Rabinovich: This library transition function that tells me how frequently states change under the application for particular actions.
+Zinovi Rabinovich: Calculate the average, essentially.
+Zinovi Rabinovich: Get the value for joint action in this state from my perspective.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Good!
+Zinovi Rabinovich: And once I have this matrix, I say, great! So in this state, what should I do?
+Zinovi Rabinovich: Well… I take the game.
+Zinovi Rabinovich: I solved the game, Because it tells me…
+Zinovi Rabinovich: Which action right now will be most beneficial to me?
+Zinovi Rabinovich: Right? Solve the game, figure out the policy, substitute the policy into the game, calculate the value.
+Zinovi Rabinovich: Repeat.
+Zinovi Rabinovich: And you're going… Okay, this is kind of quirky, but… Probably makes sense.
+Zinovi Rabinovich: Right? We all roughly know what will happen, so we estimate right now the game, figure out who needs to do what right now, and let it go.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: We don't like it, we correct it.
+Zinovi Rabinovich: Again and again and again and again.
+Zinovi Rabinovich: Why is it a great thing, and why do we speak, still speak of Shapley? Shapley was actually working on credit assignment problems in a variety of settings.
+Zinovi Rabinovich: And… improved convergence.
+Zinovi Rabinovich: He proved that it converges to a specific function, the stochastic value of game.
+Zinovi Rabinovich: And he did it!
+Zinovi Rabinovich: Specifically, For minimax.
+Zinovi Rabinovich: Think about it. You have a new roommate in the dorms?
+Zinovi Rabinovich: You're not quite familiar with one another.
+Zinovi Rabinovich: So you definitely play a minimax.
+Zinovi Rabinovich: Right? For every action that you do, you are very, very careful with your roommate.
+Zinovi Rabinovich: you're thinking, I probably should not…
+Zinovi Rabinovich: wake up at 5 AM and start playing my trombone.
+Zinovi Rabinovich: Right? And, if I'm doing archery, the…
+Zinovi Rabinovich: Probably shouldn't do it against his… Room's door.
+Zinovi Rabinovich: Because it sometimes opens, and his face appears.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: You are very, very careful.
+Zinovi Rabinovich: And by the way, that's the reason why your roommate doesn't just
+Zinovi Rabinovich: opens the door, he opens it carefully.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: Miniments.
+Zinovi Rabinovich: So it converges… And everyone is happy.
+Zinovi Rabinovich: This is value iteration for games.
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: Great! So, obtain minimax policies for stochastic games. Given converged states, minimax value, construct the normal form game, compute the minimax policies, set action probabilities accordingly, you're done.
+Zinovi Rabinovich: That's a solution.
+Zinovi Rabinovich: But… Anyone can give me a few problems with this approach?
+Zinovi Rabinovich: Nope.
+Zinovi Rabinovich: it doesn't necessarily converge to a global optimum? No, it converges.
+Zinovi Rabinovich: It converges to the right thing. To the right thing, okay.
+Zinovi Rabinovich: Go ahead.
+Zinovi Rabinovich: Say again? Computationally difficult, because it's through every single state and action.
+Zinovi Rabinovich: And it's computationally difficult? Sure.
+Zinovi Rabinovich: True?
+Zinovi Rabinovich: Every single time, the saturation is quite costly. I need to compute minimums.
+Zinovi Rabinovich: That's a costly… that's a costly thing to do.
+Zinovi Rabinovich: But also, all these summations and everything, that's a costly thing to do.
+Zinovi Rabinovich: Anything else?
+Zinovi Rabinovich: It doesn't work with new states.
+Zinovi Rabinovich: It does more for new states? Like, unfamiliar states, if it's trained off?
+Zinovi Rabinovich: certain amount of states. Let's say that it's a known environment, you know the states. Okay.
+Zinovi Rabinovich: But you're close.
+Zinovi Rabinovich: We still might not know something here.
+Zinovi Rabinovich: Would it be, like, having the full knowledge of digging? Of this, yeah, yeah.
+Zinovi Rabinovich: Who says between all the rules of the game? I mean, it's my new roommate!
+Zinovi Rabinovich: He might be completely cranky, or might be a very, very calm person. I don't know the transition function.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Norm, normally, Unless somebody tells me something.
+Zinovi Rabinovich: Yeah, yeah, I had him as a roommate last year.
+Zinovi Rabinovich: Yeah, you want to run.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So we don't know the transition function, and it's computationally costly because of the calculating value and everything else.
+Zinovi Rabinovich: That's a problem.
+Zinovi Rabinovich: So we need to know stuff. We need to know the reward.
+Zinovi Rabinovich: For every combination in advance.
+Zinovi Rabinovich: We need to know the transition function in advance.
+Zinovi Rabinovich: We might not know this!
+Zinovi Rabinovich: I don't know.
+Zinovi Rabinovich: I know what I can do. I know roughly what my roommate can do, but not…
+Zinovi Rabinovich: Not what will come out of it.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: I mean, wolves look solid, but if I'm… Suddenly demonstrating him my… How did they kick?
+Zinovi Rabinovich: Mine bright something.
+Zinovi Rabinovich: I don't know.
+Zinovi Rabinovich: That's a problem.
+Zinovi Rabinovich: So the question is… Can we learn?
+Zinovi Rabinovich: this stuff.
+Zinovi Rabinovich: Instead of computing this minimax and everything else, can we learn it?
+Zinovi Rabinovich: From experience.
+Zinovi Rabinovich: Don't sound something familiar?
+Zinovi Rabinovich: Like, temporal difference.
+Zinovi Rabinovich: We have a new experience, and we want to compare it with our past record.
+Zinovi Rabinovich: And it sounds really, really weird from our past record of the future.
+Zinovi Rabinovich: Because we estimate forward, right?
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: So, that's standard assumption, right? Environment, joint action comes in, modifies the state.
+Zinovi Rabinovich: Each agent gets its own observation, And a reward, Poops!
+Zinovi Rabinovich: Action, joint action recombines, being dropped into the environment, and the agents have to figure what to do.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: So, independent learning of values.
+Zinovi Rabinovich: Completely independent.
+Zinovi Rabinovich: We can also, if we have access to it.
+Zinovi Rabinovich: We can try to evaluate the joint action.
+Zinovi Rabinovich: So, I can definitely know my own action and estimate my own action.
+Zinovi Rabinovich: That's fine. But I might also have access to the record of the joint action.
+Zinovi Rabinovich: It's like… These actions are not just going here into the environment, but also come back.
+Zinovi Rabinovich: For the historical record.
+Zinovi Rabinovich: So I can have independent learning, or joint action learning.
+Zinovi Rabinovich: It doesn't mean that I'm pursuing the same thing, this is not necessarily cooperative.
+Zinovi Rabinovich: I'm not seeking a common evaluation.
+Zinovi Rabinovich: It's an individual evaluation of joint activity.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So, if I have this queue.
+Zinovi Rabinovich: It's not enough.
+Zinovi Rabinovich: to find the optimal action for Agent I.
+Zinovi Rabinovich: Why?
+Zinovi Rabinovich: If I do this, if I just do max over AI of this expression, What do I get?
+Zinovi Rabinovich: It's underspecified. It's underspecified! I have no idea what everyone else is doing.
+Zinovi Rabinovich: I have an evaluation of me, conditioned on everybody else.
+Zinovi Rabinovich: All right?
+Zinovi Rabinovich: So what do I do?
+Zinovi Rabinovich: How do we select actions?
+Zinovi Rabinovich: Using my own evaluation of… the future.
+Zinovi Rabinovich: I have the Q function, actually have this extended, more informative Q function.
+Zinovi Rabinovich: But how do I use it?
+Zinovi Rabinovich: And then, how do I update this function?
+Zinovi Rabinovich: So, two things I need to answer.
+Zinovi Rabinovich: Okay?
+Zinovi Rabinovich: Idea is… I can look at this table locally.
+Zinovi Rabinovich: I can look at this table locally.
+Zinovi Rabinovich: as… a game.
+Zinovi Rabinovich: I can look at this as a payoff matrix, for a game.
+Zinovi Rabinovich: And then I can make assumptions of everybody else.
+Zinovi Rabinovich: Remember, call the police, because it's some malevolent first.
+Zinovi Rabinovich: That's after me?
+Zinovi Rabinovich: This is my cue!
+Zinovi Rabinovich: I'm in control of my actions, and I can assume something about everybody else.
+Zinovi Rabinovich: And a very natural assumption, everybody against me, I'm alone in the world, so what do I do?
+Zinovi Rabinovich: So, one… I can define every word.
+Zinovi Rabinovich: And if I have access to this overall game, then I can solve.
+Zinovi Rabinovich: The easiest one that doesn't require any further information about anybody else, is minimax.
+Zinovi Rabinovich: I just presume that everybody else will do the worst situation for me. So when I have the queue, I choose the action with a guarantee.
+Zinovi Rabinovich: Then where everybody else responds in the worst possible way for me, I will be better off.
+Zinovi Rabinovich: But I can pursue Other solutions as well.
+Zinovi Rabinovich: So we figure out a solution, a joint policy with some properties, again, minimax solution, or Nash equilibrium.
+Zinovi Rabinovich: And then I take that policy, and then I apply it.
+Zinovi Rabinovich: That's how we did… In Q-learning, right?
+Zinovi Rabinovich: With a bit of exploration noise.
+Zinovi Rabinovich: We had the queue, We did argmax on the action, and we applied it.
+Zinovi Rabinovich: Here, because we have other players, it's not enough.
+Zinovi Rabinovich: I can't just do our max in my action.
+Zinovi Rabinovich: So I can do a mini-max.
+Zinovi Rabinovich: Or maxime in on my actions?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Or I can calculate, if I know these mattresses, I can calculate an equilibrium.
+Zinovi Rabinovich: And move forward.
+Zinovi Rabinovich: That way.
+Zinovi Rabinovich: But other than that, It will be exactly the same.
+Zinovi Rabinovich: Solution in exactly the same difference algorithms.
+Zinovi Rabinovich: So this looks pretty much, like, huge.
+Zinovi Rabinovich: Repeat multiple episodes. In every episode, every time slice, observe the state.
+Zinovi Rabinovich: Explore and exploit.
+Zinovi Rabinovich: If we exploit, then we solve We define the game.
+Zinovi Rabinovich: With the policies?
+Zinovi Rabinovich: figure out the policies from the game. The game is defined using the queues.
+Zinovi Rabinovich: I solve the game, I extract the policies for this moment, sample an action, collect all the actions, the joint is being dropped into the environment, and I get feedback.
+Zinovi Rabinovich: The feedback is…
+Zinovi Rabinovich: The future is estimated based on the value of the game that I have defined for myself.
+Zinovi Rabinovich: previous estimates?
+Zinovi Rabinovich: Manageable.
+Zinovi Rabinovich: Exactly the structure of Q-learning.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: It was the difference between experience And… Estimate?
+Zinovi Rabinovich: And my experience is combined from the actual experience right now, and my estimate for the future.
+Zinovi Rabinovich: The estimate for the future is value of the game, the exact same value of the game that I used here to derive the policy in the first place.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So that's what it'll do.
+Zinovi Rabinovich: The exact solution of the policy can be different.
+Zinovi Rabinovich: So, me and Max Hugh, that was Littman in 1994.
+Zinovi Rabinovich: I was around when he did it.
+Zinovi Rabinovich: How many of you were around in 1994?
+Zinovi Rabinovich: Alright.
+Zinovi Rabinovich: some… so still some hope for me.
+Zinovi Rabinovich: I'm not yet a completely ancient dinosaur that is extinct, I'm still around.
+Zinovi Rabinovich: Nashville, that was done by Hugh and Wellman.
+Zinovi Rabinovich: in 2003, and then there was correlated equilibrium by Greenwald and Hall in 2003.
+Zinovi Rabinovich: That was a nice year.
+Zinovi Rabinovich: But the structure is the same.
+Zinovi Rabinovich: It's this one… But… We solve different games.
+Zinovi Rabinovich: We assume different things.
+Zinovi Rabinovich: How much do we cooperate? How much do we agree on?
+Zinovi Rabinovich: What exactly are we playing?
+Zinovi Rabinovich: So if… if it's a completely individualistic game, I don't want to bother with any information about everybody else. I just see my own queue. It's an extended queue, but it's just my queue, and I'm playing minimal.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Or, I can have access to other mattresses.
+Zinovi Rabinovich: That allow me… right, we're playing a game here.
+Zinovi Rabinovich: And we all know that being out of equilibrium sucks.
+Zinovi Rabinovich: So let's all of us sit together and figure out an equilibrium and play the equilibrium. Sounds good!
+Zinovi Rabinovich: But if that's the case, why don't we do a correlated equilibrium?
+Zinovi Rabinovich: So we can have a synchronization mechanism between our actions.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Cotels.
+Zinovi Rabinovich: Cartels are playing naturally equilibrium or correlated.
+Zinovi Rabinovich: How about a corporation?
+Zinovi Rabinovich: So, Prattel will probably play Nesh.
+Zinovi Rabinovich: Incorporation will pay quarterly.
+Zinovi Rabinovich: They have a centralized signal that tells them when to do what.
+Zinovi Rabinovich: Cartel, more of a negotiation, so…
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So that's independent.
+Zinovi Rabinovich: Actors, Cartels and corporations.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Playing a game. Any questions thus far?
+Zinovi Rabinovich: 1-1000, 2-1000… gone.
+Zinovi Rabinovich: Great. So, mini-max on greed soccer.
+Zinovi Rabinovich: The circle is the ball. A and B are the two players.
+Zinovi Rabinovich: Goals…
+Zinovi Rabinovich: Agent wins an episode if it moves the ball into opponent goal. Agent loses ball to opponent if it moves into opponent's location.
+Zinovi Rabinovich: Right? So if I'm trying to kick the ball, and my opponent stays right there, in front of me, I'm losing the ball.
+Zinovi Rabinovich: Right? So I need to maneuver around and catch you moving into my cell. You lose the ball, I'm in the possession of the ball, and then I run away.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: So, against an unknown opponent, Optimum policy!
+Zinovi Rabinovich: must randomize.
+Zinovi Rabinovich: Correct?
+Zinovi Rabinovich: Cause I don't know what you're gonna do.
+Zinovi Rabinovich: If I don't know what you're gonna do, I don't know whether you will stand here or you will stand there, so I don't know which way to move.
+Zinovi Rabinovich: So I randomize.
+Zinovi Rabinovich: So let's see.
+Zinovi Rabinovich: Minimumox queue, and independent queue. How does it play?
+Zinovi Rabinovich: So they learn and learn and learn, and then when they play against… random opponent.
+Zinovi Rabinovich: These are the results for Minimax Q.
+Zinovi Rabinovich: And this is the result for independent Q.
+Zinovi Rabinovich: This is fun.
+Zinovi Rabinovich: So, against a random player, Independent queue… is… Slightly better.
+Zinovi Rabinovich: It scores faster, And more frequently.
+Zinovi Rabinovich: The games are shorter, Episode length.
+Zinovi Rabinovich: The game is shorter, and the… Winning percentage is higher.
+Zinovi Rabinovich: Not by much.
+Zinovi Rabinovich: But noticeable.
+Zinovi Rabinovich: Against a hand-built opponent.
+Zinovi Rabinovich: Hand-built opponents. So somebody sat down and built a nice strategy for this game.
+Zinovi Rabinovich: So against a hand-built opponent, Minimax Q,
+Zinovi Rabinovich: actually won 53% of the time, and Q 76% of the time.
+Zinovi Rabinovich: And the episode length was shorter.
+Zinovi Rabinovich: But not because it was winning faster, but because it was losing faster.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: And then something weird happens.
+Zinovi Rabinovich: Versus optimal solution.
+Zinovi Rabinovich: Versus optimal player.
+Zinovi Rabinovich: Which, again, for this small game, you can sit down and figure out the optimal solution.
+Zinovi Rabinovich: Minimax Q, Wins 37.5% of the time.
+Zinovi Rabinovich: an independent queue, Never.
+Zinovi Rabinovich: Never, never…
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Why?
+Zinovi Rabinovich: Independent queue goes safety first.
+Zinovi Rabinovich: So… There are small bits and pieces
+Zinovi Rabinovich: Where independent queue can exploit a random blunder and still win.
+Zinovi Rabinovich: Q will play it safe.
+Zinovi Rabinovich: Right? Minimax, you will play it safe, and miss that opportunity.
+Zinovi Rabinovich: Against a hand-built scenario, same thing.
+Zinovi Rabinovich: Hand-built scenario has some faults and failures and shortcomings.
+Zinovi Rabinovich: An independent queue is very, very quick to tune into them and win.
+Zinovi Rabinovich: Minimax queue that goes, no, no, no, no, no. I assume that the opponent is super smart and will always do the worst thing for me.
+Zinovi Rabinovich: Very, very safe!
+Zinovi Rabinovich: But he cannot exploit The opportunities and the shortcomings of the opponent.
+Zinovi Rabinovich: So Q still wins.
+Zinovi Rabinovich: But when you start playing against an ingenious, truly opponent.
+Zinovi Rabinovich: One that in every point actually does the worst thing for you.
+Zinovi Rabinovich: Queue is out.
+Zinovi Rabinovich: When it was training, it was training, what, against itself? Other queues?
+Zinovi Rabinovich: it overfits. It overfits to an opponent, and then, because it overfits, it cannot generalize well.
+Zinovi Rabinovich: That's why in random, it would exploit small variations. That's why in hand builds, it could find exact failures.
+Zinovi Rabinovich: And tune into them. And that's why, against Optimal, it could do absolutely nothing.
+Zinovi Rabinovich: Because it could not envisage.
+Zinovi Rabinovich: budget.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: But may not skewed it.
+Zinovi Rabinovich: Moral of this story?
+Zinovi Rabinovich: If you know something about the range of opponents that you're gonna play.
+Zinovi Rabinovich: You have a choice of algorithms.
+Zinovi Rabinovich: No silver bullet.
+Zinovi Rabinovich: Minimax queue is very safe, doesn't take any risks!
+Zinovi Rabinovich: But if you're playing with someone that you know isn't perfect, Why would he assume that?
+Zinovi Rabinovich: But if you know that you are playing against a pro, You better be darn careful.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Natural moral of the story?
+Zinovi Rabinovich: We started with a roommate with pizza, went into science, and now we're going back.
+Zinovi Rabinovich: All right.
+Zinovi Rabinovich: So, agent modeling and best response. How much time do we have still?
+Zinovi Rabinovich: Wow, am I going slow.
+Zinovi Rabinovich: It's so much fun. Periodically, please tell me, stop quoting movies and start talking science pure.
+Zinovi Rabinovich: So, game theory solutions are normative.
+Zinovi Rabinovich: They prescribe how agents SHOULD behave.
+Zinovi Rabinovich: me, Max, is Zoom's worst-case opponent.
+Zinovi Rabinovich: Q doesn't even assume opponent at all.
+Zinovi Rabinovich: It just says, well, you know, I was running around, there's a ball, so… That's the independent queue.
+Zinovi Rabinovich: So there is a shortcoming in both.
+Zinovi Rabinovich: In the game theory, there is assumption that my opponent will play in a certain way.
+Zinovi Rabinovich: an equilibrium, Who says, a correlated equilibrium? Who says I will agree to anything?
+Zinovi Rabinovich: Right? Minimax… Nobody's perfect.
+Zinovi Rabinovich: So why?
+Zinovi Rabinovich: So what we really, really want to do is at that point where we said, great, I have my own cue, but to figure out what I need to do, I need to understand what others will do. And the first thing we've done, we assume that everyone is super bad and super evil.
+Zinovi Rabinovich: And that… Alright, so what we will do, we will actually go into agent modeling.
+Zinovi Rabinovich: We will look at how others actually play.
+Zinovi Rabinovich: And respond to it appropriately.
+Zinovi Rabinovich: So we will model others, and we will best respond to what they do.
+Zinovi Rabinovich: Right? So, agent modeling with best response.
+Zinovi Rabinovich: I know how my roommate likes his coffee.
+Zinovi Rabinovich: I know that I want to favor
+Zinovi Rabinovich: I have that favorite album of his.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Tit for tat and all of that. So, agent modeling helps them figure out what is the best response in every situation. Great. So learn the model, and then compute the optimal response.
+Zinovi Rabinovich: There are many, many kinds of agent modeling.
+Zinovi Rabinovich: I can do policy reconstruction.
+Zinovi Rabinovich: I can basically look at his behavior and think, right.
+Zinovi Rabinovich: What on earth was he thinking? Oh, right.
+Zinovi Rabinovich: That's his behavioral pattern.
+Zinovi Rabinovich: I can have a time-based reasoning.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: I know something about you. Well, he's a coffee drinker.
+Zinovi Rabinovich: That's a classification of a person. I can roughly guess what you're gonna do, nor the exact policy, but I can roughly have ideas about it.
+Zinovi Rabinovich: I can classify, I can look at what you do, and I don't care about what you actually do, I figure out what it is that you want to achieve.
+Zinovi Rabinovich: And if I know what it is that you want to achieve.
+Zinovi Rabinovich: Okay, I'll form it in the old fashion. If I know what it is that you want to achieve, I can hijack that goal.
+Zinovi Rabinovich: I can manipulate you?
+Zinovi Rabinovich: Right? I can control the situation if I know what it is that you want.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: For those of you who love science fiction, Who are you?
+Zinovi Rabinovich: What do you want?
+Zinovi Rabinovich: Instead of hijacking.
+Zinovi Rabinovich: I guess the agent's actions. Or, I'm sorry, is there a way of, I guess, copying?
+Zinovi Rabinovich: your actions, and then understanding that patient's rewards, and then basically mimicking your… You can. Okay.
+Zinovi Rabinovich: How?
+Zinovi Rabinovich: Implicit modeling, group modeling, graphical methods, recursive reasoning.
+Zinovi Rabinovich: Choose your poison, which way you want to model what it is that you want to model. Right?
+Zinovi Rabinovich: So you can do plan recognition, classification, inverse reinforcement learning, figure out the reward structure, right? Yep.
+Zinovi Rabinovich: So, policy reconstruction… Very, very nice!
+Zinovi Rabinovich: statistic, we can train a model with supervised learning, just give me a ton of samples of his behavior, and I will figure out the strategy.
+Zinovi Rabinovich: Easy.
+Zinovi Rabinovich: Right? Lookup tables, neural networks, Again, choose your poison.
+Zinovi Rabinovich: Great.
+Zinovi Rabinovich: So, given models of other agents, I have to have this capability of best response.
+Zinovi Rabinovich: What is the best thing for me, given how everybody else responds?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: If everybody orders pizza, what should I do?
+Zinovi Rabinovich: Forget to order one.
+Zinovi Rabinovich: Because with all that pizza, They'll share.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: In comes Fictitious play. Fictitious play in 1951 by Brown.
+Zinovi Rabinovich: And a ton of other scientists.
+Zinovi Rabinovich: Algorithm for non-repeated normal phone games, which does modeling of the opponent.
+Zinovi Rabinovich: And the modeling of the opponent, it does very, very simply. It just counts the number of times the agent did one action versus the total number of actions that it has done.
+Zinovi Rabinovich: How frequently a particular action appeared.
+Zinovi Rabinovich: And then we assume that that is the actual policy.
+Zinovi Rabinovich: Rock, rock, paper, scissors, scissors, scissors, scissors, scissors, scissors, scissors.
+Zinovi Rabinovich: Statistically, he still has a chance to play rock, but with small probability.
+Zinovi Rabinovich: That's what it is.
+Zinovi Rabinovich: In each episode, it's very easy.
+Zinovi Rabinovich: Because I just substitute these probabilities into… My rewards function.
+Zinovi Rabinovich: And figure out the expected reward for each one of mine.
+Zinovi Rabinovich: counterfactual. For every one of my actions, I can figure out what is the probability that others will do something different.
+Zinovi Rabinovich: In expectation, I get this reward for my specific action.
+Zinovi Rabinovich: That's best response?
+Zinovi Rabinovich: Sounds good!
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: different convergence. Sometimes, Agents begin to play.
+Zinovi Rabinovich: And with higher and higher frequencies, they begin to play the same action.
+Zinovi Rabinovich: And at some point, they just keep playing the same combination.
+Zinovi Rabinovich: In this case, what they converge to is a pure Nash equilibrium.
+Zinovi Rabinovich: Doesn't always happen.
+Zinovi Rabinovich: If any episodic agent actions form an extra equilibrium, then they will always remain in the equilibrium.
+Zinovi Rabinovich: So if they stumble on something that is in equilibrium, they will keep playing it over and over and over again.
+Zinovi Rabinovich: Because it's the best, best choice.
+Zinovi Rabinovich: Finally.
+Zinovi Rabinovich: If the empirical distributions of agents' actions converges, so they might never settle on something specific to do. They will keep changing from one action to the other, to the other, to the other, but if you run a statistic on top of them, the empirical distribution will converge
+Zinovi Rabinovich: to an equilibrium.
+Zinovi Rabinovich: So if it converges, it converges to an equilibrium.
+Zinovi Rabinovich: And, it actually does. That's a series of proofs.
+Zinovi Rabinovich: Not just by Brown, for a variety of different games, there is a proof that fictitious play converges. Recognize the graph?
+Zinovi Rabinovich: Same one. That was the dumps.
+Zinovi Rabinovich: So if I begin by playing something very, very pure.
+Zinovi Rabinovich: I think they all begin.
+Zinovi Rabinovich: Year?
+Zinovi Rabinovich: 50% rock and 50%, paper.
+Zinovi Rabinovich: They never play scissors.
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: Then very, very slowly, then begin to figure out whatever pair they chose.
+Zinovi Rabinovich: Then either one wins, or the other one's going to switch, so they begin to spiral in choosing different actions.
+Zinovi Rabinovich: Right? You see there's a triangle that they trace.
+Zinovi Rabinovich: These are the points where they switch and figure out, I was playing scissors too much, he caught up to me, now he's playing rock.
+Zinovi Rabinovich: So I need to switch. Switch?
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: Right? Yeah, we've done the same thing.
+Zinovi Rabinovich: And they douse around the 1 3rd.
+Zinovi Rabinovich: And they converge to… 1 3rd, 1 third, one-third. That's the natural equilibrium.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Statistics, specific example.
+Zinovi Rabinovich: So we can't extend fictitious play, to stochastic games.
+Zinovi Rabinovich: By using joint action learning with agent models.
+Zinovi Rabinovich: We can run a statistic, but it's not a statistical frequency of action in general, it's a statistical frequency of action per state.
+Zinovi Rabinovich: In which case… We can have…
+Zinovi Rabinovich: an advantage value or an action value here in every state, what's the value, expected value, of playing action I? And it's an expectation given the policies evaluation.
+Zinovi Rabinovich: And I use it to select the optimal value.
+Zinovi Rabinovich: So, same idea, repeat over and over, and in each episode, we go observe parent states, randomize, we explore, choose the best response.
+Zinovi Rabinovich: Parvats?
+Zinovi Rabinovich: AVI. AVI is the expected value of reaction, given the model of other players.
+Zinovi Rabinovich: current model.
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: Joint action, drop it in, get the rewards.
+Zinovi Rabinovich: update agent models, because now I have a record of what they actually have done.
+Zinovi Rabinovich: Baby observation, and thank you!
+Zinovi Rabinovich: Same idea!
+Zinovi Rabinovich: My current experience, minus my estimate for the future.
+Zinovi Rabinovich: We are still working with that framework that he had.
+Zinovi Rabinovich: current rewards plus my outlook for the future based on my old Or my new… Estimate of Agent Behavior.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Loop again!
+Zinovi Rabinovich: Sounds good!
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: And this is what we do.
+Zinovi Rabinovich: That delight?
+Zinovi Rabinovich: This is this game. Teeny tiny small game.
+Zinovi Rabinovich: Centralized queue, independent queue, And… Joint.
+Zinovi Rabinovich: We play a game.
+Zinovi Rabinovich: Right? So, independent disregarded. Joints try to control everything, and the joints… Right? Joined with agent modeling?
+Zinovi Rabinovich: actually admitted the fact that I know the law in the world, But also.
+Zinovi Rabinovich: I don't have to control everything, there is a responsibility that goes to the other agent.
+Zinovi Rabinovich: So, on the one side, I'm controlling only one… my own actions, but I always keep an eye on the other fellow.
+Zinovi Rabinovich: So they've learned slightly faster.
+Zinovi Rabinovich: You will look at the shades, it's not that statistically significant, but… It's a small example.
+Zinovi Rabinovich: Alright? So this is much better.
+Zinovi Rabinovich: At a price!
+Zinovi Rabinovich: We had to do quite a bit of calculation.
+Zinovi Rabinovich: Always at a price.
+Zinovi Rabinovich: Independent queue is cheap, quick, dirty, but it works.
+Zinovi Rabinovich: Your first line of defense.
+Zinovi Rabinovich: Always.
+Zinovi Rabinovich: Alright? If you have some compute power, do the centralized.
+Zinovi Rabinovich: Don't have enough power to compute? Try as a fully decentralized one is independent.
+Zinovi Rabinovich: First line of defense, just throw a bunch of people in, see what happens.
+Zinovi Rabinovich: Everyone dies. Darn! Have to do something smarter.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Fantastic.
+Zinovi Rabinovich: Policy-based learning?
+Zinovi Rabinovich: Shall we do it next time?
+Zinovi Rabinovich: You sure?
+Zinovi Rabinovich: Okay.
+Zinovi Rabinovich: Because you're tired with all these large jumps.
+Zinovi Rabinovich: How many of you kept track of what was going on?
+Zinovi Rabinovich: If I will ask you to reproduce the joint queue with agent modeling, Will you do it?
+Zinovi Rabinovich: Nope.
+Zinovi Rabinovich: So, if I will give you one of these algorithms, And I'll remove the name.
+Zinovi Rabinovich: And I will ask you whether it's a joint, or Shapley, or anything else. We'll be able to distinguish between them.
+Zinovi Rabinovich: If I study. If you study. That's the point! Right? So if you study.
+Zinovi Rabinovich: Look at this algorithm, just put them one next to the other.
+Zinovi Rabinovich: Right? Just, what's… what's the bloody difference?
+Zinovi Rabinovich: Pardon my French.
+Zinovi Rabinovich: Alright?
+Zinovi Rabinovich: Just look at the monitoring section and say, alright, so this presumed…
+Zinovi Rabinovich: Such and such, and that's why it looks the way that it looks.
+Zinovi Rabinovich: This one did not presume anything, that's why it looks the way that it looks. It's an independent cube.
+Zinovi Rabinovich: And this one thinks of the others and takes into account a model.
+Zinovi Rabinovich: What kind of model?
+Zinovi Rabinovich: Right?
+Zinovi Rabinovich: So, we'll deep… go deep into it again and again and again. So, it looks useless.
+Zinovi Rabinovich: But every single thing that you learn here in these basic elements, when you plug in deep learning.
+Zinovi Rabinovich: You just plug in a model.
+Zinovi Rabinovich: Plug in a model for Q, plug in a model for pi, right, for the strategy, and suddenly, you get this big, huge algorithm that solves everything.
+Zinovi Rabinovich: From Go to chess, to driving.
+Zinovi Rabinovich: So first, we learn the orbital structures, and then we will plug in the deep side of it.
+Zinovi Rabinovich: Because we have the power to generalize. That's what we are going to be after.
+Zinovi Rabinovich: Right? So it looks boring, but you're actually learning the classical structures of analysis of an environment.
+Zinovi Rabinovich: Right? And then you'll get the power to tweak it and run with it.
+Zinovi Rabinovich: That's what we're off to.
+Zinovi Rabinovich: Alright, final announcement before I let you go. According to the outline, the end of this week was supposed to be the deadline for Assignment 1.
+Zinovi Rabinovich: But you didn't get it yet, Because I'm slightly slow… Teaching you?
+Zinovi Rabinovich: I'm actually quite smart otherwise. And,
+Zinovi Rabinovich: I'll push the deadline appropriately, publish it for you. It will be something short, small, and nice, like,
+Zinovi Rabinovich: Take one of these algorithms, implement it, and see what happens.
+Zinovi Rabinovich: Sounds good!
+Zinovi Rabinovich: All right, fantastic. Thank you very much. See you!
+Zinovi Rabinovich: next week.
+Zinovi Rabinovich: Ouch.
