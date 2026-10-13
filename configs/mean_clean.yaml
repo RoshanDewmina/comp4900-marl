@@ -1,0 +1,11 @@
+# Phase 3 control: mean-of-others observation, trained without freezes.
+name: mean_clean
+env:
+  n_agents: 4
+  max_steps: 100
+  freeze_prob: 0.0
+  freeze_duration: 10
+  obs_mode: mean_others
+train:
+  total_frames: 10000000
+  num_envs: 600

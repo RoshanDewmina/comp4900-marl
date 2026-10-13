@@ -7,3 +7,4 @@ wandb/
 *.pt
 *.ckpt
 .env
+!results/runs/*/actor.pt

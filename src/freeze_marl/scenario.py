@@ -1,0 +1,110 @@
+"""VMAS balance with freeze events and optional anonymous information about other agents.
+
+Freeze event model (see docs/EXPERIMENT_DESIGN.md):
+  * At every environment step, in every parallel environment that has no active freeze,
+    a freeze starts with probability `freeze_prob` on one agent chosen uniformly at random.
+  * The freeze covers the step on which it starts and lasts `freeze_duration` steps in total.
+  * While a freeze is active no new freeze can start, so at most one agent is frozen at a time.
+  * A frozen agent still observes and still chooses an action, but its applied control `u`
+    is replaced by zero (no control force). Gravity and contacts still act on it.
+"""
+
+import torch
+from vmas.simulator.core import Agent
+from vmas.scenarios.balance import Scenario as BalanceScenario
+
+OBS_MODES = ("local", "mean_others", "set_others")
+OTHER_AGENT_FEATURES = 4
+
+
+class FreezeBalanceScenario(BalanceScenario):
+    def make_world(self, batch_dim: int, device: torch.device, **kwargs):
+        self.freeze_prob = float(kwargs.pop("freeze_prob", 0.0))
+        self.freeze_duration = int(kwargs.pop("freeze_duration", 1))
+        self.obs_mode = kwargs.pop("obs_mode", "local")
+        freeze_seed = int(kwargs.pop("freeze_seed", 0))
+        assert 0.0 <= self.freeze_prob <= 1.0
+        assert self.freeze_duration >= 1
+        assert self.obs_mode in OBS_MODES, f"obs_mode must be one of {OBS_MODES}"
+
+        world = super().make_world(batch_dim, device, **kwargs)
+
+        # Separate generators: the freeze schedule depends only on freeze_seed, never on the
+        # policy or the observation mode, so different policies face identical freeze events.
+        self.freeze_rng = torch.Generator(device=device)
+        self.freeze_rng.manual_seed(freeze_seed)
+        self.shuffle_rng = torch.Generator(device=device)
+        self.shuffle_rng.manual_seed(freeze_seed + 1)
+
+        self.freeze_steps_left = torch.zeros(batch_dim, dtype=torch.long, device=device)
+        self.frozen_agent = torch.zeros(batch_dim, dtype=torch.long, device=device)
+        self.frozen_mask = torch.zeros(batch_dim, self.n_agents, dtype=torch.bool, device=device)
+        return world
+
+    def reset_world_at(self, env_index: int = None):
+        super().reset_world_at(env_index)
+        if env_index is None:
+            self.freeze_steps_left[:] = 0
+            self.frozen_mask[:] = False
+        else:
+            self.freeze_steps_left[env_index] = 0
+            self.frozen_mask[env_index] = False
+
+    def start_new_freezes(self):
+        batch_dim = self.world.batch_dim
+        device = self.world.device
+        can_start = self.freeze_steps_left == 0
+        starts = can_start & (torch.rand(batch_dim, device=device, generator=self.freeze_rng) < self.freeze_prob)
+        new_agents = torch.randint(0, self.n_agents, (batch_dim,), device=device, generator=self.freeze_rng)
+        self.frozen_agent = torch.where(starts, new_agents, self.frozen_agent)
+        self.freeze_steps_left = torch.where(
+            starts, torch.full_like(self.freeze_steps_left, self.freeze_duration), self.freeze_steps_left
+        )
+        agent_ids = torch.arange(self.n_agents, device=device)
+        self.frozen_mask = (self.freeze_steps_left > 0).unsqueeze(1) & (
+            self.frozen_agent.unsqueeze(1) == agent_ids.unsqueeze(0)
+        )
+
+    def process_action(self, agent: Agent):
+        agent_index = self.world.agents.index(agent)
+        if agent_index == 0:
+            self.start_new_freezes()
+        frozen = self.frozen_mask[:, agent_index]
+        agent.action.u = torch.where(frozen.unsqueeze(-1), torch.zeros_like(agent.action.u), agent.action.u)
+
+    def post_step(self):
+        self.freeze_steps_left = (self.freeze_steps_left - 1).clamp(min=0)
+
+    def other_agent_features(self, agent: Agent) -> torch.Tensor:
+        """Per-other-agent features (relative position, velocity): shape [batch, n_agents - 1, 4]."""
+        others = [other for other in self.world.agents if other is not agent]
+        return torch.stack(
+            [torch.cat([other.state.pos - agent.state.pos, other.state.vel], dim=-1) for other in others],
+            dim=1,
+        )
+
+    def observation(self, agent: Agent):
+        local_obs = super().observation(agent)
+        if self.obs_mode == "local":
+            return local_obs
+        others = self.other_agent_features(agent)
+        if self.obs_mode == "mean_others":
+            return torch.cat([local_obs, others.mean(dim=1)], dim=-1)
+        # set_others: the network pools these with a permutation-invariant sum, and the
+        # rows are shuffled every step so no slot can carry a fixed identity.
+        permutation = torch.argsort(
+            torch.rand(others.shape[:2], device=others.device, generator=self.shuffle_rng), dim=1
+        )
+        shuffled = torch.gather(others, 1, permutation.unsqueeze(-1).expand_as(others))
+        return torch.cat([local_obs, shuffled.flatten(start_dim=1)], dim=-1)
+
+    def info(self, agent: Agent):
+        agent_index = self.world.agents.index(agent)
+        reached_goal = self.world.is_overlapping(self.package, self.package.goal)
+        return {
+            "pos_rew": self.pos_rew,
+            "ground_rew": self.ground_rew,
+            "fell": self.on_the_ground.clone(),
+            "reached_goal": reached_goal & ~self.on_the_ground,
+            "frozen": self.frozen_mask[:, agent_index].clone(),
+        }

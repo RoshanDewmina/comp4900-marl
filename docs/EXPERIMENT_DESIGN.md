@@ -1,0 +1,70 @@
+# Experiment design (Project D: freeze events)
+
+Written 2026-10-13, **before any full training run was looked at**. Later changes are added as dated amendments at the bottom; the original text is not edited.
+
+## 1. Task
+- VMAS `balance` (VMAS 1.5.2), 4 agents, continuous 2-D force actions in [-1, 1] (scaled by the scenario's `u_multiplier` 0.7), episode horizon 100 steps, package mass 5, package starts at a random point on the line. These match BenchMARL's `vmas/balance` task config.
+- Reward: the scenario's shared team reward. Each step, every agent gets `100 * (previous package-goal distance - current distance)`, plus `-10` on the step the line or package touches the floor. Summed over an episode, the shaping part telescopes to `100 * (start distance - end distance)`.
+- Episode ends early (termination) when the package reaches the goal or the line/package touches the floor. Otherwise it is cut at 100 steps (truncation; the critic bootstraps from the last state).
+
+## 2. Metrics (defined before results)
+All evaluation uses **deterministic actions** (the mean of the policy, squashed by tanh).
+- **Primary: mean episode return**: the sum of the shared team reward over one episode, averaged over episodes. All agents get the same reward, so this is the team return.
+- **Success rate**: fraction of episodes in which the package reaches the goal (VMAS overlap test) before anything touches the floor, within 100 steps.
+- **Fall rate**: fraction of episodes ending with the line or package on the floor.
+- **Steps to goal**: mean episode length over successful episodes only.
+- **Realised frozen fraction**: fraction of an episode's steps on which some agent was frozen. This lets different (p, k) pairs be compared on one axis.
+
+"Frames" in logs are environment steps actually taken in running episodes (steps after an episode has ended are not counted).
+
+## 3. Freeze event model
+Implemented in `src/freeze_marl/scenario.py` (`FreezeBalanceScenario`), tested in `tests/test_freeze.py`.
+- At every step, in every parallel environment **without an active freeze**, a freeze starts with probability `p` (`freeze_prob`). The frozen agent is chosen uniformly at random from the 4 agents, independently each time, so it is not always the same agent.
+- The freeze covers the step on which it starts and lasts `k` steps in total (`freeze_duration`).
+- **If a freeze is already active, no new freeze can start**: at most one agent is frozen at any time. A new freeze may start on the very next step after one ends.
+- While frozen, the agent still receives its normal observation and its policy still outputs an action (which is recorded for learning), but the **applied action is replaced by zero control force** in `process_action`. Gravity and contact forces still act on the agent. The agent is never told it is frozen.
+- Long-run fraction of steps with a frozen agent: `k*p / (k*p + 1 - p)` (a renewal process: on average `(1-p)/p` free steps, then `k` frozen steps). Example: p=0.05, k=10 gives 0.34.
+- The freeze schedule uses its own random generator seeded per environment, so it does not depend on the policy or the observation mode. Two policies evaluated with the same seed face **identical initial states and identical freeze events** (common random numbers, which makes comparisons paired).
+
+## 4. Algorithm
+MAPPO (Yu et al., 2022), written from scratch in `src/freeze_marl/mappo.py` (see `DECISIONS.md` for why not BenchMARL):
+- **Full parameter sharing**: one actor network used by all 4 agents. Decentralised execution: each agent acts only on its own observation. **No communication**.
+- Centralised critic (training only): input is the concatenation of the 4 agents' local 16-dim observations. The critic input is the same in every experiment, so only the actor's input changes between conditions.
+- Policy: Gaussian over pre-tanh actions with a learned state-independent log-std, squashed by tanh (with the log-probability correction).
+- Hyperparameters follow BenchMARL's tuned VMAS configuration: gamma 0.9, GAE lambda 0.9, PPO clip 0.2, entropy coefficient 0, Adam lr 5e-5 (eps 1e-6), gradient-norm clip 5, 600 parallel envs, 45 epochs per batch, minibatches of 4096 env-steps, MLPs 256x256 with tanh, 10M frames per run. Advantages are normalised per batch.
+
+## 5. Conditions
+| ID | Actor observation | Trained with freezes? | Purpose |
+|---|---|---|---|
+| `baseline` | local (16) | no (p=0) | Phase 1 baseline; Phase 2 degradation |
+| `naive` | local (16) | yes, p=0.05, k=10 | Phase 2: does simply training with freezes help? |
+| `mean_freeze` | local + mean over other agents of (relative position, velocity) (20) | yes, p=0.05, k=10 | Phase 3 recovery, hand-made anonymous feature |
+| `set_freeze` | local + set of other agents' (relative position, velocity), shuffled every step, pooled by a DeepSets sum encoder (16 + 3x4) | yes, p=0.05, k=10 | Phase 3 recovery, learned anonymous feature |
+| `mean_clean`, `set_clean` | as above | no | Controls: does the extra information help even without freezes? |
+
+"Anonymous and non-ordered": the extra features contain no agent identities. The mean is symmetric in the other agents. For the set, rows are shuffled every step and the network sums a shared per-row embedding, so the output cannot depend on order (tested in `tests/test_mappo.py`).
+
+Training freeze level p=0.05, k=10 was chosen because it freezes an agent about a third of the time: clearly harmful, but not constant.
+
+## 6. Evaluation grid
+- p in {0, 0.01, 0.02, 0.05, 0.1, 0.2}; k in {5, 10, 20}.
+- For each trained policy and each (p, k): 1000 episodes in one vectorised batch, evaluation seed 2026 (the same for every policy, so the same initial states and freeze events).
+- Seeds: at least 3 training seeds per condition (0, 1, 2) for the proposal; 5 for the final report if time allows.
+- Aggregation: per seed, the mean over the 1000 episodes; across seeds, the mean of the seed means with a 95% t-interval (n = number of seeds). With 3 seeds these intervals are wide, and every proposal number is labelled preliminary.
+
+## 7. Pre-registered hypotheses
+- **H1 (degradation).** For the baseline policy, success rate and return decrease as p increases for every k, and decrease faster for larger k.
+- **H2 (naive training).** `naive` has a higher return than `baseline` at the training freeze level (p=0.05, k=10) and above, and a return within about 10% of `baseline` at p=0.
+- **H3 (anonymous information).** `mean_freeze` and/or `set_freeze` have a higher return than `naive` at p >= 0.05 (k = 10 and 20), while the controls `mean_clean`/`set_clean` show a smaller gain over `baseline` at p=0 than the freeze-trained versions show over `naive` under freezes. That is, the information helps specifically with freezes.
+
+Reading rule: a difference is called **clear** if the two 95% seed-level intervals do not overlap, **suggestive** if the means differ in the predicted direction but the intervals overlap, and **not supported** otherwise. Negative or null results are reported as they are.
+
+## 8. Threats to validity (tracked)
+- Few seeds; RL variance across seeds is large.
+- Hyperparameters were tuned by BenchMARL for unmodified balance, not for freezes; a condition could lose only because it needs different tuning.
+- The local observation already contains the line's angle and angular velocity, so agents can partly "see" a freeze through its effect on the line. The extra features may add little.
+- Absolute positions are in the local observation, so parameter-shared agents can still behave differently by position. That is allowed (it is the standard balance observation) but it is not pure anonymity.
+- GPU floating-point non-determinism: reruns with the same seed can differ slightly.
+
+## Amendments
+(none yet)

@@ -1,0 +1,11 @@
+# Phase 2: local observations, trained with freezes (p=0.05, k=10).
+name: naive
+env:
+  n_agents: 4
+  max_steps: 100
+  freeze_prob: 0.05
+  freeze_duration: 10
+  obs_mode: local
+train:
+  total_frames: 10000000
+  num_envs: 600

@@ -1,0 +1,11 @@
+# Phase 3: local + shuffled set of other agents, DeepSets sum encoder, trained with freezes.
+name: set_freeze
+env:
+  n_agents: 4
+  max_steps: 100
+  freeze_prob: 0.05
+  freeze_duration: 10
+  obs_mode: set_others
+train:
+  total_frames: 10000000
+  num_envs: 600
