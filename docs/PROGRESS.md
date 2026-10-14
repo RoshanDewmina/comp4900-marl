@@ -9,7 +9,16 @@ Newest session at the top. "Verified" means checked by running something, not ju
 - Launched `scripts/run_phase4.sh` at 12:42 (log `results/logs/phase4.log`); logged before launch.
 - [verified] Also added: `docs/study-guide.md` (concepts → code → self-check questions); evaluation now skips unfinished runs.
 
-### PAUSED 2026-10-14 ~14:36 at the student's request
+### Resumed 2026-10-14 16:52 → Phase 4 complete 19:46
+- [verified] All 13 conditions × 5 seeds trained and evaluated (68 runs incl. 3 pilots; `results/eval/grid.csv` has 1,224 rows). The pipeline stopped once at `run_all.sh: Permission denied`: the file had lost its executable bit when I rewrote it from Windows. Fixed on disk and in git (`git update-index --chmod=+x`).
+- Outcome (dated amendment in `EXPERIMENT_DESIGN.md`):
+  - Standard: H2 and H3 still not supported at 5 seeds.
+  - Headroom: freeze training clearly helps (`h_naive` above `h_baseline` in 18/18 cells, 12 clear).
+  - H5 not supported; H6 not supported (no reactive force increase). Freeze-trained agents are robust in advance.
+- Pre-registered **Phase 5 oracle diagnostic (H7)**: `h_oracle_freeze` sees the fraction of teammates frozen last step. Running via `scripts/run_phase5.sh` (log `results/logs/phase5.log`, about 1 h, attached session).
+- Drafted `docs/report.md` (final report; structure to adapt to the rubric; §6.4 pending H7).
+
+### PAUSED 2026-10-14 ~14:36 at the student's request (resolved, kept for the record)
 **Complete and committed (44 runs, all with `actor.pt` + `metadata.json`):** 21 standard-balance runs (7 conditions × seeds 0–2), 3 pilots (`pilot_e010`, `pilot_e030`, `pilot_cap`, seed 0), and 20 headroom runs (`h_baseline`, `h_naive`, `h_mean_freeze`, `h_set_freeze` × seeds 1–5).
 
 **Not done:**
