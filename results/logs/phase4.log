@@ -11,3 +11,22 @@ skip h_set_freeze
 2026-10-14T16:52:00-04:00 train h_mean_clean seeds 1 2 3 4 5
 2026-10-14T17:17:46-04:00 train h_set_clean seeds 1 2 3 4 5
 scripts/run_phase4.sh: line 15: scripts/run_all.sh: Permission denied
+2026-10-14T17:58:00-04:00 resumed after run_all.sh mode fix
+skip h_baseline
+skip h_naive
+skip h_mean_freeze
+skip h_set_freeze
+skip h_mean_clean
+skip h_set_clean
+2026-10-14T17:58:00-04:00 train baseline seeds 3 4
+2026-10-14T18:09:55-04:00 train naive seeds 3 4
+2026-10-14T18:22:03-04:00 train mean_freeze seeds 3 4
+2026-10-14T18:34:15-04:00 train set_freeze seeds 3 4
+2026-10-14T18:48:25-04:00 train mean_clean seeds 3 4
+2026-10-14T19:00:16-04:00 train set_clean seeds 3 4
+2026-10-14T19:14:43-04:00 train naive_masked seeds 3 4
+2026-10-14T19:27:07-04:00 evaluate
+wrote results/summary and docs/figures
+2026-10-14T19:45:08-04:00 done
+wrote results/summary and docs/figures
+2026-10-14T19:46:09-04:00 phase 4 done
