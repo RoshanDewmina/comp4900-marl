@@ -160,7 +160,8 @@ def write_markdown_table(summary: pd.DataFrame, conditions: list[str], path: Pat
         for _, r in data.iterrows():
             lines.append(
                 f"| {condition} | {r.freeze_prob:g} | {r.freeze_duration} | {r.return_mean:.2f} "
-                f"[{r.return_mean_ci_low:.2f}, {r.return_mean_ci_high:.2f}] | {r.fall_rate:.3f} | {r.frozen_fraction:.3f} | {r.n_seeds} |"
+                f"[{r.return_mean_ci_low:.2f}, {r.return_mean_ci_high:.2f}] | {r.fall_rate:.3f} "
+                f"[{r.fall_rate_ci_low:.3f}, {r.fall_rate_ci_high:.3f}] | {r.frozen_fraction:.3f} | {r.n_seeds} |"
             )
     path.write_text("\n".join(lines) + "\n")
 
@@ -175,6 +176,8 @@ def plot_learning_curves(curves: pd.DataFrame, path: Path):
         mean = data.groupby("iteration").agg(frames=("frames", "mean"), ret=("eval_return_mean", "mean"))
         ax.plot(mean.frames / 1e6, mean.ret, color=COLOR[condition], linewidth=2, label=CONDITION_LABEL[condition])
     style_axes(ax, "training frames (millions)", "evaluation return (deterministic)")
+    ax.set_title("Each run is evaluated under its OWN training freeze setting\n(no freezes for baseline/clean runs; p = 0.05, k = 10 otherwise), so levels are not comparable across groups",
+                 fontsize=8.5, color="#52514e", loc="left")
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(path, dpi=160)

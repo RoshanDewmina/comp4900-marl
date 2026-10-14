@@ -386,13 +386,8 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
     <div class="kicker">Preliminary result 3 · Q2</div>
     <span class="tag prelim">preliminary · 3 seeds</span>
     <h2 id="recoveryTitle">Does anonymous team information help?</h2>
-    <div class="row" style="flex:1; gap:50px;">
-      <div class="col" style="flex:0 0 1020px; display:flex; flex-direction:column;">
-        <div id="chartRecovery" style="flex:1; min-height:0;"></div>
-        <div class="legend" id="legendRecovery" style="margin-top:8px;"></div>
-      </div>
-      <div class="col"><table class="t" id="recoveryTable"></table><p class="note" id="recoveryNote" style="margin-top:18px;"></p></div>
-    </div>
+    <div id="chartRecovery" style="flex:1; min-height:0;"></div>
+    <p class="note" id="recoveryNote" style="margin-top:6px;"></p>
   </div>
 </section>
 
@@ -586,20 +581,48 @@ function drawDegrade() {
 }
 
 /* === SLIDE 11: recovery comparison === */
+/* Forest plot: one row per condition, one panel per (p, k) cell, dot = mean over seeds, whisker = 95% CI. */
 function drawRecovery() {
   const box = document.getElementById('chartRecovery'); box.innerHTML = '';
-  const conds = ['naive', 'mean_freeze', 'set_freeze'].filter(c => (DATA.grid || []).some(r => r.condition === c));
-  if (conds.length < 2) return pending(box, 'Recovery results appear here after the mean and set conditions are trained and evaluated.');
-  const k = 10;
-  const series = conds.map(c => ({ key: c, color: css('--s-' + c), points: DATA.grid.filter(r => r.condition === c && r.freeze_duration === k)
-    .sort((a, b) => a.freeze_prob - b.freeze_prob).map(r => ({ x: r.freeze_prob, y: r.return_mean, lo: r.return_mean_ci_low, hi: r.return_mean_ci_high })) }));
-  lineChart(box, { width: 1020, height: 600, series, xLabel: 'freeze probability p', yLabel: 'mean episode return', title: 'k = 10 steps (the training freeze length)', xTicks: [0, 0.05, 0.1, 0.15, 0.2] });
-  legend(document.getElementById('legendRecovery'), conds);
-  const all = ['baseline', 'naive', 'mean_freeze', 'set_freeze', 'mean_clean', 'set_clean'].filter(c => DATA.grid.some(r => r.condition === c));
-  const show = (c, p, kk) => { const r = cell(c, p, kk); return r ? `${fmt(r.return_mean)} <span class="note">[${fmt(r.return_mean_ci_low)}, ${fmt(r.return_mean_ci_high)}]</span>` : '–'; };
-  document.getElementById('recoveryTable').innerHTML = '<tr><th>Condition</th><th style="text-align:right">p = 0</th><th style="text-align:right">p = 0.05, k = 10</th><th style="text-align:right">p = 0.2, k = 20</th></tr>' +
-    all.map(c => `<tr><td><span class="swatch" style="background:${css('--s-' + c)}"></span>${c.replace('_', ' ')}</td><td class="n">${show(c, 0, 10)}</td><td class="n">${show(c, 0.05, 10)}</td><td class="n">${show(c, 0.2, 20)}</td></tr>`).join('');
-  document.getElementById('recoveryNote').textContent = 'Mean return with 95% interval over 3 training seeds; 1000 evaluation episodes per seed and cell.';
+  const order = ['baseline', 'naive', 'mean_freeze', 'set_freeze', 'mean_clean', 'set_clean', 'naive_masked'];
+  const conds = order.filter(c => (DATA.grid || []).some(r => r.condition === c));
+  if (!conds.some(c => c.endsWith('_freeze'))) return pending(box, 'Recovery results appear here after the mean and set conditions are trained and evaluated.');
+  const cells = [{ p: 0, k: 10, title: 'no freezes' }, { p: 0.05, k: 10, title: 'p = 0.05, k = 10 (training level)' }, { p: 0.2, k: 20, title: 'p = 0.2, k = 20 (harshest)' }];
+  const W = 1680, H = 640, labelW = 420, gap = 40, top = 70, bottom = 60;
+  const panelW = (W - labelW - gap * (cells.length - 1)) / cells.length;
+  const rowH = (H - top - bottom) / conds.length;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Return by condition in three freeze settings' });
+  conds.forEach((c, i) => {
+    const y = top + rowH * (i + 0.5);
+    if (c === 'mean_clean' || c === 'naive_masked') el('line', { x1: 0, x2: W, y1: top + rowH * i, y2: top + rowH * i, stroke: css('--rule'), 'stroke-dasharray': '6 6' }, svg);
+    el('rect', { x: 0, y: y - 4, width: 26, height: 8, rx: 4, fill: css('--s-' + c) }, svg);
+    text(svg, 38, y + 9, LABEL[c], { 'font-size': 23, fill: css('--ink') });
+  });
+  cells.forEach((cellSpec, j) => {
+    const x0 = labelW + j * (panelW + gap);
+    const rows = conds.map(c => cell(c, cellSpec.p, cellSpec.k)).filter(Boolean);
+    const lo = Math.min(...rows.map(r => r.return_mean_ci_low)), hi = Math.max(...rows.map(r => r.return_mean_ci_high));
+    const pad = Math.max((hi - lo) * 0.15, 0.5);
+    const X = v => x0 + (v - (lo - pad)) / ((hi + pad) - (lo - pad)) * panelW;
+    text(svg, x0, 34, cellSpec.title, { class: 'title', 'font-size': 24 });
+    niceTicks(lo - pad, hi + pad, 4).forEach(v => {
+      el('line', { x1: X(v), x2: X(v), y1: top, y2: H - bottom, class: 'gridline' }, svg);
+      text(svg, X(v), H - bottom + 30, v, { 'text-anchor': 'middle', 'font-size': 20 });
+    });
+    const base = cell('baseline', cellSpec.p, cellSpec.k);
+    if (base) el('line', { x1: X(base.return_mean), x2: X(base.return_mean), y1: top, y2: H - bottom, stroke: css('--s-baseline'), 'stroke-dasharray': '4 6', opacity: 0.7 }, svg);
+    conds.forEach((c, i) => {
+      const r = cell(c, cellSpec.p, cellSpec.k); if (!r) return;
+      const y = top + rowH * (i + 0.5);
+      el('line', { x1: X(r.return_mean_ci_low), x2: X(r.return_mean_ci_high), y1: y, y2: y, stroke: css('--s-' + c), 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+      const dot = el('circle', { cx: X(r.return_mean), cy: y, r: 9, fill: css('--s-' + c), stroke: css('--paper'), 'stroke-width': 2 }, svg);
+      el('title', {}, dot).textContent = `${LABEL[c]}: ${fmt(r.return_mean, 2)} (95% CI ${fmt(r.return_mean_ci_low, 2)} to ${fmt(r.return_mean_ci_high, 2)})`;
+      text(svg, X(r.return_mean_ci_high) + 10, y + 7, fmt(r.return_mean), { 'font-size': 19, fill: css('--ink-2') });
+    });
+  });
+  text(svg, labelW + (W - labelW) / 2, H - 6, 'mean episode return (dot = mean of 3 seeds, bar = 95% interval; dashed blue = baseline)', { 'text-anchor': 'middle', 'font-size': 21 });
+  box.appendChild(svg);
+  document.getElementById('recoveryNote').textContent = 'Rows below the dashed lines: controls trained without freezes, and the exploratory masked-loss variant. 1000 evaluation episodes per seed and cell; all policies face identical freeze events.';
 }
 
 /* === STATIC DIAGRAMS (drawn once, follow the theme through CSS classes) === */

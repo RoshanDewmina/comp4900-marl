@@ -12,6 +12,10 @@ Each entry: date, decision, why, who decided. Add new entries at the top. Do not
 - **Env on CPU, networks on GPU**: VMAS steps faster on the CPU at 600 envs (measured, `docs/ENVIRONMENT.md`).
 - **Recovery variants**: (a) mean over other agents of (relative position, velocity); (b) DeepSets sum-pooled set of the same features, rows shuffled each step. Both are anonymous and order-free. Controls are trained without freezes.
 - **Training freeze level p=0.05, k=10** (about 34% of steps have a frozen agent).
+- **Success rate kept but de-emphasised** (it is 0 for every policy, including VMAS's heuristic). Return stays primary, fall rate is the main secondary metric. Recorded as a dated amendment in the design.
+- **Exploratory condition `naive_masked` (H4)** added after `naive` underperformed: frozen agents are excluded from the PPO policy loss during training only. It uses the frozen flag as centralised-training information (like the critic), never as an observation. It is reported separately from the pre-registered results.
+- **Proposal PDF via headless Chrome** (`scripts/build_pdf.py`): no pandoc or LaTeX is installed, and installing a large toolchain just for this was not justified.
+- **Slides are built from a template** (`scripts/build_slides.py`) so every chart and table on a slide is drawn from `results/summary/*.json`.
 
 ## 2026-10-13
 - **Project D (freeze), solo, VMAS balance first.** Why: clear measurable question, uses a standard VMAS scenario with a known baseline, narrow scope for a solo student. Decided by the student after options were reviewed.
