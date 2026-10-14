@@ -7,7 +7,6 @@ Usage:
 
 import argparse
 import csv
-import json
 import time
 from pathlib import Path
 
@@ -15,6 +14,7 @@ import torch
 
 from freeze_marl.config import ExperimentConfig, load_config
 from freeze_marl.env import LOCAL_OBS_SIZE, make_env, obs_size, set_size
+from freeze_marl.jsonio import write_json
 from freeze_marl.mappo import MAPPO, SUMMARY_KEYS, collect_rollout, summarize_episodes
 from freeze_marl.networks import Actor, CentralCritic
 from freeze_marl.provenance import provenance, seed_everything
@@ -50,7 +50,7 @@ def train(config: ExperimentConfig, results_dir: Path) -> Path:
     critic = CentralCritic(config.env.n_agents * LOCAL_OBS_SIZE, cfg.hidden_sizes).to(device)
     algorithm = MAPPO(actor, critic, cfg, device)
 
-    (run_dir / "config.json").write_text(json.dumps(config.to_dict(), indent=2))
+    write_json(run_dir / "config.json", config.to_dict())
     train_log = (run_dir / "train_log.csv").open("w", newline="")
     writer = None
     frames, iteration, start = 0, 0, time.perf_counter()
@@ -93,7 +93,7 @@ def train(config: ExperimentConfig, results_dir: Path) -> Path:
         "iterations": iteration,
         "wall_seconds": round(time.perf_counter() - start, 1),
     }
-    (run_dir / "metadata.json").write_text(json.dumps(metadata, indent=2))
+    write_json(run_dir / "metadata.json", metadata)
     return run_dir
 
 

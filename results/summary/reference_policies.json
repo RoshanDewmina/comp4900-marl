@@ -1,0 +1,62 @@
+{
+  "episodes": 1000,
+  "eval_seed": 2026,
+  "results": {
+    "random_p0.0_k10": {
+      "return_mean": -5.8824849128723145,
+      "success_rate": 0.0,
+      "fall_rate": 0.35600000619888306,
+      "steps_to_goal": null,
+      "frozen_fraction": 0.0,
+      "return_std": 6.009391784667969,
+      "frozen_share_agent0": null,
+      "frozen_share_agent1": null,
+      "frozen_share_agent2": null,
+      "frozen_share_agent3": null
+    },
+    "random_p0.05_k10": {
+      "return_mean": -5.8339152336120605,
+      "success_rate": 0.0,
+      "fall_rate": 0.3499999940395355,
+      "steps_to_goal": null,
+      "frozen_fraction": 0.3268894851207733,
+      "return_std": 5.943661689758301,
+      "frozen_share_agent0": 0.2538698613643646,
+      "frozen_share_agent1": 0.24140411615371704,
+      "frozen_share_agent2": 0.25054794549942017,
+      "frozen_share_agent3": 0.25417807698249817
+    },
+    "vmas_heuristic_p0.0_k10": {
+      "return_mean": 11.700799942016602,
+      "success_rate": 0.0,
+      "fall_rate": 0.41499999165534973,
+      "steps_to_goal": null,
+      "frozen_fraction": 0.0,
+      "return_std": 19.191051483154297,
+      "frozen_share_agent0": null,
+      "frozen_share_agent1": null,
+      "frozen_share_agent2": null,
+      "frozen_share_agent3": null
+    },
+    "vmas_heuristic_p0.05_k10": {
+      "return_mean": 11.060583114624023,
+      "success_rate": 0.0,
+      "fall_rate": 0.35100001096725464,
+      "steps_to_goal": null,
+      "frozen_fraction": 0.3331798017024994,
+      "return_std": 16.265743255615234,
+      "frozen_share_agent0": 0.2515547275543213,
+      "frozen_share_agent1": 0.2443097084760666,
+      "frozen_share_agent2": 0.2485385537147522,
+      "frozen_share_agent3": 0.2555970251560211
+    }
+  },
+  "timestamp_utc": "2026-10-14T00:05:28+00:00",
+  "git_commit": "7654ca5-dirty",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "vmas": "1.5.2",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+}
