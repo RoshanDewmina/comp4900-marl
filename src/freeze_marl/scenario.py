@@ -17,7 +17,7 @@ import torch
 from vmas.simulator.core import Agent
 from vmas.scenarios.balance import Scenario as BalanceScenario
 
-OBS_MODES = ("local", "mean_others", "set_others")
+OBS_MODES = ("local", "mean_others", "set_others", "frozen_fraction")
 OTHER_AGENT_FEATURES = 4
 
 
@@ -110,6 +110,12 @@ class FreezeBalanceScenario(BalanceScenario):
         local_obs = super().observation(agent)
         if self.obs_mode == "local":
             return local_obs
+        if self.obs_mode == "frozen_fraction":
+            # Phase 5 oracle diagnostic: fraction of the OTHER agents frozen on the previous step.
+            # Anonymous and order-free; the agent is never told about its own freeze.
+            agent_index = self.world.agents.index(agent)
+            others_frozen = self.frozen_mask.sum(dim=1) - self.frozen_mask[:, agent_index].long()
+            return torch.cat([local_obs, (others_frozen / (self.n_agents - 1)).unsqueeze(-1)], dim=-1)
         others = self.other_agent_features(agent)
         if self.obs_mode == "mean_others":
             return torch.cat([local_obs, others.mean(dim=1)], dim=-1)

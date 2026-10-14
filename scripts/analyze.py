@@ -28,7 +28,7 @@ FIGURES = Path("docs/figures")
 # Two-sided 95% t quantiles by degrees of freedom (avoids a scipy dependency).
 T_975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262}
 
-CONDITION_ORDER = ["baseline", "naive", "mean_freeze", "set_freeze", "mean_clean", "set_clean", "naive_masked"]
+CONDITION_ORDER = ["baseline", "naive", "mean_freeze", "set_freeze", "mean_clean", "set_clean", "naive_masked", "oracle_freeze"]
 CONDITION_LABEL = {
     "baseline": "Baseline (no freezes in training)",
     "naive": "Naive (trained with freezes)",
@@ -37,10 +37,11 @@ CONDITION_LABEL = {
     "mean_clean": "Mean-of-others obs, no freezes in training",
     "set_clean": "Set-of-others obs, no freezes in training",
     "naive_masked": "Naive + frozen agents masked from policy loss (exploratory)",
+    "oracle_freeze": "Oracle: fraction of teammates frozen (diagnostic, not a solution)",
 }
 COLOR = {
     "baseline": "#2a78d6", "naive": "#eb6834", "mean_freeze": "#1baf7a",
-    "set_freeze": "#4a3aa7", "mean_clean": "#e87ba4", "set_clean": "#008300", "naive_masked": "#e34948",
+    "set_freeze": "#4a3aa7", "mean_clean": "#e87ba4", "set_clean": "#008300", "naive_masked": "#e34948", "oracle_freeze": "#eda100",
 }
 # Two settings share condition names; the headroom setting (energy cost 0.3) prefixes them with "h_".
 SETTINGS = {"standard": "", "headroom": "h_"}

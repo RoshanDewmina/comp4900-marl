@@ -44,5 +44,6 @@ def obs_size(env_config: EnvConfig) -> int:
         "local": 0,
         "mean_others": OTHER_AGENT_FEATURES,
         "set_others": OTHER_AGENT_FEATURES * (env_config.n_agents - 1),
+        "frozen_fraction": 1,
     }[env_config.obs_mode]
     return LOCAL_OBS_SIZE + extra

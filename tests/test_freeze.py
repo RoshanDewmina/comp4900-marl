@@ -150,3 +150,13 @@ def test_set_observation_rows_are_shuffled_but_same_multiset():
     sort_key = lambda x: x.sort(dim=1).values  # noqa: E731
     assert torch.allclose(sort_key(rows), sort_key(others))
     assert not torch.equal(rows, others)
+
+
+def test_frozen_fraction_oracle_counts_only_other_agents():
+    env = make_env(EnvConfig(obs_mode="frozen_fraction", freeze_prob=1.0, freeze_duration=50), 16, "cpu", seed=9)
+    env.reset()
+    obs, _, _, _ = env.step(constant_actions(env))
+    frozen = env.scenario.frozen_mask  # exactly one agent frozen per env
+    for i, agent_obs in enumerate(obs):
+        expected = torch.where(frozen[:, i], torch.tensor(0.0), torch.tensor(1 / 3))
+        assert torch.allclose(agent_obs[:, LOCAL_OBS_SIZE], expected)
