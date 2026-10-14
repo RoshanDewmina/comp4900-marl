@@ -1,0 +1,39 @@
+{
+  "name": "h_set_clean",
+  "env": {
+    "n_agents": 4,
+    "max_steps": 100,
+    "package_mass": 5.0,
+    "random_package_pos_on_line": true,
+    "freeze_prob": 0.0,
+    "freeze_duration": 10,
+    "obs_mode": "set_others",
+    "energy_cost": 0.3,
+    "payload_max_speed": null
+  },
+  "train": {
+    "seed": 3,
+    "total_frames": 10000000,
+    "num_envs": 600,
+    "env_device": "cpu",
+    "train_device": "cuda",
+    "gamma": 0.9,
+    "gae_lambda": 0.9,
+    "lr": 5e-05,
+    "adam_eps": 1e-06,
+    "clip_epsilon": 0.2,
+    "entropy_coef": 0.0,
+    "value_coef": 1.0,
+    "max_grad_norm": 5.0,
+    "epochs": 45,
+    "minibatch_size": 4096,
+    "hidden_sizes": [
+      256,
+      256
+    ],
+    "set_embed_size": 64,
+    "mask_frozen_in_policy_loss": false,
+    "eval_every_iters": 10,
+    "eval_episodes": 200
+  }
+}
