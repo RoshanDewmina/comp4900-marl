@@ -28,7 +28,7 @@ FIGURES = Path("docs/figures")
 # Two-sided 95% t quantiles by degrees of freedom (avoids a scipy dependency).
 T_975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262}
 
-CONDITION_ORDER = ["baseline", "naive", "mean_freeze", "set_freeze", "mean_clean", "set_clean"]
+CONDITION_ORDER = ["baseline", "naive", "mean_freeze", "set_freeze", "mean_clean", "set_clean", "naive_masked"]
 CONDITION_LABEL = {
     "baseline": "Baseline (no freezes in training)",
     "naive": "Naive (trained with freezes)",
@@ -36,10 +36,11 @@ CONDITION_LABEL = {
     "set_freeze": "Set-of-others obs (DeepSets), trained with freezes",
     "mean_clean": "Mean-of-others obs, no freezes in training",
     "set_clean": "Set-of-others obs, no freezes in training",
+    "naive_masked": "Naive + frozen agents masked from policy loss (exploratory)",
 }
 COLOR = {
     "baseline": "#2a78d6", "naive": "#eb6834", "mean_freeze": "#1baf7a",
-    "set_freeze": "#4a3aa7", "mean_clean": "#e87ba4", "set_clean": "#008300",
+    "set_freeze": "#4a3aa7", "mean_clean": "#e87ba4", "set_clean": "#008300", "naive_masked": "#e34948",
 }
 METRICS = ["return_mean", "success_rate", "fall_rate", "steps_to_goal", "frozen_fraction"]
 
@@ -211,7 +212,7 @@ def main():
         summary = summarize_grid(grid)
         summary.to_csv(SUMMARY / "grid_summary.csv", index=False)
         present = [c for c in CONDITION_ORDER if c in set(summary.condition)]
-        main_conditions = [c for c in present if not c.endswith("_clean")]
+        main_conditions = [c for c in present if not c.endswith("_clean") and c != "naive_masked"]
         plot_metric_vs_p(summary, main_conditions, "return_mean", "mean episode return", FIGURES / "return_vs_p.png")
         plot_metric_vs_p(summary, main_conditions, "success_rate", "success rate", FIGURES / "success_vs_p.png")
         plot_metric_vs_p(summary, main_conditions, "fall_rate", "fall rate", FIGURES / "fall_vs_p.png")

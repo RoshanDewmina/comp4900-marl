@@ -34,6 +34,7 @@ class TrainConfig:
     minibatch_size: int = 4096
     hidden_sizes: list[int] = field(default_factory=lambda: [256, 256])
     set_embed_size: int = 64
+    mask_frozen_in_policy_loss: bool = False
     eval_every_iters: int = 10
     eval_episodes: int = 200
 

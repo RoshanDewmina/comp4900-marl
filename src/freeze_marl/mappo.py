@@ -21,6 +21,7 @@ class Rollout:
     reward: torch.Tensor  # [T, E] shared team reward
     terminated: torch.Tensor  # [T, E] episode ended on this step
     alive: torch.Tensor  # [T, E] episode still running when this step was taken
+    frozen: torch.Tensor  # [T, E, N] agent was frozen on this step (used only by the optional masked loss)
     state: torch.Tensor  # [T + 1, E, N * LOCAL_OBS_SIZE] critic input, last row is for bootstrapping
     episode_stats: dict[str, torch.Tensor]
 
@@ -39,7 +40,7 @@ def collect_rollout(env, actor, max_steps: int, device: torch.device, determinis
     n_envs, n_agents = env.num_envs, env.n_agents
     obs = stack_agents(env.reset(), device)
 
-    obs_buf, pre_buf, logp_buf, reward_buf, term_buf, alive_buf, state_buf = [], [], [], [], [], [], []
+    obs_buf, pre_buf, logp_buf, reward_buf, term_buf, alive_buf, state_buf, frozen_buf = [], [], [], [], [], [], [], []
     alive = torch.ones(n_envs, dtype=torch.bool, device=device)
     episode_return = torch.zeros(n_envs, device=device)
     reached_goal = torch.zeros(n_envs, dtype=torch.bool, device=device)
@@ -64,6 +65,7 @@ def collect_rollout(env, actor, max_steps: int, device: torch.device, determinis
         reward_buf.append(reward)
         term_buf.append(terminated)
         alive_buf.append(alive.clone())
+        frozen_buf.append(frozen)
         state_buf.append(central_state(obs))
 
         episode_return += reward * alive
@@ -84,6 +86,7 @@ def collect_rollout(env, actor, max_steps: int, device: torch.device, determinis
         reward=torch.stack(reward_buf),
         terminated=torch.stack(term_buf),
         alive=torch.stack(alive_buf),
+        frozen=torch.stack(frozen_buf),
         state=torch.stack(state_buf),
         episode_stats={
             "return": episode_return,
@@ -138,6 +141,7 @@ class MAPPO:
         obs = rollout.obs[alive]  # [M, N, obs_size]
         pre_tanh = rollout.pre_tanh[alive]
         old_log_prob = rollout.log_prob[alive]
+        acted = ~rollout.frozen[alive]  # [M, N] the agent's chosen action was actually applied
         state = rollout.state[:-1][alive]
         advantages, returns = advantages[alive], returns[alive]
         advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
@@ -157,7 +161,13 @@ class MAPPO:
                 ratio = torch.exp(new_log_prob - old_log_prob[idx])
                 adv = advantages[idx].unsqueeze(-1)  # same team advantage for every agent
                 clipped = ratio.clamp(1 - cfg.clip_epsilon, 1 + cfg.clip_epsilon)
-                policy_loss = -torch.min(ratio * adv, clipped * adv).mean()
+                surrogate = torch.min(ratio * adv, clipped * adv)
+                if cfg.mask_frozen_in_policy_loss:
+                    # Exploratory (H4): frozen agents did not cause the outcome, so they get no policy gradient.
+                    weight = acted[idx].float()
+                    policy_loss = -(surrogate * weight).sum() / weight.sum().clamp(min=1)
+                else:
+                    policy_loss = -surrogate.mean()
                 entropy = self.actor.distribution(obs[idx]).entropy().sum(-1).mean()
                 actor_loss = policy_loss - cfg.entropy_coef * entropy
 

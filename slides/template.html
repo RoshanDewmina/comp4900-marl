@@ -29,6 +29,7 @@
   --s-set_freeze: #4a3aa7;
   --s-mean_clean: #e87ba4;
   --s-set_clean: #008300;
+  --s-naive_masked: #e34948;
   --grid: #e3d9c8;
   --k5: #86b6ef; --k10: #2a78d6; --k20: #104281;
   --stage-bg: #e9e1d2;
@@ -43,7 +44,7 @@
     --paper: #1c1a16; --paper-2: #262219; --ink: #f3ede2; --ink-2: #cfc6b6; --muted: #9a907f;
     --rule: #3d372d; --accent: #e88a5c; --accent-soft: #3a2a20; --good: #7fc28f;
     --s-baseline: #3987e5; --s-naive: #d95926; --s-mean_freeze: #199e70; --s-set_freeze: #9085e9;
-    --s-mean_clean: #d55181; --s-set_clean: #2f9e2f;
+    --s-mean_clean: #d55181; --s-set_clean: #2f9e2f; --s-naive_masked: #e66767;
     --grid: #322d25; --stage-bg: #0f0e0c; color-scheme: dark;
     --k5: #b7d3f6; --k10: #5598e7; --k20: #256abf;
   }
@@ -52,7 +53,7 @@
   --paper: #1c1a16; --paper-2: #262219; --ink: #f3ede2; --ink-2: #cfc6b6; --muted: #9a907f;
   --rule: #3d372d; --accent: #e88a5c; --accent-soft: #3a2a20; --good: #7fc28f;
   --s-baseline: #3987e5; --s-naive: #d95926; --s-mean_freeze: #199e70; --s-set_freeze: #9085e9;
-  --s-mean_clean: #d55181; --s-set_clean: #2f9e2f;
+  --s-mean_clean: #d55181; --s-set_clean: #2f9e2f; --s-naive_masked: #e66767;
   --grid: #322d25; --stage-bg: #0f0e0c; color-scheme: dark;
   --k5: #b7d3f6; --k10: #5598e7; --k20: #256abf;
 }
@@ -468,7 +469,8 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
 const DATA = JSON.parse(document.getElementById('slideData').textContent || 'null') || {};
 const LABEL = {
   baseline: 'baseline', naive: 'naive (trained with freezes)', mean_freeze: 'mean of others + freezes',
-  set_freeze: 'set of others (DeepSets) + freezes', mean_clean: 'mean of others, no freezes', set_clean: 'set of others, no freezes'
+  set_freeze: 'set of others (DeepSets) + freezes', mean_clean: 'mean of others, no freezes', set_clean: 'set of others, no freezes',
+  naive_masked: 'naive + frozen agents masked in policy loss (exploratory)'
 };
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const NS = 'http://www.w3.org/2000/svg';

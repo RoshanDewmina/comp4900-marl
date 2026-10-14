@@ -21,6 +21,7 @@ def make_rollout(reward, terminated):
     return Rollout(
         obs=torch.zeros(T, E, 1, 1), pre_tanh=torch.zeros(T, E, 1, 1), log_prob=torch.zeros(T, E, 1),
         reward=reward, terminated=terminated, alive=torch.ones(T, E, dtype=torch.bool),
+        frozen=torch.zeros(T, E, 1, dtype=torch.bool),
         state=torch.zeros(T + 1, E, 1), episode_stats={},
     )
 
@@ -69,3 +70,21 @@ def test_rollout_masks_steps_after_termination_and_update_runs():
     stats = MAPPO(actor, critic, config.train, torch.device("cpu")).update(rollout)
     assert stats["frames"] == int(alive.sum())
     assert all(torch.isfinite(torch.tensor(v)) for v in stats.values())
+
+
+def test_masked_policy_loss_ignores_frozen_agents():
+    """With every agent frozen on every step, the masked actor gets no gradient and stays unchanged."""
+    config = ExperimentConfig()
+    config.env = EnvConfig(freeze_prob=1.0, freeze_duration=100)
+    config.train.hidden_sizes = [16]
+    config.train.epochs = 1
+    config.train.minibatch_size = 64
+    config.train.mask_frozen_in_policy_loss = True
+    env = make_env(config.env, 8, "cpu", seed=0)
+    actor = build_actor(config)
+    critic = CentralCritic(config.env.n_agents * LOCAL_OBS_SIZE, [16])
+    rollout = collect_rollout(env, actor, max_steps=20, device=torch.device("cpu"))
+    rollout.frozen[:] = True
+    before = [p.clone() for p in actor.parameters()]
+    MAPPO(actor, critic, config.train, torch.device("cpu")).update(rollout)
+    assert all(torch.equal(a, b) for a, b in zip(before, actor.parameters()))
