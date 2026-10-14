@@ -1,0 +1,12 @@
+# Phase 4 pilot (docs/EXPERIMENT_DESIGN.md): standard baseline training plus energy_cost = 0.3.
+name: pilot_e030
+env:
+  n_agents: 4
+  max_steps: 100
+  freeze_prob: 0.0
+  freeze_duration: 10
+  obs_mode: local
+  energy_cost: 0.3
+train:
+  total_frames: 10000000
+  num_envs: 600

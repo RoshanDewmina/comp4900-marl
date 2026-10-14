@@ -42,7 +42,7 @@ COLOR = {
     "baseline": "#2a78d6", "naive": "#eb6834", "mean_freeze": "#1baf7a",
     "set_freeze": "#4a3aa7", "mean_clean": "#e87ba4", "set_clean": "#008300", "naive_masked": "#e34948",
 }
-METRICS = ["return_mean", "success_rate", "fall_rate", "steps_to_goal", "frozen_fraction"]
+METRICS = ["return_mean", "progress_mean", "success_rate", "fall_rate", "steps_to_goal", "frozen_fraction"]
 
 
 def mean_ci(values: pd.Series) -> tuple[float, float, float, int]:

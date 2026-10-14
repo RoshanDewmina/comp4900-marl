@@ -13,6 +13,8 @@ class EnvConfig:
     freeze_prob: float = 0.0
     freeze_duration: int = 10
     obs_mode: str = "local"
+    energy_cost: float = 0.0
+    payload_max_speed: float | None = None
 
 
 @dataclass

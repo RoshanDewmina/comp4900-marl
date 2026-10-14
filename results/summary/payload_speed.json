@@ -1,0 +1,11 @@
+{
+  "runs": [
+    "baseline-seed0",
+    "baseline-seed1",
+    "baseline-seed2"
+  ],
+  "median_speed_4_agents": 0.06972712278366089,
+  "median_speed_3_agents": 0.05410178378224373,
+  "speed_cap_candidate": 0.048808985948562617,
+  "cap_reachable_by_3_agents": true
+}

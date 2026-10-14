@@ -43,6 +43,7 @@ def collect_rollout(env, actor, max_steps: int, device: torch.device, determinis
     obs_buf, pre_buf, logp_buf, reward_buf, term_buf, alive_buf, state_buf, frozen_buf = [], [], [], [], [], [], [], []
     alive = torch.ones(n_envs, dtype=torch.bool, device=device)
     episode_return = torch.zeros(n_envs, device=device)
+    episode_progress = torch.zeros(n_envs, device=device)
     reached_goal = torch.zeros(n_envs, dtype=torch.bool, device=device)
     fell = torch.zeros(n_envs, dtype=torch.bool, device=device)
     episode_length = torch.full((n_envs,), max_steps, dtype=torch.long, device=device)
@@ -69,6 +70,7 @@ def collect_rollout(env, actor, max_steps: int, device: torch.device, determinis
         state_buf.append(central_state(obs))
 
         episode_return += reward * alive
+        episode_progress += infos[0]["pos_rew"].to(device) * alive
         reached_goal |= infos[0]["reached_goal"].to(device) & alive
         fell |= infos[0]["fell"].to(device) & alive
         frozen_steps += frozen.any(dim=1).float() * alive
@@ -90,6 +92,7 @@ def collect_rollout(env, actor, max_steps: int, device: torch.device, determinis
         state=torch.stack(state_buf),
         episode_stats={
             "return": episode_return,
+            "progress": episode_progress,
             "reached_goal": reached_goal,
             "fell": fell,
             "length": episode_length.float(),
@@ -99,13 +102,14 @@ def collect_rollout(env, actor, max_steps: int, device: torch.device, determinis
     )
 
 
-SUMMARY_KEYS = ("return_mean", "success_rate", "fall_rate", "steps_to_goal", "frozen_fraction")
+SUMMARY_KEYS = ("return_mean", "progress_mean", "success_rate", "fall_rate", "steps_to_goal", "frozen_fraction")
 
 
 def summarize_episodes(stats: dict[str, torch.Tensor]) -> dict[str, float]:
     success = stats["reached_goal"]
     return {
         "return_mean": stats["return"].mean().item(),
+        "progress_mean": stats["progress"].mean().item(),
         "success_rate": success.float().mean().item(),
         "fall_rate": stats["fell"].float().mean().item(),
         "steps_to_goal": stats["length"][success].mean().item() if success.any() else float("nan"),

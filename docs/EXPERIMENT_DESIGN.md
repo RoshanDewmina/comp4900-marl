@@ -65,6 +65,25 @@ Reading rule: a difference is called **clear** if the two 95% seed-level interva
 - The local observation already contains the line's angle and angular velocity, so agents can partly "see" a freeze through its effect on the line. The extra features may add little.
 - Absolute positions are in the local observation, so parameter-shared agents can still behave differently by position. That is allowed (it is the standard balance observation) but it is not pure anonymity.
 - GPU floating-point non-determinism: reruns with the same seed can differ slightly.
+- (Found 2026-10-14) VMAS keeps one global random state shared by all environment instances, so initial states depend on the order in which envs are created and reset. Evaluation is unaffected: each grid cell builds a fresh env with seed 2026 and resets it immediately, so every policy gets the same starts. In training, the training and evaluation envs draw from one shared stream in a fixed order, which is reproducible but not two independent streams.
+
+## Phase 4 (final project): a setting where compensation is possible — written 2026-10-14, before any Phase 4 run
+
+**Why.** In standard balance, agents push at the force limit ~97–98% of the time even without freezes, so a freeze cannot be compensated whatever the agents know. Q2 can only be tested fairly in a setting with force headroom.
+
+**Candidates (pilot).** Both are new scenario options; the standard task is unchanged when they are off.
+- `energy_cost` c: the shared team reward gets an extra term `-c * mean_over_agents(|a|^2)`, where `a` is the applied action in [-1, 1] units (zero for a frozen agent). Force now has a price, so the best policy should stop saturating, and pushing harder to cover for a frozen teammate becomes possible at a cost. Pilot values: c = 0.1 and c = 0.3.
+- `payload_max_speed` v: VMAS `max_speed` on the beam and the package. Pilot value: 70% of the median package speed of the standard baseline (measured before the pilot). My concern, written down in advance: if three agents can already reach the cap, a freeze costs nothing and the comparison is empty. The pilot checks this.
+
+**Pilot protocol.** For each candidate, train `baseline` (no freezes, local observations), 1 seed, 10M frames. Then measure: (i) the saturation fraction with nobody frozen (`diagnose_saturation.py`); (ii) the drop in **progress** (sum of the shaping reward = 100 × reduction in package-goal distance, so it is comparable across settings) from p=0 to p=0.05, k=10; (iii) progress at p=0.
+
+**Selection rule (fixed now).** Choose the candidate with the lowest saturation fraction among those with saturation < 0.5, a progress drop ≥ 5% at p=0.05, k=10, and progress at p=0 ≥ 50% of the standard baseline's. If none qualifies, report that and fall back to the candidate closest to meeting the rule, labelled as such.
+
+**Main Phase 4 comparison (in the chosen setting).** Conditions `baseline`, `naive`, `mean_freeze`, `set_freeze`, `mean_clean`, `set_clean`, 5 seeds each. Same evaluation grid. Primary metric: return of that setting; secondary: progress, fall rate, saturation.
+- **H5.** In the headroom setting, `mean_freeze` and/or `set_freeze` beat `naive` at p ≥ 0.05 (k = 10, 20) by the same reading rule as H1–H3.
+- **H6.** In the headroom setting, freeze-trained policies raise unfrozen agents' force when a teammate is frozen (saturation diagnostic: mean |a| for unfrozen agents, teammate frozen vs nobody frozen), and more than `baseline` does.
+
+**Standard balance, extended.** Seeds 3 and 4 are added to all 7 existing conditions, so the standard-balance results use 5 seeds. Same grid and rule.
 
 ## Amendments
 - **2026-10-13, after the first baseline iterations (before any freeze evaluation).** Success rate is 0 for every policy measured so far: random actions, VMAS's built-in balance heuristic, and the baseline during training. A teleport test confirmed that goal detection works. The reason is the task: on the evaluation seed the package starts 1.54 units from the goal on average (min 0.90, max 2.46) and must overlap a 0.1-unit circle within 100 steps. So **success rate is reported but expected to be uninformative**. Mean return stays the primary metric (unchanged), and **fall rate** is the main secondary metric. Scale for returns on the evaluation seed (`results/summary/reference_policies.json`): random actions -5.78 (seeded; an earlier unseeded run gave -5.96), VMAS heuristic 11.70, upper bound about 100 x (1.54 - 0.10) = 144 if the package reached the goal in every episode. Hypotheses H1-H3 are unchanged.

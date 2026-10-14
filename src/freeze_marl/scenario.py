@@ -7,6 +7,10 @@ Freeze event model (see docs/EXPERIMENT_DESIGN.md):
   * While a freeze is active no new freeze can start, so at most one agent is frozen at a time.
   * A frozen agent still observes and still chooses an action, but its applied control `u`
     is replaced by zero (no control force). Gravity and contacts still act on it.
+
+Optional "headroom" variants (Phase 4; both off by default, leaving standard balance unchanged):
+  * `energy_cost` c adds -c * mean_over_agents(|a|^2) to the shared reward, a = applied action in [-1, 1].
+  * `payload_max_speed` caps the speed of the beam and the package.
 """
 
 import torch
@@ -23,11 +27,19 @@ class FreezeBalanceScenario(BalanceScenario):
         self.freeze_duration = int(kwargs.pop("freeze_duration", 1))
         self.obs_mode = kwargs.pop("obs_mode", "local")
         freeze_seed = int(kwargs.pop("freeze_seed", 0))
+        self.energy_cost = float(kwargs.pop("energy_cost", 0.0))
+        payload_max_speed = kwargs.pop("payload_max_speed", None)
         assert 0.0 <= self.freeze_prob <= 1.0
         assert self.freeze_duration >= 1
         assert self.obs_mode in OBS_MODES, f"obs_mode must be one of {OBS_MODES}"
 
         world = super().make_world(batch_dim, device, **kwargs)
+        if payload_max_speed is not None:
+            # VMAS only takes max_speed in the entity constructor, and balance builds these
+            # entities itself, so set the stored value directly.
+            self.package._max_speed = float(payload_max_speed)
+            self.line._max_speed = float(payload_max_speed)
+        self.energy_rew = torch.zeros(batch_dim, device=device)
 
         # Separate generators: the freeze schedule depends only on freeze_seed, never on the
         # policy or the observation mode, so different policies face identical freeze events.
@@ -75,6 +87,17 @@ class FreezeBalanceScenario(BalanceScenario):
     def post_step(self):
         self.freeze_steps_left = (self.freeze_steps_left - 1).clamp(min=0)
 
+    def reward(self, agent: Agent):
+        task_reward = super().reward(agent)
+        if self.energy_cost == 0.0:
+            return task_reward
+        if agent == self.world.agents[0]:
+            effort = torch.stack(
+                [(a.action.u / a.action.u_multiplier_tensor).pow(2).sum(dim=-1) for a in self.world.agents], dim=1
+            )
+            self.energy_rew = -self.energy_cost * effort.mean(dim=1)
+        return task_reward + self.energy_rew
+
     def other_agent_features(self, agent: Agent) -> torch.Tensor:
         """Per-other-agent features (relative position, velocity): shape [batch, n_agents - 1, 4]."""
         others = [other for other in self.world.agents if other is not agent]
@@ -103,6 +126,7 @@ class FreezeBalanceScenario(BalanceScenario):
         reached_goal = self.world.is_overlapping(self.package, self.package.goal)
         return {
             "pos_rew": self.pos_rew,
+            "energy_rew": self.energy_rew,
             "ground_rew": self.ground_rew,
             "fell": self.on_the_ground.clone(),
             "reached_goal": reached_goal & ~self.on_the_ground,

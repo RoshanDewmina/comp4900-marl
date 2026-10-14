@@ -24,6 +24,8 @@ def make_env(env_config: EnvConfig, num_envs: int, device: str, seed: int, freez
         freeze_prob=env_config.freeze_prob,
         freeze_duration=env_config.freeze_duration,
         obs_mode=env_config.obs_mode,
+        energy_cost=env_config.energy_cost,
+        payload_max_speed=env_config.payload_max_speed,
         freeze_seed=seed if freeze_seed is None else freeze_seed,
     )
 
