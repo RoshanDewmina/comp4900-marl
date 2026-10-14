@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-10-14T17:07:21+00:00",
+  "git_commit": "04687a3",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "vmas": "1.5.2",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "run_id": "h_naive-seed5",
+  "frames": 10002884,
+  "iterations": 168,
+  "wall_seconds": 1486.0
+}

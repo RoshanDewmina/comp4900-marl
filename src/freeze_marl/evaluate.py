@@ -67,6 +67,9 @@ def main():
     out_path.parent.mkdir(parents=True, exist_ok=True)
     rows = []
     for run_dir in map(Path, sorted(args.runs)):
+        if not (run_dir / "actor.pt").exists():
+            print(f"skipping {run_dir.name}: no actor.pt (run unfinished)", flush=True)
+            continue
         actor, config = load_policy(run_dir, device)
         for freeze_prob, freeze_duration in itertools.product(FREEZE_PROBS, FREEZE_DURATIONS):
             summary = evaluate_cell(actor, config.env, freeze_prob, freeze_duration, device, args.episodes, args.seed)
@@ -89,7 +92,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     write_json(out_path.with_suffix(".meta.json"), {
-        "runs": [Path(r).name for r in sorted(args.runs)],
+        "runs": sorted({row["run_id"] for row in rows}),
         "freeze_probs": FREEZE_PROBS, "freeze_durations": FREEZE_DURATIONS,
         "episodes": args.episodes, "eval_seed": args.seed,
     } | provenance())

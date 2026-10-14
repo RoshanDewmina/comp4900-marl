@@ -1,0 +1,5 @@
+2026-10-14T12:42:12-04:00 train h_baseline seeds 1 2 3 4 5
+2026-10-14T13:07:20-04:00 train h_naive seeds 1 2 3 4 5
+2026-10-14T13:32:42-04:00 train h_mean_freeze seeds 1 2 3 4 5
+2026-10-14T13:58:19-04:00 train h_set_freeze seeds 1 2 3 4 5
+2026-10-14T14:29:38-04:00 train h_mean_clean seeds 1 2 3 4 5

@@ -6,7 +6,28 @@ Newest session at the top. "Verified" means checked by running something, not ju
 - Pre-registered the Phase 4 plan (pilot protocol, selection rule, H5, H6) in `docs/EXPERIMENT_DESIGN.md` before any run.
 - [verified] Headroom options (`energy_cost`, `payload_max_speed`) and a `progress` metric. 21 tests pass, including one showing that with the options off the scenario matches standard VMAS balance exactly.
 - [verified] Pilot (1 seed each). The rule chose energy cost 0.3 (saturation 0.23, freeze cost 13.7%). The speed cap failed, as predicted (`results/summary/pilot_selection.json`).
-- **Running (logged before launch, over 2 h):** `scripts/run_phase4.sh`, log `results/logs/phase4.log`. Trains 6 headroom conditions × seeds 1–5 (30 runs) and the 7 standard conditions × seeds 3–4 (14 runs), then evaluates all runs, runs the saturation diagnostic and the analysis. Estimated 5 h. Runs inside an attached WSL session; keep-awake requested.
+- Launched `scripts/run_phase4.sh` at 12:42 (log `results/logs/phase4.log`); logged before launch.
+- [verified] Also added: `docs/study-guide.md` (concepts → code → self-check questions); evaluation now skips unfinished runs.
+
+### PAUSED 2026-10-14 ~14:36 at the student's request
+**Complete and committed (44 runs, all with `actor.pt` + `metadata.json`):** 21 standard-balance runs (7 conditions × seeds 0–2), 3 pilots (`pilot_e010`, `pilot_e030`, `pilot_cap`, seed 0), and 20 headroom runs (`h_baseline`, `h_naive`, `h_mean_freeze`, `h_set_freeze` × seeds 1–5).
+
+**Not done:**
+- `h_mean_clean` (was 2.3M of 10M frames when paused; stopping the pipeline controller also ended these trainings; the partial run folders are left on disk, not committed, and will be overwritten).
+- `h_set_clean` (not started).
+- Standard-balance seeds 3–4 for all 7 conditions (not started).
+- Full evaluation grid with the new `progress` metric, saturation diagnostic on all runs, analysis, and updating the proposal/slides/report with Phase 4 results.
+
+**Informal early look (NOT final; no intervals; from evaluations written to the gitignored `outputs/early/`; the final grid regenerates these):** In the headroom setting, freezes hurt more than in standard balance. `h_baseline` return goes from 20.71 (p=0) to 16.75 (p=0.05, k=10) to 10.45 (p=0.2, k=20), and fall rate rises from 0.01 to 0.21. Unlike standard balance, freeze training *helps* here: `h_naive` 18.10 vs 16.75 at p=0.05, k=10, with fall rate 0.01 vs 0.09. `h_mean_freeze` is about equal to `h_naive` (18.24). `h_set_freeze` has not been looked at yet. Interpretation pending the full analysis.
+
+**To resume** (in a WSL terminal that stays open, e.g. inside `tmux`):
+```bash
+cd ~/dev/comp4900-marl
+scripts/run_phase4.sh 2>&1 | tee -a results/logs/phase4.log
+```
+It skips everything already trained, trains `h_mean_clean` and `h_set_clean` (seeds 1–5) and standard seeds 3–4, then evaluates every run, runs the saturation diagnostic and the analysis. About 3.5 h. Then: update the proposal/slides with the Phase 4 results (pre-registered H5/H6 verdicts from `results/summary/comparisons_count.csv` and `saturation_summary.csv`) and draft the final report once the rubric is known.
+
+**Lesson recorded:** killing the top-level shell of a `wsl.exe` session also ends its child trainings (hangup). To pause cleanly, wait for a condition to finish, or start long runs inside `tmux`, which survives that.
 
 ## 2026-10-13 → 2026-10-14 (session 1, Claude Code)
 
