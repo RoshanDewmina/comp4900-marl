@@ -42,6 +42,16 @@ COLOR = {
     "baseline": "#2a78d6", "naive": "#eb6834", "mean_freeze": "#1baf7a",
     "set_freeze": "#4a3aa7", "mean_clean": "#e87ba4", "set_clean": "#008300", "naive_masked": "#e34948",
 }
+# Two settings share condition names; the headroom setting (energy cost 0.3) prefixes them with "h_".
+SETTINGS = {"standard": "", "headroom": "h_"}
+
+
+def base_name(condition: str) -> str:
+    return condition.removeprefix("h_")
+
+
+def setting_conditions(present: set[str], prefix: str) -> list[str]:
+    return [prefix + c for c in CONDITION_ORDER if prefix + c in present]
 METRICS = ["return_mean", "progress_mean", "success_rate", "fall_rate", "steps_to_goal", "frozen_fraction"]
 
 
@@ -103,9 +113,9 @@ def plot_metric_vs_p(summary: pd.DataFrame, conditions: list[str], metric: str, 
             if data.empty:
                 continue
             ax.plot(data.freeze_prob, data[metric], marker="o", markersize=4, linewidth=2,
-                    color=COLOR[condition], label=CONDITION_LABEL[condition])
+                    color=COLOR[base_name(condition)], label=CONDITION_LABEL[base_name(condition)])
             ax.fill_between(data.freeze_prob, data[f"{metric}_ci_low"], data[f"{metric}_ci_high"],
-                            color=COLOR[condition], alpha=0.15, linewidth=0)
+                            color=COLOR[base_name(condition)], alpha=0.15, linewidth=0)
         ax.set_title(f"freeze duration k = {k}", color="#0b0b0b", fontsize=11)
         style_axes(ax, "freeze probability p (per step)", ylabel if k == durations[0] else "")
     handles, labels = axes[0].get_legend_handles_labels()
@@ -129,7 +139,8 @@ def plot_condition_by_k(summary: pd.DataFrame, condition: str, path: Path):
         right.plot(group.frozen_fraction, group.return_mean, marker="o", markersize=5, linewidth=0, color=K_COLOR[k], label=f"k = {k}")
     style_axes(left, "freeze probability p (per step)", "mean episode return")
     style_axes(right, "realised fraction of steps with a frozen agent", "")
-    left.set_title(f"{CONDITION_LABEL[condition]}", color="#0b0b0b", fontsize=11, loc="left")
+    title = CONDITION_LABEL[base_name(condition)] + (" [headroom: energy cost 0.3]" if condition.startswith("h_") else "")
+    left.set_title(title, color="#0b0b0b", fontsize=10, loc="left")
     right.set_title("same cells vs. frozen fraction (exploratory)", color="#0b0b0b", fontsize=11, loc="left")
     left.legend(frameon=False)
     fig.tight_layout()
@@ -166,29 +177,52 @@ def write_markdown_table(summary: pd.DataFrame, conditions: list[str], path: Pat
         "",
         "Mean over training seeds of each seed's 1000-episode mean; [95% t-interval over seeds].",
         "",
-        "| condition | p | k | return | fall rate | frozen fraction | seeds |",
-        "|---|---|---|---|---|---|---|",
+        "| condition | p | k | return | progress | fall rate | frozen fraction | seeds |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for condition in conditions:
         data = summary[summary.condition == condition].sort_values(["freeze_duration", "freeze_prob"])
         for _, r in data.iterrows():
             lines.append(
                 f"| {condition} | {r.freeze_prob:g} | {r.freeze_duration} | {r.return_mean:.2f} "
-                f"[{r.return_mean_ci_low:.2f}, {r.return_mean_ci_high:.2f}] | {r.fall_rate:.3f} "
+                f"[{r.return_mean_ci_low:.2f}, {r.return_mean_ci_high:.2f}] | {r.progress_mean:.2f} "
+                f"[{r.progress_mean_ci_low:.2f}, {r.progress_mean_ci_high:.2f}] | {r.fall_rate:.3f} "
                 f"[{r.fall_rate_ci_low:.3f}, {r.fall_rate_ci_high:.3f}] | {r.frozen_fraction:.3f} | {r.n_seeds} |"
             )
     path.write_text("\n".join(lines) + "\n")
 
 
-def plot_learning_curves(curves: pd.DataFrame, path: Path):
+def summarize_saturation(runs: list[dict]) -> pd.DataFrame:
+    """Per condition: saturation with nobody frozen, and how much unfrozen agents raise their force
+    when a teammate is frozen (H6), as mean [95% CI] over seeds."""
+    rows = []
+    for r in runs:
+        calm, frozen = r["unfrozen_agents_when_nobody_frozen"], r["unfrozen_agents_when_a_teammate_is_frozen"]
+        rows.append({"condition": r["run_id"].rsplit("-seed", 1)[0], "saturation": calm["fraction_y_saturated"],
+                     "force_calm": calm["mean_force_norm"], "force_teammate_frozen": frozen["mean_force_norm"],
+                     "force_increase": frozen["mean_force_norm"] - calm["mean_force_norm"]})
+    per_run = pd.DataFrame(rows)
+    out = []
+    for condition, group in per_run.groupby("condition"):
+        row = {"condition": condition}
+        for metric in ("saturation", "force_calm", "force_teammate_frozen", "force_increase"):
+            mean, low, high, n = mean_ci(group[metric])
+            row |= {metric: mean, f"{metric}_ci_low": low, f"{metric}_ci_high": high}
+        row["n_seeds"] = n
+        out.append(row)
+    return pd.DataFrame(out)
+
+
+def plot_learning_curves(curves: pd.DataFrame, prefix: str, path: Path):
     evals = curves.dropna(subset=["eval_return_mean"])
     fig, ax = plt.subplots(figsize=(6.4, 3.8))
-    for condition in [c for c in CONDITION_ORDER if c in set(evals.condition)]:
+    for condition in setting_conditions(set(evals.condition), prefix):
         data = evals[evals.condition == condition]
+        color = COLOR[base_name(condition)]
         for _, run in data.groupby("run_id"):
-            ax.plot(run.frames / 1e6, run.eval_return_mean, color=COLOR[condition], linewidth=1, alpha=0.35)
+            ax.plot(run.frames / 1e6, run.eval_return_mean, color=color, linewidth=1, alpha=0.35)
         mean = data.groupby("iteration").agg(frames=("frames", "mean"), ret=("eval_return_mean", "mean"))
-        ax.plot(mean.frames / 1e6, mean.ret, color=COLOR[condition], linewidth=2, label=CONDITION_LABEL[condition])
+        ax.plot(mean.frames / 1e6, mean.ret, color=color, linewidth=2, label=CONDITION_LABEL[base_name(condition)])
     style_axes(ax, "training frames (millions)", "evaluation return (deterministic)")
     ax.set_title("Each run is evaluated under its OWN training freeze setting\n(no freezes for baseline/clean runs; p = 0.05, k = 10 otherwise), so levels are not comparable across groups",
                  fontsize=8.5, color="#52514e", loc="left")
@@ -206,7 +240,9 @@ def main():
     curves = load_learning_curves()
     if not curves.empty:
         curves.to_csv(SUMMARY / "learning_curves.csv", index=False)
-        plot_learning_curves(curves, FIGURES / "learning_curves.png")
+        plot_learning_curves(curves, "", FIGURES / "learning_curves.png")
+        if any(c.startswith("h_") for c in curves.condition.unique()):
+            plot_learning_curves(curves, "h_", FIGURES / "headroom_learning_curves.png")
         final = curves.sort_values("iteration").groupby("run_id").tail(1)
         costs = []
         for run_id in sorted(final.run_id):
@@ -228,23 +264,32 @@ def main():
         grid = pd.read_csv(grid_path)
         summary = summarize_grid(grid)
         summary.to_csv(SUMMARY / "grid_summary.csv", index=False)
-        present = [c for c in CONDITION_ORDER if c in set(summary.condition)]
-        main_conditions = [c for c in present if not c.endswith("_clean") and c != "naive_masked"]
-        plot_metric_vs_p(summary, main_conditions, "return_mean", "mean episode return", FIGURES / "return_vs_p.png")
-        plot_metric_vs_p(summary, main_conditions, "success_rate", "success rate", FIGURES / "success_vs_p.png")
-        plot_metric_vs_p(summary, main_conditions, "fall_rate", "fall rate", FIGURES / "fall_vs_p.png")
-        controls = [c for c in present if c in ("baseline", "mean_clean", "set_clean")]
-        if len(controls) > 1:
-            plot_metric_vs_p(summary, controls, "return_mean", "mean episode return", FIGURES / "controls_return_vs_p.png")
-        for condition in present:
-            plot_condition_by_k(summary, condition, FIGURES / f"{condition}_by_k.png")
+        all_present = set(summary.condition)
+        ordered, comparisons = [], []
+        for setting, prefix in SETTINGS.items():
+            present = setting_conditions(all_present, prefix)
+            if not present:
+                continue
+            ordered += present
+            name = "" if setting == "standard" else "headroom_"
+            main_conditions = [c for c in present if not c.endswith("_clean") and base_name(c) != "naive_masked"]
+            plot_metric_vs_p(summary, main_conditions, "return_mean", "mean episode return", FIGURES / f"{name}return_vs_p.png")
+            plot_metric_vs_p(summary, main_conditions, "progress_mean", "progress (100 x distance gained)", FIGURES / f"{name}progress_vs_p.png")
+            plot_metric_vs_p(summary, main_conditions, "fall_rate", "fall rate", FIGURES / f"{name}fall_vs_p.png")
+            controls = [c for c in present if base_name(c) in ("baseline", "mean_clean", "set_clean")]
+            if len(controls) > 1:
+                plot_metric_vs_p(summary, controls, "return_mean", "mean episode return", FIGURES / f"{name}controls_return_vs_p.png")
+            for condition in present:
+                plot_condition_by_k(summary, condition, FIGURES / f"{condition}_by_k.png")
+            subset = summary[summary.condition.isin(present)]
+            comparisons += [compare_conditions(subset, prefix + ref) for ref in ("baseline", "naive") if prefix + ref in present]
         slide_data["frozen_fraction_fit"] = {
             condition: fit_line(group.frozen_fraction, group.return_mean)
             for condition, group in summary.groupby("condition")
         }
         write_json(SUMMARY / "frozen_fraction_fit.json", slide_data["frozen_fraction_fit"])
-        write_markdown_table(summary, present, SUMMARY / "grid_table.md")
-        comparisons = pd.concat([compare_conditions(summary, ref) for ref in ("baseline", "naive") if ref in present])
+        write_markdown_table(summary, ordered, SUMMARY / "grid_table.md")
+        comparisons = pd.concat(comparisons)
         comparisons.to_csv(SUMMARY / "comparisons.csv", index=False)
         counts = comparisons.groupby(["reference", "condition", "verdict"]).size().unstack(fill_value=0)
         counts.to_csv(SUMMARY / "comparisons_count.csv")
@@ -254,6 +299,9 @@ def main():
     saturation_path = SUMMARY / "saturation.json"
     if saturation_path.exists():
         slide_data["saturation"] = json.loads(saturation_path.read_text())
+        saturation_summary = summarize_saturation(slide_data["saturation"]["runs"])
+        saturation_summary.to_csv(SUMMARY / "saturation_summary.csv", index=False)
+        slide_data["saturation_summary"] = saturation_summary.round(4).to_dict(orient="records")
     write_json(SUMMARY / "slide_data.json", slide_data, indent=1)
     print(f"wrote {SUMMARY} and {FIGURES}")
 
