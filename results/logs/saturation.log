@@ -1,0 +1,22 @@
+baseline-seed0: y-saturated 0.978 -> 0.984, mean y 0.989 -> 0.990, |a| 1.250 -> 1.233
+baseline-seed1: y-saturated 0.973 -> 0.980, mean y 0.987 -> 0.989, |a| 1.240 -> 1.225
+baseline-seed2: y-saturated 0.978 -> 0.983, mean y 0.988 -> 0.990, |a| 1.240 -> 1.223
+mean_clean-seed0: y-saturated 0.983 -> 0.988, mean y 0.992 -> 0.993, |a| 1.261 -> 1.245
+mean_clean-seed1: y-saturated 0.973 -> 0.980, mean y 0.988 -> 0.990, |a| 1.257 -> 1.241
+mean_clean-seed2: y-saturated 0.980 -> 0.986, mean y 0.992 -> 0.994, |a| 1.257 -> 1.240
+mean_freeze-seed0: y-saturated 0.978 -> 0.987, mean y 0.989 -> 0.992, |a| 1.264 -> 1.248
+mean_freeze-seed1: y-saturated 0.975 -> 0.982, mean y 0.987 -> 0.988, |a| 1.247 -> 1.231
+mean_freeze-seed2: y-saturated 0.981 -> 0.986, mean y 0.989 -> 0.990, |a| 1.254 -> 1.236
+naive-seed0: y-saturated 0.981 -> 0.987, mean y 0.991 -> 0.991, |a| 1.250 -> 1.234
+naive-seed1: y-saturated 0.981 -> 0.988, mean y 0.990 -> 0.992, |a| 1.253 -> 1.236
+naive-seed2: y-saturated 0.982 -> 0.988, mean y 0.990 -> 0.992, |a| 1.257 -> 1.243
+naive_masked-seed0: y-saturated 0.980 -> 0.985, mean y 0.990 -> 0.991, |a| 1.248 -> 1.231
+naive_masked-seed1: y-saturated 0.982 -> 0.987, mean y 0.990 -> 0.990, |a| 1.248 -> 1.230
+naive_masked-seed2: y-saturated 0.981 -> 0.987, mean y 0.991 -> 0.992, |a| 1.252 -> 1.235
+set_clean-seed0: y-saturated 0.976 -> 0.979, mean y 0.986 -> 0.986, |a| 1.237 -> 1.218
+set_clean-seed1: y-saturated 0.967 -> 0.970, mean y 0.983 -> 0.979, |a| 1.232 -> 1.213
+set_clean-seed2: y-saturated 0.977 -> 0.975, mean y 0.988 -> 0.985, |a| 1.239 -> 1.222
+set_freeze-seed0: y-saturated 0.984 -> 0.988, mean y 0.990 -> 0.991, |a| 1.247 -> 1.231
+set_freeze-seed1: y-saturated 0.981 -> 0.984, mean y 0.988 -> 0.989, |a| 1.233 -> 1.217
+set_freeze-seed2: y-saturated 0.981 -> 0.985, mean y 0.993 -> 0.994, |a| 1.242 -> 1.232
+wrote results/summary/saturation.json

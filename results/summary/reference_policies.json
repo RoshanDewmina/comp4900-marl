@@ -3,28 +3,28 @@
   "eval_seed": 2026,
   "results": {
     "random_p0.0_k10": {
-      "return_mean": -5.8824849128723145,
+      "return_mean": -5.774696350097656,
       "success_rate": 0.0,
-      "fall_rate": 0.35600000619888306,
+      "fall_rate": 0.34599998593330383,
       "steps_to_goal": null,
       "frozen_fraction": 0.0,
-      "return_std": 6.009391784667969,
+      "return_std": 6.029815196990967,
       "frozen_share_agent0": null,
       "frozen_share_agent1": null,
       "frozen_share_agent2": null,
       "frozen_share_agent3": null
     },
     "random_p0.05_k10": {
-      "return_mean": -5.8339152336120605,
+      "return_mean": -5.913468837738037,
       "success_rate": 0.0,
-      "fall_rate": 0.3499999940395355,
+      "fall_rate": 0.3540000021457672,
       "steps_to_goal": null,
-      "frozen_fraction": 0.3268894851207733,
-      "return_std": 5.943661689758301,
-      "frozen_share_agent0": 0.2538698613643646,
-      "frozen_share_agent1": 0.24140411615371704,
-      "frozen_share_agent2": 0.25054794549942017,
-      "frozen_share_agent3": 0.25417807698249817
+      "frozen_fraction": 0.3299955129623413,
+      "return_std": 5.968457221984863,
+      "frozen_share_agent0": 0.25251704454421997,
+      "frozen_share_agent1": 0.24434725940227509,
+      "frozen_share_agent2": 0.2444828599691391,
+      "frozen_share_agent3": 0.25865283608436584
     },
     "vmas_heuristic_p0.0_k10": {
       "return_mean": 11.700799942016602,
@@ -51,8 +51,8 @@
       "frozen_share_agent3": 0.2555970251560211
     }
   },
-  "timestamp_utc": "2026-10-14T00:05:28+00:00",
-  "git_commit": "7654ca5-dirty",
+  "timestamp_utc": "2026-10-14T00:21:52+00:00",
+  "git_commit": "0ef5ef0",
   "python": "3.12.3",
   "torch": "2.11.0+cu128",
   "cuda": "12.8",

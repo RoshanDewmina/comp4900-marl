@@ -1,0 +1,12 @@
+skip baseline (already trained)
+skip naive (already trained)
+skip mean_freeze (already trained)
+skip set_freeze (already trained)
+skip mean_clean (already trained)
+2026-10-14T11:25:10-04:00 train set_clean
+2026-10-14T11:45:10-04:00 train naive_masked
+2026-10-14T12:01:47-04:00 evaluate
+wrote results/summary and docs/figures
+2026-10-14T12:07:14-04:00 done
+wrote results/summary and docs/figures
+PIPELINE_FINISHED

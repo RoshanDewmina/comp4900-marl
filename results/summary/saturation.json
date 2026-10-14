@@ -1,0 +1,408 @@
+{
+  "freeze_prob": 0.05,
+  "freeze_duration": 10,
+  "episodes": 1000,
+  "eval_seed": 2026,
+  "saturation_threshold": 0.95,
+  "runs": [
+    {
+      "run_id": "baseline-seed0",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266492,
+        "mean_abs_x": 0.7133071422576904,
+        "mean_y": 0.9891526699066162,
+        "mean_force_norm": 1.2495754957199097,
+        "fraction_y_saturated": 0.9782732725143433,
+        "fraction_any_saturated": 0.9925851225852966
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99771,
+        "mean_abs_x": 0.679445207118988,
+        "mean_y": 0.9900909066200256,
+        "mean_force_norm": 1.2325652837753296,
+        "fraction_y_saturated": 0.9842038154602051,
+        "fraction_any_saturated": 0.9924927949905396
+      }
+    },
+    {
+      "run_id": "baseline-seed1",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266128,
+        "mean_abs_x": 0.6970536708831787,
+        "mean_y": 0.9872997999191284,
+        "mean_force_norm": 1.240172028541565,
+        "fraction_y_saturated": 0.9730017185211182,
+        "fraction_any_saturated": 0.9916468858718872
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99606,
+        "mean_abs_x": 0.6653621196746826,
+        "mean_y": 0.9888879656791687,
+        "mean_force_norm": 1.2248156070709229,
+        "fraction_y_saturated": 0.9804931282997131,
+        "fraction_any_saturated": 0.9918377995491028
+      }
+    },
+    {
+      "run_id": "baseline-seed2",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266376,
+        "mean_abs_x": 0.6940418481826782,
+        "mean_y": 0.9878171682357788,
+        "mean_force_norm": 1.239904761314392,
+        "fraction_y_saturated": 0.977648138999939,
+        "fraction_any_saturated": 0.9921539425849915
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99597,
+        "mean_abs_x": 0.6609531044960022,
+        "mean_y": 0.9895692467689514,
+        "mean_force_norm": 1.223476529121399,
+        "fraction_y_saturated": 0.9828007221221924,
+        "fraction_any_saturated": 0.9924294948577881
+      }
+    },
+    {
+      "run_id": "mean_clean-seed0",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266248,
+        "mean_abs_x": 0.7304105758666992,
+        "mean_y": 0.9916396141052246,
+        "mean_force_norm": 1.2612102031707764,
+        "fraction_y_saturated": 0.9830647110939026,
+        "fraction_any_saturated": 0.996446967124939
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99516,
+        "mean_abs_x": 0.6990808844566345,
+        "mean_y": 0.9929696321487427,
+        "mean_force_norm": 1.2445000410079956,
+        "fraction_y_saturated": 0.9880119562149048,
+        "fraction_any_saturated": 0.9961211681365967
+      }
+    },
+    {
+      "run_id": "mean_clean-seed1",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 265332,
+        "mean_abs_x": 0.7271267771720886,
+        "mean_y": 0.9879419803619385,
+        "mean_force_norm": 1.2572959661483765,
+        "fraction_y_saturated": 0.9726267457008362,
+        "fraction_any_saturated": 0.9949647784233093
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99294,
+        "mean_abs_x": 0.69468754529953,
+        "mean_y": 0.9895455241203308,
+        "mean_force_norm": 1.2408759593963623,
+        "fraction_y_saturated": 0.979616105556488,
+        "fraction_any_saturated": 0.9937660098075867
+      }
+    },
+    {
+      "run_id": "mean_clean-seed2",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266560,
+        "mean_abs_x": 0.7204753756523132,
+        "mean_y": 0.9916461110115051,
+        "mean_force_norm": 1.2569001913070679,
+        "fraction_y_saturated": 0.9798957109451294,
+        "fraction_any_saturated": 0.9969612956047058
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99687,
+        "mean_abs_x": 0.6890368461608887,
+        "mean_y": 0.9935082197189331,
+        "mean_force_norm": 1.2404533624649048,
+        "fraction_y_saturated": 0.9863673448562622,
+        "fraction_any_saturated": 0.9965893030166626
+      }
+    },
+    {
+      "run_id": "mean_freeze-seed0",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266120,
+        "mean_abs_x": 0.742281436920166,
+        "mean_y": 0.9886332154273987,
+        "mean_force_norm": 1.263995885848999,
+        "fraction_y_saturated": 0.9780775904655457,
+        "fraction_any_saturated": 0.9904592037200928
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99528,
+        "mean_abs_x": 0.7088746428489685,
+        "mean_y": 0.9915258288383484,
+        "mean_force_norm": 1.2476085424423218,
+        "fraction_y_saturated": 0.9865866303443909,
+        "fraction_any_saturated": 0.9933887720108032
+      }
+    },
+    {
+      "run_id": "mean_freeze-seed1",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266192,
+        "mean_abs_x": 0.711492121219635,
+        "mean_y": 0.9873871803283691,
+        "mean_force_norm": 1.2474501132965088,
+        "fraction_y_saturated": 0.9754651188850403,
+        "fraction_any_saturated": 0.9914610385894775
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99387,
+        "mean_abs_x": 0.6780362129211426,
+        "mean_y": 0.9883125424385071,
+        "mean_force_norm": 1.2306751012802124,
+        "fraction_y_saturated": 0.9816877245903015,
+        "fraction_any_saturated": 0.9910954236984253
+      }
+    },
+    {
+      "run_id": "mean_freeze-seed2",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266452,
+        "mean_abs_x": 0.722523033618927,
+        "mean_y": 0.9890618324279785,
+        "mean_force_norm": 1.2537708282470703,
+        "fraction_y_saturated": 0.9811486005783081,
+        "fraction_any_saturated": 0.9893977046012878
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99642,
+        "mean_abs_x": 0.6887317299842834,
+        "mean_y": 0.9902904033660889,
+        "mean_force_norm": 1.2363977432250977,
+        "fraction_y_saturated": 0.9860901832580566,
+        "fraction_any_saturated": 0.9896830320358276
+      }
+    },
+    {
+      "run_id": "naive-seed0",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266448,
+        "mean_abs_x": 0.7121739387512207,
+        "mean_y": 0.9905251264572144,
+        "mean_force_norm": 1.249753475189209,
+        "fraction_y_saturated": 0.9811896085739136,
+        "fraction_any_saturated": 0.9899605512619019
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99594,
+        "mean_abs_x": 0.6820059418678284,
+        "mean_y": 0.9909513592720032,
+        "mean_force_norm": 1.2344509363174438,
+        "fraction_y_saturated": 0.9865553975105286,
+        "fraction_any_saturated": 0.9919673204421997
+      }
+    },
+    {
+      "run_id": "naive-seed1",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266100,
+        "mean_abs_x": 0.7191811203956604,
+        "mean_y": 0.990129292011261,
+        "mean_force_norm": 1.2528102397918701,
+        "fraction_y_saturated": 0.9814280271530151,
+        "fraction_any_saturated": 0.9914129972457886
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99594,
+        "mean_abs_x": 0.685133159160614,
+        "mean_y": 0.9922022223472595,
+        "mean_force_norm": 1.2361373901367188,
+        "fraction_y_saturated": 0.9879510402679443,
+        "fraction_any_saturated": 0.993905246257782
+      }
+    },
+    {
+      "run_id": "naive-seed2",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266584,
+        "mean_abs_x": 0.7267105579376221,
+        "mean_y": 0.9898090362548828,
+        "mean_force_norm": 1.2571278810501099,
+        "fraction_y_saturated": 0.9820957183837891,
+        "fraction_any_saturated": 0.9927302598953247
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99588,
+        "mean_abs_x": 0.6977604031562805,
+        "mean_y": 0.9921586513519287,
+        "mean_force_norm": 1.243093729019165,
+        "fraction_y_saturated": 0.9881311655044556,
+        "fraction_any_saturated": 0.9944370985031128
+      }
+    },
+    {
+      "run_id": "naive_masked-seed0",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266388,
+        "mean_abs_x": 0.7111302018165588,
+        "mean_y": 0.9902057647705078,
+        "mean_force_norm": 1.2477937936782837,
+        "fraction_y_saturated": 0.9797213077545166,
+        "fraction_any_saturated": 0.9940875768661499
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99660,
+        "mean_abs_x": 0.6776150465011597,
+        "mean_y": 0.9908570051193237,
+        "mean_force_norm": 1.230767846107483,
+        "fraction_y_saturated": 0.9852297902107239,
+        "fraction_any_saturated": 0.994019627571106
+      }
+    },
+    {
+      "run_id": "naive_masked-seed1",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266104,
+        "mean_abs_x": 0.7135696411132812,
+        "mean_y": 0.9895849227905273,
+        "mean_force_norm": 1.24838387966156,
+        "fraction_y_saturated": 0.9823452830314636,
+        "fraction_any_saturated": 0.9912403225898743
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99474,
+        "mean_abs_x": 0.6787752509117126,
+        "mean_y": 0.9902285933494568,
+        "mean_force_norm": 1.2303296327590942,
+        "fraction_y_saturated": 0.9866799116134644,
+        "fraction_any_saturated": 0.9914047718048096
+      }
+    },
+    {
+      "run_id": "naive_masked-seed2",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266048,
+        "mean_abs_x": 0.7175979614257812,
+        "mean_y": 0.991136908531189,
+        "mean_force_norm": 1.2518452405929565,
+        "fraction_y_saturated": 0.9805824160575867,
+        "fraction_any_saturated": 0.9945611357688904
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99435,
+        "mean_abs_x": 0.6829419732093811,
+        "mean_y": 0.9922100901603699,
+        "mean_force_norm": 1.2346301078796387,
+        "fraction_y_saturated": 0.9871473908424377,
+        "fraction_any_saturated": 0.9950017929077148
+      }
+    },
+    {
+      "run_id": "set_clean-seed0",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 265744,
+        "mean_abs_x": 0.6923167705535889,
+        "mean_y": 0.9861318469047546,
+        "mean_force_norm": 1.2371493577957153,
+        "fraction_y_saturated": 0.9764623045921326,
+        "fraction_any_saturated": 0.9917852878570557
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99606,
+        "mean_abs_x": 0.6569024324417114,
+        "mean_y": 0.9863278865814209,
+        "mean_force_norm": 1.2183486223220825,
+        "fraction_y_saturated": 0.9791477918624878,
+        "fraction_any_saturated": 0.9903318881988525
+      }
+    },
+    {
+      "run_id": "set_clean-seed1",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266036,
+        "mean_abs_x": 0.687056303024292,
+        "mean_y": 0.9827849268913269,
+        "mean_force_norm": 1.2319873571395874,
+        "fraction_y_saturated": 0.967361569404602,
+        "fraction_any_saturated": 0.98575758934021
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99498,
+        "mean_abs_x": 0.6542482376098633,
+        "mean_y": 0.9793974757194519,
+        "mean_force_norm": 1.2132039070129395,
+        "fraction_y_saturated": 0.9695069193840027,
+        "fraction_any_saturated": 0.9816679358482361
+      }
+    },
+    {
+      "run_id": "set_clean-seed2",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266152,
+        "mean_abs_x": 0.6918306946754456,
+        "mean_y": 0.9883423447608948,
+        "mean_force_norm": 1.2387064695358276,
+        "fraction_y_saturated": 0.9769830703735352,
+        "fraction_any_saturated": 0.9917415976524353
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99663,
+        "mean_abs_x": 0.6630018353462219,
+        "mean_y": 0.9847269654273987,
+        "mean_force_norm": 1.2216389179229736,
+        "fraction_y_saturated": 0.9752064347267151,
+        "fraction_any_saturated": 0.9900464415550232
+      }
+    },
+    {
+      "run_id": "set_freeze-seed0",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266220,
+        "mean_abs_x": 0.7116942405700684,
+        "mean_y": 0.989515483379364,
+        "mean_force_norm": 1.2473294734954834,
+        "fraction_y_saturated": 0.9835774898529053,
+        "fraction_any_saturated": 0.9943805932998657
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99657,
+        "mean_abs_x": 0.6789765954017639,
+        "mean_y": 0.9910567402839661,
+        "mean_force_norm": 1.2311108112335205,
+        "fraction_y_saturated": 0.9878382682800293,
+        "fraction_any_saturated": 0.9930160045623779
+      }
+    },
+    {
+      "run_id": "set_freeze-seed1",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266640,
+        "mean_abs_x": 0.6878929138183594,
+        "mean_y": 0.988323450088501,
+        "mean_force_norm": 1.2327264547348022,
+        "fraction_y_saturated": 0.9806218147277832,
+        "fraction_any_saturated": 0.9909653663635254
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99684,
+        "mean_abs_x": 0.6560969948768616,
+        "mean_y": 0.9885216951370239,
+        "mean_force_norm": 1.2166863679885864,
+        "fraction_y_saturated": 0.9843705892562866,
+        "fraction_any_saturated": 0.9895570278167725
+      }
+    },
+    {
+      "run_id": "set_freeze-seed2",
+      "unfrozen_agents_when_nobody_frozen": {
+        "samples": 266520,
+        "mean_abs_x": 0.6990221738815308,
+        "mean_y": 0.9928904175758362,
+        "mean_force_norm": 1.242087960243225,
+        "fraction_y_saturated": 0.98067307472229,
+        "fraction_any_saturated": 0.9896442890167236
+      },
+      "unfrozen_agents_when_a_teammate_is_frozen": {
+        "samples": 99708,
+        "mean_abs_x": 0.676224410533905,
+        "mean_y": 0.9937557578086853,
+        "mean_force_norm": 1.2315787076950073,
+        "fraction_y_saturated": 0.9848357439041138,
+        "fraction_any_saturated": 0.9882957935333252
+      }
+    }
+  ]
+}

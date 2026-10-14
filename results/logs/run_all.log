@@ -1,0 +1,6 @@
+skip baseline (already trained)
+2026-10-13T20:13:26-04:00 train naive
+2026-10-13T20:29:57-04:00 train mean_freeze
+2026-10-13T20:46:02-04:00 train set_freeze
+2026-10-13T21:06:08-04:00 train mean_clean
+2026-10-13T21:22:25-04:00 train set_clean
