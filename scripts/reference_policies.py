@@ -12,7 +12,7 @@ from vmas.scenarios.balance import HeuristicPolicy
 from freeze_marl.config import EnvConfig
 from freeze_marl.env import LOCAL_OBS_SIZE
 from freeze_marl.jsonio import write_json
-from freeze_marl.provenance import provenance
+from freeze_marl.provenance import provenance, seed_everything
 from freeze_marl.evaluate import EVAL_EPISODES, EVAL_SEED, evaluate_cell
 
 
@@ -42,6 +42,7 @@ class HeuristicActor:
 
 def main():
     device = torch.device("cpu")
+    seed_everything(0)
     results = {}
     for name, actor in {"random": RandomActor(), "vmas_heuristic": HeuristicActor()}.items():
         for p, k in [(0.0, 10), (0.05, 10)]:

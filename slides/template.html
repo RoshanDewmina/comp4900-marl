@@ -30,6 +30,7 @@
   --s-mean_clean: #e87ba4;
   --s-set_clean: #008300;
   --grid: #e3d9c8;
+  --k5: #86b6ef; --k10: #2a78d6; --k20: #104281;
   --stage-bg: #e9e1d2;
   --slide-bg: var(--paper);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -44,6 +45,7 @@
     --s-baseline: #3987e5; --s-naive: #d95926; --s-mean_freeze: #199e70; --s-set_freeze: #9085e9;
     --s-mean_clean: #d55181; --s-set_clean: #2f9e2f;
     --grid: #322d25; --stage-bg: #0f0e0c; color-scheme: dark;
+    --k5: #b7d3f6; --k10: #5598e7; --k20: #256abf;
   }
 }
 :root[data-theme="dark"] {
@@ -52,6 +54,7 @@
   --s-baseline: #3987e5; --s-naive: #d95926; --s-mean_freeze: #199e70; --s-set_freeze: #9085e9;
   --s-mean_clean: #d55181; --s-set_clean: #2f9e2f;
   --grid: #322d25; --stage-bg: #0f0e0c; color-scheme: dark;
+  --k5: #b7d3f6; --k10: #5598e7; --k20: #256abf;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -269,7 +272,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
       <g id="freezeLanes"></g>
       <line x1="160" y1="395" x2="1600" y2="395" class="muted" stroke-width="2" marker-end="url(#arrowInk)"/>
       <text x="1610" y="402" class="lbl">time step</text>
-      <text x="40" y="440" class="lbl">each step, if nobody is frozen: start a freeze with probability p on a uniformly random agent; it lasts k steps</text>
+      <text x="40" y="440" class="lbl">each step, if nobody is frozen: start a freeze with probability p on a uniformly random agent; it lasts k steps (here k = 10)</text>
     </svg>
     <div class="row" style="margin-top:22px; gap:40px;">
       <div class="card col"><h3>Still perceives</h3><p>Normal observation, every step. Never told it is frozen.</p></div>
@@ -353,8 +356,14 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
     <div class="kicker">Preliminary result 2 · Q1</div>
     <span class="tag prelim">preliminary · 3 seeds</span>
     <h2 id="degradeTitle">Freezes hurt, and longer freezes hurt more</h2>
-    <div id="chartDegrade" style="flex:1; min-height:0;"></div>
-    <div class="legend" id="legendDegrade" style="margin-top:8px;"></div>
+    <div class="row" style="flex:1; min-height:0; gap:40px;">
+      <div class="col" id="chartDegrade"></div>
+      <div class="col" id="chartCollapse"></div>
+    </div>
+    <div class="row" style="margin-top:6px; gap:40px; align-items:baseline;">
+      <div class="legend col" id="legendDegrade"></div>
+      <p class="note col" id="collapseNote"></p>
+    </div>
   </div>
 </section>
 
@@ -498,10 +507,10 @@ function lineChart(container, { width, height, series, xLabel, yLabel, title, xT
       const band = pts.map(p => `${X(p.x)},${Y(p.hi)}`).concat(pts.slice().reverse().map(p => `${X(p.x)},${Y(p.lo)}`));
       el('polygon', { points: band.join(' '), fill: s.color, opacity: 0.14 }, svg);
     }
-    el('polyline', { points: pts.map(p => `${X(p.x)},${Y(p.y)}`).join(' '), fill: 'none', stroke: s.color,
-      'stroke-width': s.thin ? 1.5 : 3, opacity: s.thin ? 0.4 : 1, 'stroke-linejoin': 'round' }, svg);
-    if (!s.thin && s.markers !== false) pts.forEach(p => { const c = el('circle', { cx: X(p.x), cy: Y(p.y), r: 6, fill: s.color, stroke: css('--paper'), 'stroke-width': 2 }, svg);
-      el('title', {}, c).textContent = `${LABEL[s.key] || s.key}: ${fmt(p.y, 2)}` + (Number.isFinite(p.lo) ? ` (95% CI ${fmt(p.lo, 2)} to ${fmt(p.hi, 2)})` : ''); });
+    if (!s.noLine) el('polyline', { points: pts.map(p => `${X(p.x)},${Y(p.y)}`).join(' '), fill: 'none', stroke: s.color,
+      'stroke-width': s.thin ? 1.5 : 3, opacity: s.thin ? 0.4 : 1, 'stroke-linejoin': 'round', 'stroke-dasharray': s.dash || 'none' }, svg);
+    if (!s.thin && s.markers !== false) pts.forEach(p => { const c = el('circle', { cx: X(p.x), cy: Y(p.y), r: s.noLine ? 9 : 6, fill: s.color, stroke: css('--paper'), 'stroke-width': 2 }, svg);
+      el('title', {}, c).textContent = `${s.label || LABEL[s.key] || s.key}: ${fmt(p.y, 2)}` + (Number.isFinite(p.lo) ? ` (95% CI ${fmt(p.lo, 2)} to ${fmt(p.hi, 2)})` : ''); });
   }
   container.appendChild(svg);
   return svg;
@@ -547,26 +556,31 @@ function drawLearning() {
   }
 }
 
-/* === SLIDE 9: degradation vs p (baseline vs naive), one panel per k === */
-function gridPanels(box, conditions, metric, yLabel, height) {
-  const ks = [5, 10, 20];
-  const allY = (DATA.grid || []).filter(r => conditions.includes(r.condition)).flatMap(r => [r[metric + '_ci_low'], r[metric + '_ci_high'], r[metric]]).filter(Number.isFinite);
-  const yDomain = [Math.min(...allY), Math.max(...allY)]; const pad = (yDomain[1] - yDomain[0]) * 0.08; yDomain[0] -= pad; yDomain[1] += pad;
-  const wrap = document.createElement('div'); wrap.style.cssText = 'display:flex; gap:12px; height:100%;'; box.appendChild(wrap);
-  ks.forEach(k => {
-    const cellBox = document.createElement('div'); cellBox.style.flex = '1'; wrap.appendChild(cellBox);
-    const series = conditions.map(c => ({ key: c, color: css('--s-' + c), points: (DATA.grid || []).filter(r => r.condition === c && r.freeze_duration === k)
-      .sort((a, b) => a.freeze_prob - b.freeze_prob).map(r => ({ x: r.freeze_prob, y: r[metric], lo: r[metric + '_ci_low'], hi: r[metric + '_ci_high'] })) })).filter(s => s.points.length);
-    lineChart(cellBox, { width: 560, height, series, xLabel: 'freeze probability p', yLabel: k === 5 ? yLabel : '', title: `k = ${k} steps`,
-      xTicks: [0, 0.05, 0.1, 0.15, 0.2], yDomain });
-  });
-}
+/* === SLIDE 9: baseline degradation vs p (one line per k) and vs realised frozen fraction === */
 function drawDegrade() {
   const box = document.getElementById('chartDegrade'); box.innerHTML = '';
-  const conds = ['baseline', 'naive'].filter(c => (DATA.grid || []).some(r => r.condition === c));
-  if (!conds.length) return pending(box, 'Degradation curves appear here after the evaluation grid runs.');
-  gridPanels(box, conds, 'return_mean', 'mean episode return', 620);
-  legend(document.getElementById('legendDegrade'), conds);
+  const right = document.getElementById('chartCollapse'); right.innerHTML = '';
+  const rows = (DATA.grid || []).filter(r => r.condition === 'baseline');
+  if (!rows.length) return pending(box, 'Degradation curves appear here after the evaluation grid runs.');
+  const ks = [5, 10, 20];
+  const byK = k => rows.filter(r => r.freeze_duration === k).sort((a, b) => a.freeze_prob - b.freeze_prob);
+  const all = rows.flatMap(r => [r.return_mean_ci_low, r.return_mean_ci_high]);
+  const yDomain = [Math.floor(Math.min(...all) - 1), Math.ceil(Math.max(...all) + 1)];
+  lineChart(box, { width: 820, height: 600, yDomain, xTicks: [0, 0.05, 0.1, 0.15, 0.2], xLabel: 'freeze probability p (per step)',
+    yLabel: 'mean episode return', title: 'Baseline policy under freezes',
+    series: ks.map(k => ({ key: 'k' + k, label: `k = ${k}`, color: css('--k' + k),
+      points: byK(k).map(r => ({ x: r.freeze_prob, y: r.return_mean, lo: r.return_mean_ci_low, hi: r.return_mean_ci_high })) })) });
+  const fit = (DATA.frozen_fraction_fit || {}).baseline;
+  const scatter = ks.map(k => ({ key: 'k' + k, label: `k = ${k}`, color: css('--k' + k), noLine: true,
+    points: byK(k).map(r => ({ x: r.frozen_fraction, y: r.return_mean })) }));
+  if (fit) scatter.unshift({ key: 'fit', label: 'least-squares line', color: css('--muted'), dash: '10 8', markers: false,
+    points: [0, 0.85].map(x => ({ x, y: fit.intercept + fit.slope * x })) });
+  lineChart(right, { width: 820, height: 600, yDomain, xTicks: [0, 0.2, 0.4, 0.6, 0.8], xLabel: 'fraction of steps with a frozen agent',
+    yLabel: '', title: 'Same 18 cells vs. frozen fraction (exploratory)', series: scatter });
+  document.getElementById('legendDegrade').innerHTML = ks.map(k => `<span><span class="line" style="background:${css('--k' + k)}"></span>k = ${k} steps</span>`).join('') +
+    '<span class="note">bands: 95% interval over 3 seeds</span>';
+  if (fit) document.getElementById('collapseNote').textContent =
+    `Dashed line: return ≈ ${fmt(fit.intercept)} − ${fmt(-fit.slope)} × frozen fraction (R² = ${fmt(fit.r2, 3)}). This suggests the total time a teammate is frozen, not how it is split into p and k, drives the loss.`;
 }
 
 /* === SLIDE 11: recovery comparison === */
@@ -593,16 +607,16 @@ function drawFreezeLanes() {
   const freezes = [{ agent: 2, start: 6, k: 10 }, { agent: 0, start: 21, k: 10 }];
   for (let a = 0; a < 4; a++) {
     const y = 40 + a * 86;
-    text(g, 40, y + 34, `agent ${a + 1}`, { class: 'lbl' });
-    for (let t = 0; t < steps; t++) {
-      const f = freezes.find(fz => fz.agent === a && t >= fz.start && t < fz.start + fz.k);
-      el('rect', { x: x0 + t * step, y, width: step - 6, height: 50, rx: 6, class: f ? 'accent-soft' : 'paper2', style: f ? 'stroke:var(--accent);stroke-width:2' : '' }, g);
-    }
+    text(g, 40, y + 34, `agent ${a + 1}`, { class: 'lbl-strong' });
+    el('rect', { x: x0, y, width: steps * step, height: 50, rx: 8, class: 'paper2' }, g);
+    for (let t = 1; t < steps; t++) el('line', { x1: x0 + t * step, x2: x0 + t * step, y1: y + 38, y2: y + 50, class: 'muted', 'stroke-width': 1, opacity: 0.5 }, g);
+    text(g, x0 + steps * step - 12, y + 33, 'own action applied', { 'text-anchor': 'end', class: 'lbl', opacity: 0.7 });
   }
   freezes.forEach(fz => {
     const y = 40 + fz.agent * 86;
-    const xs = x0 + fz.start * step, xe = x0 + (fz.start + fz.k) * step - 6;
-    text(g, (xs + xe) / 2, y + 33, `frozen · k = ${fz.k} steps`, { 'text-anchor': 'middle', class: 'lbl-strong', style: 'fill:var(--accent)' });
+    const xs = x0 + fz.start * step;
+    el('rect', { x: xs, y: y - 4, width: fz.k * step, height: 58, rx: 8, class: 'accent-soft', style: 'stroke:var(--accent);stroke-width:3' }, g);
+    text(g, xs + fz.k * step / 2, y + 34, `frozen · force = 0`, { 'text-anchor': 'middle', class: 'lbl-strong', style: 'fill:var(--accent)' });
   });
 }
 function drawMappo() {

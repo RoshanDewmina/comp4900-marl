@@ -41,6 +41,7 @@ def train(config: ExperimentConfig, results_dir: Path) -> Path:
     cfg = config.train
     run_dir = results_dir / run_id_for(config)
     run_dir.mkdir(parents=True, exist_ok=True)
+    start_provenance = provenance()  # recorded at start, so the git commit is the code that actually ran
     seed_everything(cfg.seed)
     device = torch.device(cfg.train_device if torch.cuda.is_available() else "cpu")
 
@@ -87,7 +88,7 @@ def train(config: ExperimentConfig, results_dir: Path) -> Path:
 
     train_log.close()
     torch.save({"actor": actor.state_dict(), "config": config.to_dict()}, run_dir / "actor.pt")
-    metadata = provenance() | {
+    metadata = start_provenance | {
         "run_id": run_id_for(config),
         "frames": frames,
         "iterations": iteration,

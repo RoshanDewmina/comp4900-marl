@@ -13,7 +13,10 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest"]
+dev = [
+    "markdown>=3.11.1",
+    "pytest",
+]
 
 [tool.uv]
 package = true

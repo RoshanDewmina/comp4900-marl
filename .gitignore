@@ -8,3 +8,4 @@ wandb/
 *.ckpt
 .env
 !results/runs/*/actor.pt
+docs/proposal.html
