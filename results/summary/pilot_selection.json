@@ -1,0 +1,40 @@
+{
+  "standard_baseline_progress_p0": 60.78105545043945,
+  "candidates": [
+    {
+      "candidate": "pilot_e010",
+      "saturation": 0.9264902472496033,
+      "mean_force_norm": 1.09859299659729,
+      "progress_p0": 60.08518981933594,
+      "progress_p005_k10": 54.391441345214844,
+      "progress_drop": 0.09476126298745247,
+      "progress_vs_standard": 0.9885512743083095,
+      "qualifies": false,
+      "shortfall": 0.42649024724960327
+    },
+    {
+      "candidate": "pilot_e030",
+      "saturation": 0.22953884303569794,
+      "mean_force_norm": 0.7388380169868469,
+      "progress_p0": 40.88928985595703,
+      "progress_p005_k10": 35.272613525390625,
+      "progress_drop": 0.13736301976269538,
+      "progress_vs_standard": 0.6727308295805745,
+      "qualifies": true,
+      "shortfall": 0.0
+    },
+    {
+      "candidate": "pilot_cap",
+      "saturation": 0.9509589076042175,
+      "mean_force_norm": 1.1443849802017212,
+      "progress_p0": 43.582462310791016,
+      "progress_p005_k10": 42.06700134277344,
+      "progress_drop": 0.03477226589931226,
+      "progress_vs_standard": 0.7170402354452026,
+      "qualifies": false,
+      "shortfall": 0.46618664170490526
+    }
+  ],
+  "chosen": "pilot_e030",
+  "chosen_by": "rule"
+}

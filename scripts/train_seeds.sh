@@ -6,7 +6,7 @@ config="$1"; shift
 name="$(basename "$config" .yaml)"
 mkdir -p results/logs
 for seed in "$@"; do
-  OMP_NUM_THREADS=4 uv run python -m freeze_marl.train --config "$config" --seed "$seed" \
+  OMP_NUM_THREADS=${OMP_PER_RUN:-3} uv run python -m freeze_marl.train --config "$config" --seed "$seed" \
     > "results/logs/${name}-seed${seed}.log" 2>&1 &
 done
 wait

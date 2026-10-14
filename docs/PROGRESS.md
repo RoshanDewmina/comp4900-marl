@@ -2,6 +2,12 @@
 
 Newest session at the top. "Verified" means checked by running something, not just written.
 
+## 2026-10-14 (session 2, Claude Code): final-project Phase 4
+- Pre-registered the Phase 4 plan (pilot protocol, selection rule, H5, H6) in `docs/EXPERIMENT_DESIGN.md` before any run.
+- [verified] Headroom options (`energy_cost`, `payload_max_speed`) and a `progress` metric. 21 tests pass, including one showing that with the options off the scenario matches standard VMAS balance exactly.
+- [verified] Pilot (1 seed each). The rule chose energy cost 0.3 (saturation 0.23, freeze cost 13.7%). The speed cap failed, as predicted (`results/summary/pilot_selection.json`).
+- **Running (logged before launch, over 2 h):** `scripts/run_phase4.sh`, log `results/logs/phase4.log`. Trains 6 headroom conditions × seeds 1–5 (30 runs) and the 7 standard conditions × seeds 3–4 (14 runs), then evaluates all runs, runs the saturation diagnostic and the analysis. Estimated 5 h. Runs inside an attached WSL session; keep-awake requested.
+
 ## 2026-10-13 → 2026-10-14 (session 1, Claude Code)
 
 ### Done (verified)

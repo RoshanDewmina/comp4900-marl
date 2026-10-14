@@ -1,0 +1,12 @@
+# Phase 4 headroom setting (energy cost 0.3, chosen by the pilot rule): h_set_clean
+name: h_set_clean
+env:
+  n_agents: 4
+  max_steps: 100
+  freeze_prob: 0.0
+  freeze_duration: 10
+  obs_mode: set_others
+  energy_cost: 0.3
+train:
+  total_frames: 10000000
+  num_envs: 600
