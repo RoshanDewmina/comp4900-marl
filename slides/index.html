@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freeze Events in MARL</title>
+<!--
+  COMP4900I Project D proposal deck, Dewmina Silva Pulle.
+  SOURCE FILE: edit slides/template.html, then run `uv run python scripts/build_slides.py`
+  to produce slides/index.html with the result data inlined. Do not edit index.html by hand.
+  Fully offline: no fonts, scripts or images are loaded from the network.
+  Keys: Right/Space/PageDown = next, Left/PageUp = back, Home/End, T = light/dark, number + Enter = jump.
+-->
+<style>
+/* === THEME TOKENS (light = warm paper, dark = night paper) === */
+:root {
+  --paper: #f6f1e7;
+  --paper-2: #efe7d8;
+  --ink: #1f1b16;
+  --ink-2: #4f483e;
+  --muted: #7c7365;
+  --rule: #d8ccb8;
+  --accent: #a3401b;
+  --accent-soft: #f3dccf;
+  --good: #2f6f3e;
+  --s-baseline: #2a78d6;
+  --s-naive: #eb6834;
+  --s-mean_freeze: #1baf7a;
+  --s-set_freeze: #4a3aa7;
+  --s-mean_clean: #e87ba4;
+  --s-set_clean: #008300;
+  --s-naive_masked: #e34948;
+  --grid: #e3d9c8;
+  --k5: #86b6ef; --k10: #2a78d6; --k20: #104281;
+  --stage-bg: #e9e1d2;
+  --slide-bg: var(--paper);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, "DejaVu Sans Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1c1a16; --paper-2: #262219; --ink: #f3ede2; --ink-2: #cfc6b6; --muted: #9a907f;
+    --rule: #3d372d; --accent: #e88a5c; --accent-soft: #3a2a20; --good: #7fc28f;
+    --s-baseline: #3987e5; --s-naive: #d95926; --s-mean_freeze: #199e70; --s-set_freeze: #9085e9;
+    --s-mean_clean: #d55181; --s-set_clean: #2f9e2f; --s-naive_masked: #e66767;
+    --grid: #322d25; --stage-bg: #0f0e0c; color-scheme: dark;
+    --k5: #b7d3f6; --k10: #5598e7; --k20: #256abf;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1c1a16; --paper-2: #262219; --ink: #f3ede2; --ink-2: #cfc6b6; --muted: #9a907f;
+  --rule: #3d372d; --accent: #e88a5c; --accent-soft: #3a2a20; --good: #7fc28f;
+  --s-baseline: #3987e5; --s-naive: #d95926; --s-mean_freeze: #199e70; --s-set_freeze: #9085e9;
+  --s-mean_clean: #d55181; --s-set_clean: #2f9e2f; --s-naive_masked: #e66767;
+  --grid: #322d25; --stage-bg: #0f0e0c; color-scheme: dark;
+  --k5: #b7d3f6; --k10: #5598e7; --k20: #256abf;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* === FIXED 16:9 STAGE (from frontend-slides viewport-base.css) === */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden;
+  transform-origin: 0 0; background: var(--slide-bg); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block;
+  visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg); transition: opacity .35s ease; }
+.slide.active { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+@media print {
+  html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+  .deck-viewport { position: static; overflow: visible; }
+  .deck-stage { position: static; transform: none !important; }
+  .slide { position: relative; visibility: visible !important; opacity: 1 !important; break-after: page; }
+  .theme-toggle { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* === SLIDE LAYOUT === */
+.slide { font-family: var(--serif); color: var(--ink); }
+.frame { position: absolute; inset: 0; padding: 92px 120px 110px; display: flex; flex-direction: column; }
+.kicker { font-family: var(--sans); font-size: 24px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); font-weight: 600; margin-bottom: 18px; }
+h1 { font-size: 92px; line-height: 1.04; font-weight: 600; letter-spacing: -.01em; }
+h2 { font-size: 62px; line-height: 1.1; font-weight: 600; letter-spacing: -.005em; margin-bottom: 36px; }
+p, li { font-size: 36px; line-height: 1.45; color: var(--ink); }
+.lede { font-size: 42px; line-height: 1.4; color: var(--ink-2); max-width: 1500px; }
+.small { font-size: 27px; color: var(--ink-2); line-height: 1.45; }
+.note { font-family: var(--sans); font-size: 22px; color: var(--muted); line-height: 1.4; }
+.mono { font-family: var(--mono); font-size: .9em; }
+em.k { font-style: normal; color: var(--accent); font-weight: 600; }
+ul.clean { list-style: none; }
+ul.clean li { padding-left: 42px; position: relative; margin-bottom: 18px; }
+ul.clean li::before { content: ""; position: absolute; left: 4px; top: 22px; width: 16px; height: 2px; background: var(--accent); }
+.row { display: flex; gap: 64px; align-items: stretch; }
+.col { flex: 1; min-width: 0; }
+.card { background: var(--paper-2); border: 1px solid var(--rule); border-radius: 14px; padding: 34px 38px; }
+.card h3 { font-size: 34px; margin-bottom: 14px; font-weight: 600; }
+.card p { font-size: 30px; color: var(--ink-2); }
+.tag { display: inline-block; font-family: var(--sans); font-size: 20px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.big-q { font-size: 50px; line-height: 1.3; }
+.big-q .num { font-family: var(--sans); color: var(--accent); font-weight: 700; margin-right: 18px; }
+.prelim { position: absolute; top: 92px; right: 120px; }
+
+/* Footer chrome inside the stage so it shows in the recording */
+.chrome { position: absolute; left: 120px; right: 120px; bottom: 40px; display: flex; justify-content: space-between;
+  font-family: var(--sans); font-size: 21px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; }
+
+/* Tables */
+table.t { border-collapse: collapse; font-family: var(--sans); font-size: 25px; width: 100%; }
+table.t th { text-align: left; color: var(--muted); font-weight: 600; font-size: 21px; letter-spacing: .06em;
+  text-transform: uppercase; padding: 10px 16px; border-bottom: 2px solid var(--rule); }
+table.t td { padding: 13px 16px; border-bottom: 1px solid var(--rule); color: var(--ink); vertical-align: top; }
+table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.swatch { display: inline-block; width: 22px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 12px; }
+
+/* Charts */
+.chart { width: 100%; height: 100%; }
+.chart text { font-family: var(--sans); fill: var(--ink-2); }
+.chart .axis line, .chart .axis path { stroke: var(--rule); }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .title { fill: var(--ink); font-size: 26px; font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px 40px; font-family: var(--sans); font-size: 24px; color: var(--ink-2); }
+.legend span.line { display: inline-block; width: 34px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 12px; }
+.pending { display: flex; align-items: center; justify-content: center; height: 100%; border: 2px dashed var(--rule);
+  border-radius: 14px; font-family: var(--sans); font-size: 30px; color: var(--muted); text-align: center; padding: 40px; }
+
+/* Diagrams (inline SVG) use these classes so they follow the theme */
+.dg text { font-family: var(--sans); fill: var(--ink-2); }
+.dg .ink { stroke: var(--ink); fill: none; }
+.dg .ink-fill { fill: var(--ink); }
+.dg .paper { fill: var(--paper); }
+.dg .paper2 { fill: var(--paper-2); stroke: var(--rule); }
+.dg .accent { stroke: var(--accent); fill: none; }
+.dg .accent-fill { fill: var(--accent); }
+.dg .accent-soft { fill: var(--accent-soft); }
+.dg .muted { stroke: var(--muted); fill: none; }
+.dg .agent { fill: var(--s-baseline); }
+.dg .pkg { fill: #c0392b; }
+.dg .goal { fill: #6fbf73; }
+.dg .lbl { font-size: 24px; }
+.dg .lbl-strong { font-size: 26px; font-weight: 600; fill: var(--ink); }
+
+/* Theme toggle sits outside the stage, faint until hovered */
+.theme-toggle { position: fixed; top: 10px; right: 12px; z-index: 1000; font-family: var(--sans); font-size: 13px;
+  background: transparent; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 10px;
+  opacity: .25; cursor: pointer; }
+.theme-toggle:hover, .theme-toggle:focus-visible { opacity: 1; }
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme">light / dark (T)</button>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage" aria-live="polite">
+
+<!-- === SLIDE 1: TITLE === -->
+<section class="slide" data-section="">
+  <div class="frame" style="justify-content:center;">
+    <div class="kicker">COMP4900I · Project D proposal · Fall 2026</div>
+    <h1 style="max-width:1560px;">When a teammate freezes</h1>
+    <p class="lede" style="margin-top:28px; max-width:1500px;">Robustness of a parameter-sharing multi-agent policy to random loss of control, and whether anonymous information about the team can recover it</p>
+    <div style="margin-top:80px; display:flex; gap:70px; align-items:baseline;">
+      <div><div class="note">Presented by</div><div style="font-size:40px;">Dewmina Silva Pulle</div></div>
+      <div><div class="note">Environment</div><div style="font-size:40px;">VMAS balance</div></div>
+      <div><div class="note">Algorithm</div><div style="font-size:40px;">MAPPO, shared parameters</div></div>
+    </div>
+    <p class="note" style="margin-top:60px;">Proposal with preliminary results · all numbers come from logged runs in the project repository</p>
+  </div>
+</section>
+
+<!-- === SLIDE 2: MOTIVATION === -->
+<section class="slide" data-section="Motivation">
+  <div class="frame">
+    <div class="kicker">Motivation</div>
+    <h2>Swarms share one brain, so what happens when one body stops listening?</h2>
+    <div class="row" style="margin-top:20px;">
+      <div class="col">
+        <ul class="clean">
+          <li>Large robot teams are often trained with <em class="k">one shared policy</em>: every robot runs the same network on its own sensors.</li>
+          <li>Real robots fail for short periods: a motor stalls, a battery dips, a controller reboots.</li>
+          <li>The others keep going. Do they notice, and can they make up for it, <em class="k">without talking</em>?</li>
+        </ul>
+      </div>
+      <div class="col" style="flex:0 0 640px;">
+        <svg class="dg" viewBox="0 0 640 520" aria-label="Four robots; one has a stalled motor">
+          <rect class="paper2" x="10" y="10" width="620" height="500" rx="16"/>
+          <g transform="translate(70,150)">
+            <g><circle class="agent" cx="40" cy="80" r="38"/><text x="40" y="90" text-anchor="middle" style="fill:#fff;font-size:26px;font-weight:600">π</text></g>
+            <g><circle class="agent" cx="170" cy="80" r="38"/><text x="170" y="90" text-anchor="middle" style="fill:#fff;font-size:26px;font-weight:600">π</text></g>
+            <g><circle cx="300" cy="80" r="38" style="fill:var(--muted)"/><text x="300" y="90" text-anchor="middle" style="fill:#fff;font-size:26px;font-weight:600">π</text>
+               <path class="accent" d="M270 20 L330 140 M330 20 L270 140" stroke-width="6" opacity=".85"/></g>
+            <g><circle class="agent" cx="430" cy="80" r="38"/><text x="430" y="90" text-anchor="middle" style="fill:#fff;font-size:26px;font-weight:600">π</text></g>
+          </g>
+          <text x="320" y="96" text-anchor="middle" class="lbl-strong">same policy π in every robot</text>
+          <text x="370" y="350" text-anchor="middle" class="lbl" style="fill:var(--accent)">this one's actions are ignored for a while</text>
+          <text x="320" y="440" text-anchor="middle" class="lbl">no radio, no IDs: just each robot's own sensors</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === SLIDE 3: RESEARCH QUESTIONS === -->
+<section class="slide" data-section="The problem">
+  <div class="frame">
+    <div class="kicker">The problem (Project D)</div>
+    <h2>Two research questions</h2>
+    <div style="display:flex; flex-direction:column; gap:56px; margin-top:24px;">
+      <p class="big-q"><span class="num">Q1</span>How does a trained shared-parameter team degrade as the <em class="k">freeze probability p</em> and the <em class="k">freeze duration k</em> grow?</p>
+      <p class="big-q"><span class="num">Q2</span>Can we recover performance by giving each agent information about the others that is <em class="k">anonymous</em> and <em class="k">non-ordered</em>?</p>
+    </div>
+    <p class="small" style="margin-top:auto;">Constraints from the project stub: full parameter sharing, no communication, VMAS balance (wheel optional).</p>
+  </div>
+</section>
+
+<!-- === SLIDE 4: VMAS BALANCE === -->
+<section class="slide" data-section="Environment">
+  <div class="frame">
+    <div class="kicker">Environment</div>
+    <h2>VMAS balance: carry a package to a goal on a shared beam</h2>
+    <div class="row" style="flex:1;">
+      <div class="col" style="flex:0 0 900px;">
+        <svg class="dg" viewBox="0 0 900 640" aria-label="Balance scenario diagram">
+          <rect class="paper2" x="0" y="0" width="900" height="640" rx="16"/>
+          <rect x="40" y="560" width="820" height="40" style="fill:var(--rule)"/>
+          <text x="450" y="588" text-anchor="middle" class="lbl">floor: touching it ends the episode with −10</text>
+          <circle class="goal" cx="250" cy="140" r="34"/>
+          <text x="250" y="80" text-anchor="middle" class="lbl-strong">goal</text>
+          <line x1="230" y1="470" x2="670" y2="470" stroke-width="10" class="ink"/>
+          <circle class="pkg" cx="560" cy="434" r="31"/>
+          <text x="560" y="380" text-anchor="middle" class="lbl-strong">package (mass 5)</text>
+          <g>
+            <circle class="agent" cx="245" cy="500" r="20"/><circle class="agent" cx="388" cy="500" r="20"/>
+            <circle class="agent" cx="531" cy="500" r="20"/><circle class="agent" cx="655" cy="500" r="20"/>
+          </g>
+          <text x="450" y="545" text-anchor="middle" class="lbl">4 agents push the beam from below</text>
+          <path class="muted" d="M780 300 L780 400" stroke-width="3" marker-end="url(#arrowMuted)"/>
+          <text x="790" y="290" class="lbl">gravity</text>
+          <path class="accent" d="M540 405 C 470 300, 340 200, 290 165" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#arrowAccent)"/>
+          <defs>
+            <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--muted)"/></marker>
+            <marker id="arrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--accent)"/></marker>
+          </defs>
+        </svg>
+      </div>
+      <div class="col">
+        <ul class="clean" style="margin-top:6px;">
+          <li><b>Action:</b> a 2-D force per agent, continuous.</li>
+          <li><b>Observation</b> (16 numbers): own position and velocity, where the package, beam and goal are, and how the beam moves and tilts.</li>
+          <li><b>Shared reward:</b> 100 × how much closer the package got to the goal this step; −10 if anything hits the floor.</li>
+          <li>100 steps per episode, 600 episodes run in parallel.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === SLIDE 5: THE FREEZE EVENT === -->
+<section class="slide" data-section="Freeze model">
+  <div class="frame">
+    <div class="kicker">The modification</div>
+    <h2>A freeze event: the agent decides, but nothing happens</h2>
+    <svg class="dg" viewBox="0 0 1680 470" style="width:1680px; height:470px;" aria-label="Freeze timeline diagram">
+      <defs>
+        <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink-2)"/></marker>
+      </defs>
+      <!-- lanes -->
+      <g id="freezeLanes"></g>
+      <line x1="160" y1="395" x2="1600" y2="395" class="muted" stroke-width="2" marker-end="url(#arrowInk)"/>
+      <text x="1610" y="402" class="lbl">time step</text>
+      <text x="40" y="440" class="lbl">each step, if nobody is frozen: start a freeze with probability p on a uniformly random agent; it lasts k steps (here k = 10)</text>
+    </svg>
+    <div class="row" style="margin-top:22px; gap:40px;">
+      <div class="card col"><h3>Still perceives</h3><p>Normal observation, every step. Never told it is frozen.</p></div>
+      <div class="card col"><h3>Still decides</h3><p>The shared policy outputs an action as usual.</p></div>
+      <div class="card col" style="border-color:var(--accent);"><h3 style="color:var(--accent)">Not applied</h3><p>Applied force is replaced by zero. Gravity and contacts still act.</p></div>
+      <div class="card col"><h3>One at a time</h3><p>No new freeze starts while one is active.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- === SLIDE 6: STARTING ALGORITHM === -->
+<section class="slide" data-section="Algorithm">
+  <div class="frame">
+    <div class="kicker">Starting algorithm</div>
+    <h2>MAPPO with full parameter sharing</h2>
+    <div class="row" style="flex:1;">
+      <div class="col" style="flex:0 0 940px;">
+        <svg class="dg" viewBox="0 0 940 600" aria-label="MAPPO with shared actor and centralised critic">
+          <defs><marker id="arrowInk2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink-2)"/></marker></defs>
+          <g id="mappoDiagram"></g>
+        </svg>
+      </div>
+      <div class="col">
+        <ul class="clean">
+          <li><b>Shared actor</b>: one network, used by all 4 agents on their own observation. Decentralised execution, no messages.</li>
+          <li><b>Centralised critic</b> sees all observations, but only during training.</li>
+          <li>PPO clipped updates; settings copied from BenchMARL's tuned VMAS config.</li>
+          <li>Written from scratch (one file, under 200 lines) so I can explain every line.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === SLIDE 7: EXPERIMENTAL DESIGN === -->
+<section class="slide" data-section="Design">
+  <div class="frame">
+    <div class="kicker">Experimental design · fixed before results</div>
+    <h2>Six planned training conditions, one evaluation grid</h2>
+    <div class="row">
+      <div class="col" style="flex:0 0 1060px;">
+        <table class="t">
+          <tr><th>Condition</th><th>Extra input to the actor</th><th>Freezes in training</th></tr>
+          <tr><td><span class="swatch" style="background:var(--s-baseline)"></span>baseline</td><td>none</td><td>no</td></tr>
+          <tr><td><span class="swatch" style="background:var(--s-naive)"></span>naive</td><td>none</td><td>p = 0.05, k = 10</td></tr>
+          <tr><td><span class="swatch" style="background:var(--s-mean_freeze)"></span>mean</td><td>mean of others' relative position and velocity</td><td>p = 0.05, k = 10</td></tr>
+          <tr><td><span class="swatch" style="background:var(--s-set_freeze)"></span>set</td><td>shuffled set of others, DeepSets sum</td><td>p = 0.05, k = 10</td></tr>
+          <tr><td class="small" colspan="3">+ controls: mean and set trained without freezes</td></tr>
+          <tr><td class="small" colspan="3">+ exploratory, added after seeing naive: naive with frozen agents left out of the policy loss</td></tr>
+        </table>
+      </div>
+      <div class="col">
+        <div class="card" style="margin-bottom:26px;"><h3>Grid</h3><p>p ∈ {0, 0.01, 0.02, 0.05, 0.1, 0.2}<br>k ∈ {5, 10, 20}</p></div>
+        <div class="card"><h3>Measure</h3><p>Return (primary), fall rate. 1000 episodes per cell, 3 seeds, 95% intervals over seeds. Same freeze events for every policy.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === SLIDE 8: PRELIMINARY RESULT — BASELINE LEARNS === -->
+<section class="slide" data-section="Preliminary results">
+  <div class="frame">
+    <div class="kicker">Preliminary result 1</div>
+    <span class="tag prelim">preliminary · 3 seeds</span>
+    <h2>The baseline learns balance</h2>
+    <div class="row" style="flex:1; gap:56px;">
+      <div class="col" style="flex:0 0 1080px; display:flex; flex-direction:column;">
+        <div id="chartLearning" style="flex:1; min-height:0;"></div>
+        <div class="legend" id="legendLearning" style="margin-top:10px;"></div>
+      </div>
+      <div class="col">
+        <table class="t" id="referenceTable"></table>
+        <p class="note" style="margin-top:22px;" id="costNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === SLIDE 9: PRELIMINARY RESULT — DEGRADATION === -->
+<section class="slide" data-section="Preliminary results">
+  <div class="frame">
+    <div class="kicker">Preliminary result 2 · Q1</div>
+    <span class="tag prelim">preliminary · 3 seeds</span>
+    <h2 id="degradeTitle">Freezes hurt, and longer freezes hurt more</h2>
+    <div class="row" style="flex:1; min-height:0; gap:40px;">
+      <div class="col" id="chartDegrade"></div>
+      <div class="col" id="chartCollapse"></div>
+    </div>
+    <div class="row" style="margin-top:6px; gap:40px; align-items:baseline;">
+      <div class="legend col" id="legendDegrade"></div>
+      <p class="note col" id="collapseNote"></p>
+    </div>
+  </div>
+</section>
+
+<!-- === SLIDE 10: RECOVERY IDEA === -->
+<section class="slide" data-section="Recovery">
+  <div class="frame">
+    <div class="kicker">Q2 · recovery idea</div>
+    <h2>Tell each agent about the team, without names or order</h2>
+    <svg class="dg" viewBox="0 0 1680 560" style="width:1680px; height:560px;" aria-label="Mean pooling and DeepSets pooling of other agents">
+      <g id="poolDiagram"></g>
+    </svg>
+    <p class="small" style="margin-top:12px;">Anonymous: no agent IDs. Non-ordered: swapping two teammates gives exactly the same input (unit-tested).</p>
+  </div>
+</section>
+
+<!-- === SLIDE 11: PRELIMINARY RESULT — RECOVERY === -->
+<section class="slide" data-section="Preliminary results">
+  <div class="frame">
+    <div class="kicker">Preliminary result 3 · Q2</div>
+    <span class="tag prelim">preliminary · 3 seeds</span>
+    <h2 id="recoveryTitle">Does anonymous team information help?</h2>
+    <div id="chartRecovery" style="flex:1; min-height:0;"></div>
+    <div class="row" style="margin-top:8px; gap:40px; align-items:center;">
+      <p class="note col" id="recoveryNote"></p>
+      <div class="card col" id="saturationCard" style="flex:0 0 760px; padding:20px 28px; display:none;">
+        <p class="small" id="saturationText" style="font-size:25px;"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === SLIDE 12: PLAN, TIMELINE, RISKS === -->
+<section class="slide" data-section="Plan">
+  <div class="frame">
+    <div class="kicker">Plan to the final defence</div>
+    <h2>Timeline and risks</h2>
+    <div class="row">
+      <div class="col">
+        <table class="t">
+          <tr><th>When</th><th>What</th></tr>
+          <tr><td>Oct 13–14</td><td>Environment, baseline, freeze model, 7 conditions × 3 seeds, full grid ✓</td></tr>
+          <tr><td>~Oct 20 (TBC)</td><td>Proposal document and this video</td></tr>
+          <tr><td>After the fall break</td><td>Act on feedback; 5 seeds; learning-rate and entropy checks</td></tr>
+          <tr><td>November</td><td>"Headroom" variant where compensation is possible; re-test Q2 there; test the frozen-fraction pattern; wheel if time</td></tr>
+          <tr><td>Week 13</td><td>Report, packaged code, 30–40 min defence</td></tr>
+        </table>
+      </div>
+      <div class="col">
+        <ul class="clean">
+          <li class="small"><b>Success rate is ~0 for every policy</b> (goal too far for 100 steps): use return and fall rate.</li>
+          <li class="small"><b>Agents already push at the force limit</b>, so balance may not allow compensation: cap the package's speed so three agents can reach it, then re-test.</li>
+          <li class="small"><b>Seed variance:</b> 5 seeds; always report intervals.</li>
+          <li class="small"><b>Settings tuned without freezes:</b> small sweep for the freeze-trained runs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === SLIDE 13: AI USE === -->
+<section class="slide" data-section="AI use">
+  <div class="frame">
+    <div class="kicker">AI-use statement</div>
+    <h2>How I used AI on this project</h2>
+    <div class="row">
+      <div class="col">
+        <ul class="clean">
+          <li>Tool: <b>Claude Code</b> (Anthropic), an AI coding assistant.</li>
+          <li>Used for: setting up the Python environment, first drafts of the code and unit tests, running the training and evaluation scripts, and first drafts of the proposal, slides and this script.</li>
+          <li>Every number shown comes from a logged run in the repository, with its run ID and config.</li>
+        </ul>
+      </div>
+      <div class="col" style="flex:0 0 640px;">
+        <div class="card"><h3>What stays mine</h3><p>The choice of project and scope, checking the code and results, and every decision I defend in Q and A. I am responsible for all of it and can explain every file.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === SLIDE 14: SUMMARY === -->
+<section class="slide" data-section="Summary">
+  <div class="frame">
+    <div class="kicker">Summary</div>
+    <h2>Where the project stands</h2>
+    <ul class="clean" id="summaryList" style="margin-top:10px;">
+      <li>Freeze model specified, implemented in a VMAS scenario hook, and unit-tested.</li>
+      <li>Shared-parameter MAPPO learns balance (3 seeds).</li>
+      <li id="summaryQ1">Q1: degradation measured over p and k.</li>
+      <li id="summaryQ2">Q2: two anonymous, order-free recovery inputs trained and compared.</li>
+      <li>Next: a variant where compensation is physically possible, 5 seeds, and explaining <em class="k">why</em>.</li>
+    </ul>
+    <p class="lede" style="margin-top:auto;">Thank you. I am happy to take questions.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script id="slideData" type="application/json">{"learning_curves":{"baseline-seed0":{"condition":"baseline","frames_m":[0.556,1.155,1.755,2.354,2.953,3.551,4.149,4.747,5.346,5.945,6.544,7.143,7.742,8.34,8.94,9.539,10.018],"eval_return":[23.43,49.15,54.01,57.11,57.72,59.4,57.98,58.67,60.73,60.23,60.4,60.46,61.77,60.36,61.38,61.14,59.98]},"baseline-seed1":{"condition":"baseline","frames_m":[0.569,1.168,1.768,2.366,2.965,3.563,4.161,4.759,5.358,5.957,6.556,7.154,7.752,8.351,8.949,9.547,10.026],"eval_return":[31.22,51.19,55.56,56.49,57.48,59.45,57.85,58.74,60.51,59.57,60.39,60.03,59.99,59.54,60.27,59.49,60.27]},"baseline-seed2":{"condition":"baseline","frames_m":[0.562,1.162,1.762,2.361,2.959,3.558,4.156,4.753,5.351,5.949,6.548,7.147,7.746,8.345,8.945,9.543,10.021],"eval_return":[29.51,51.47,54.33,55.34,57.74,58.5,59.94,60.07,59.92,60.5,60.05,60.68,61.27,59.22,61.34,60.48,59.1]},"mean_clean-seed0":{"condition":"mean_clean","frames_m":[0.558,1.158,1.757,2.356,2.954,3.553,4.152,4.752,5.35,5.949,6.549,7.148,7.748,8.346,8.946,9.545,10.024],"eval_return":[24.22,50.15,54.19,58.03,58.55,60.16,58.71,60.79,62.31,61.57,61.81,61.32,62.85,61.89,62.2,62.45,61.26]},"mean_clean-seed1":{"condition":"mean_clean","frames_m":[0.568,1.168,1.768,2.367,2.966,3.565,4.163,4.761,5.359,5.958,6.557,7.156,7.755,8.354,8.953,9.552,10.031],"eval_return":[32.55,50.21,55.85,57.43,59.01,61.12,60.0,60.28,61.15,60.78,61.51,61.64,61.07,60.59,61.41,61.44,61.4]},"mean_clean-seed2":{"condition":"mean_clean","frames_m":[0.567,1.167,1.766,2.365,2.963,3.562,4.161,4.76,5.359,5.959,6.558,7.157,7.756,8.354,8.952,9.551,10.03],"eval_return":[31.71,51.82,54.66,55.71,59.04,59.36,60.27,60.58,60.62,61.42,61.24,61.97,62.26,60.67,62.16,61.61,60.26]},"mean_freeze-seed0":{"condition":"mean_freeze","frames_m":[0.572,1.171,1.771,2.37,2.969,3.568,4.166,4.764,5.362,5.96,6.559,7.157,7.755,8.353,8.951,9.549,10.028],"eval_return":[29.26,45.95,48.83,51.57,52.08,53.21,53.02,53.51,54.59,54.32,53.82,53.13,55.29,54.57,54.99,54.59,52.7]},"mean_freeze-seed1":{"condition":"mean_freeze","frames_m":[0.567,1.166,1.766,2.366,2.965,3.564,4.163,4.76,5.357,5.954,6.552,7.151,7.749,8.347,8.944,9.541,10.019],"eval_return":[27.44,44.24,48.81,50.91,52.56,53.03,52.83,53.5,54.68,53.43,53.65,53.84,53.79,53.85,53.97,53.75,54.13]},"mean_freeze-seed2":{"condition":"mean_freeze","frames_m":[0.566,1.165,1.764,2.364,2.963,3.562,4.16,4.759,5.357,5.955,6.554,7.152,7.751,8.35,8.949,9.548,10.027],"eval_return":[28.9,46.52,48.15,48.97,51.32,52.52,53.63,54.77,53.04,53.09,53.6,53.78,54.37,52.89,54.14,54.17,53.01]},"naive-seed0":{"condition":"naive","frames_m":[0.564,1.163,1.762,2.361,2.961,3.559,4.158,4.756,5.355,5.953,6.552,7.15,7.747,8.344,8.942,9.54,10.019],"eval_return":[22.5,43.7,48.63,50.87,51.45,52.79,52.62,52.93,54.28,53.84,53.93,53.21,55.24,54.04,54.89,54.44,52.57]},"naive-seed1":{"condition":"naive","frames_m":[0.553,1.153,1.752,2.352,2.952,3.55,4.148,4.745,5.343,5.94,6.539,7.137,7.736,8.334,8.933,9.531,10.01],"eval_return":[21.13,42.5,48.83,50.77,51.87,53.03,52.26,53.41,53.76,53.08,53.87,53.75,53.88,53.19,53.82,53.24,53.77]},"naive-seed2":{"condition":"naive","frames_m":[0.561,1.16,1.759,2.359,2.958,3.557,4.155,4.754,5.353,5.951,6.55,7.148,7.746,8.344,8.943,9.541,10.02],"eval_return":[25.9,46.23,48.56,49.05,50.95,52.53,53.46,54.26,53.24,53.84,53.94,54.5,54.08,53.2,54.44,54.66,53.43]},"naive_masked-seed0":{"condition":"naive_masked","frames_m":[0.567,1.166,1.765,2.365,2.965,3.564,4.162,4.76,5.357,5.954,6.552,7.15,7.748,8.346,8.945,9.544,10.023],"eval_return":[21.84,43.89,48.2,50.72,50.99,52.89,52.5,53.3,54.12,53.95,53.76,53.13,55.01,54.13,54.64,54.58,52.6]},"naive_masked-seed1":{"condition":"naive_masked","frames_m":[0.555,1.154,1.753,2.353,2.952,3.551,4.15,4.749,5.348,5.948,6.547,7.145,7.744,8.342,8.94,9.539,10.017],"eval_return":[22.37,43.56,49.26,50.84,51.91,52.77,52.07,52.76,53.68,52.6,53.31,54.02,53.96,52.95,53.59,52.84,53.42]},"naive_masked-seed2":{"condition":"naive_masked","frames_m":[0.568,1.167,1.767,2.366,2.966,3.565,4.164,4.763,5.362,5.961,6.56,7.159,7.758,8.356,8.954,9.553,10.032],"eval_return":[25.88,46.36,49.12,49.11,50.94,51.99,53.13,53.92,52.48,52.55,53.37,54.01,53.27,52.49,54.05,54.22,53.45]},"set_clean-seed0":{"condition":"set_clean","frames_m":[0.564,1.164,1.764,2.363,2.962,3.559,4.158,4.757,5.355,5.955,6.553,7.152,7.751,8.35,8.949,9.548,10.027],"eval_return":[29.45,50.59,55.2,57.29,58.6,60.17,58.79,60.76,62.38,61.53,61.9,61.02,62.58,61.17,61.94,62.03,60.53]},"set_clean-seed1":{"condition":"set_clean","frames_m":[0.576,1.175,1.775,2.374,2.971,3.57,4.168,4.766,5.365,5.964,6.563,7.162,7.761,8.36,8.959,9.558,10.037],"eval_return":[33.55,50.74,55.76,56.61,58.19,59.61,59.49,59.65,61.34,60.41,61.93,61.63,60.85,60.46,61.11,60.48,60.75]},"set_clean-seed2":{"condition":"set_clean","frames_m":[0.571,1.171,1.77,2.369,2.966,3.563,4.161,4.759,5.358,5.956,6.555,7.154,7.753,8.353,8.952,9.552,10.031],"eval_return":[31.01,49.82,53.85,55.54,57.84,58.51,59.62,59.63,59.87,60.44,60.31,61.61,61.5,59.7,61.5,61.28,59.72]},"set_freeze-seed0":{"condition":"set_freeze","frames_m":[0.577,1.176,1.775,2.375,2.974,3.572,4.17,4.768,5.366,5.965,6.563,7.161,7.759,8.357,8.956,9.554,10.033],"eval_return":[31.14,45.42,48.32,51.66,52.55,53.43,52.78,53.16,54.51,54.04,53.57,53.31,54.92,54.51,54.78,54.74,52.74]},"set_freeze-seed1":{"condition":"set_freeze","frames_m":[0.572,1.171,1.77,2.37,2.969,3.567,4.166,4.764,5.361,5.959,6.558,7.157,7.755,8.353,8.951,9.55,10.028],"eval_return":[25.28,44.16,49.08,50.69,52.09,53.49,52.9,53.01,54.51,53.62,54.61,54.1,54.32,53.65,54.34,53.95,54.5]},"set_freeze-seed2":{"condition":"set_freeze","frames_m":[0.577,1.176,1.775,2.374,2.973,3.57,4.167,4.765,5.362,5.96,6.559,7.157,7.756,8.354,8.952,9.55,10.028],"eval_return":[30.02,45.62,47.9,48.91,51.59,52.4,53.66,54.33,53.28,53.82,54.04,54.36,53.87,53.1,54.45,54.0,53.45]}},"training_cost":[{"run_id":"baseline-seed0","frames":10017944,"iterations":168,"wall_minutes":16.3,"git_commit":"0ef5ef0"},{"run_id":"baseline-seed1","frames":10025803,"iterations":168,"wall_minutes":16.4,"git_commit":"0ef5ef0"},{"run_id":"baseline-seed2","frames":10020680,"iterations":168,"wall_minutes":16.4,"git_commit":"0ef5ef0"},{"run_id":"mean_clean-seed0","frames":10023943,"iterations":168,"wall_minutes":16.2,"git_commit":"ab74cd6"},{"run_id":"mean_clean-seed1","frames":10030843,"iterations":168,"wall_minutes":16.3,"git_commit":"ab74cd6"},{"run_id":"mean_clean-seed2","frames":10030070,"iterations":168,"wall_minutes":16.2,"git_commit":"ab74cd6"},{"run_id":"mean_freeze-seed0","frames":10027751,"iterations":168,"wall_minutes":16.0,"git_commit":"d0b4196"},{"run_id":"mean_freeze-seed1","frames":10019342,"iterations":168,"wall_minutes":16.0,"git_commit":"d0b4196"},{"run_id":"mean_freeze-seed2","frames":10026889,"iterations":168,"wall_minutes":16.1,"git_commit":"d0b4196"},{"run_id":"naive-seed0","frames":10019234,"iterations":168,"wall_minutes":16.5,"git_commit":"d0b4196"},{"run_id":"naive-seed1","frames":10010285,"iterations":168,"wall_minutes":16.5,"git_commit":"d0b4196"},{"run_id":"naive-seed2","frames":10020293,"iterations":168,"wall_minutes":16.4,"git_commit":"d0b4196"},{"run_id":"naive_masked-seed0","frames":10023314,"iterations":168,"wall_minutes":16.3,"git_commit":"4968bc8"},{"run_id":"naive_masked-seed1","frames":10017020,"iterations":168,"wall_minutes":16.3,"git_commit":"4968bc8"},{"run_id":"naive_masked-seed2","frames":10031991,"iterations":168,"wall_minutes":16.3,"git_commit":"4968bc8"},{"run_id":"set_clean-seed0","frames":10027056,"iterations":168,"wall_minutes":19.4,"git_commit":"ab74cd6"},{"run_id":"set_clean-seed1","frames":10037044,"iterations":168,"wall_minutes":19.4,"git_commit":"ab74cd6"},{"run_id":"set_clean-seed2","frames":10031122,"iterations":168,"wall_minutes":19.5,"git_commit":"ab74cd6"},{"run_id":"set_freeze-seed0","frames":10032762,"iterations":168,"wall_minutes":20.0,"git_commit":"6c5e4e3"},{"run_id":"set_freeze-seed1","frames":10027934,"iterations":168,"wall_minutes":20.1,"git_commit":"6c5e4e3"},{"run_id":"set_freeze-seed2","frames":10028442,"iterations":168,"wall_minutes":20.1,"git_commit":"6c5e4e3"}],"frozen_fraction_fit":{"baseline":{"intercept":60.75138152686671,"slope":-17.29481440813495,"r2":0.9979238622361242},"mean_clean":{"intercept":61.835605184849186,"slope":-18.82119619269073,"r2":0.9992984763806745},"mean_freeze":{"intercept":59.921658018856526,"slope":-16.761121666484502,"r2":0.9994069797972763},"naive":{"intercept":59.86748368869286,"slope":-16.652720312909018,"r2":0.9992640559343164},"naive_masked":{"intercept":59.70153117785076,"slope":-16.568977967925214,"r2":0.9996142797405407},"set_clean":{"intercept":61.10686071039305,"slope":-21.25897349417781,"r2":0.9985308618746385},"set_freeze":{"intercept":60.14752801089789,"slope":-17.343064424765984,"r2":0.9991645676951157}},"grid":[{"condition":"baseline","freeze_prob":0.0,"freeze_duration":5,"return_mean":60.6711,"return_mean_ci_low":60.1372,"return_mean_ci_high":61.2049,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.011,"fall_rate_ci_low":-0.0028,"fall_rate_ci_high":0.0248,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"baseline","freeze_prob":0.0,"freeze_duration":10,"return_mean":60.6711,"return_mean_ci_low":60.1372,"return_mean_ci_high":61.2049,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.011,"fall_rate_ci_low":-0.0028,"fall_rate_ci_high":0.0248,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"baseline","freeze_prob":0.0,"freeze_duration":20,"return_mean":60.6711,"return_mean_ci_low":60.1372,"return_mean_ci_high":61.2049,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.011,"fall_rate_ci_low":-0.0028,"fall_rate_ci_high":0.0248,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"baseline","freeze_prob":0.01,"freeze_duration":5,"return_mean":59.7752,"return_mean_ci_low":59.3806,"return_mean_ci_high":60.1698,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.012,"fall_rate_ci_low":0.0021,"fall_rate_ci_high":0.0219,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0482,"frozen_fraction_ci_low":0.048,"frozen_fraction_ci_high":0.0484,"n_seeds":3},{"condition":"baseline","freeze_prob":0.01,"freeze_duration":10,"return_mean":59.117,"return_mean_ci_low":58.9489,"return_mean_ci_high":59.285,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.012,"fall_rate_ci_low":0.0054,"fall_rate_ci_high":0.0186,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.089,"frozen_fraction_ci_low":0.0885,"frozen_fraction_ci_high":0.0894,"n_seeds":3},{"condition":"baseline","freeze_prob":0.01,"freeze_duration":20,"return_mean":58.1074,"return_mean_ci_low":57.8376,"return_mean_ci_high":58.3773,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0133,"fall_rate_ci_low":0.0062,"fall_rate_ci_high":0.0205,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1555,"frozen_fraction_ci_low":0.1548,"frozen_fraction_ci_high":0.1562,"n_seeds":3},{"condition":"baseline","freeze_prob":0.02,"freeze_duration":5,"return_mean":59.1369,"return_mean_ci_low":58.7197,"return_mean_ci_high":59.5542,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.012,"fall_rate_ci_low":-0.0018,"fall_rate_ci_high":0.0258,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0908,"frozen_fraction_ci_low":0.0905,"frozen_fraction_ci_high":0.091,"n_seeds":3},{"condition":"baseline","freeze_prob":0.02,"freeze_duration":10,"return_mean":58.0314,"return_mean_ci_low":57.7571,"return_mean_ci_high":58.3058,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.011,"fall_rate_ci_low":-0.0041,"fall_rate_ci_high":0.0261,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1636,"frozen_fraction_ci_low":0.1634,"frozen_fraction_ci_high":0.1638,"n_seeds":3},{"condition":"baseline","freeze_prob":0.02,"freeze_duration":20,"return_mean":56.3701,"return_mean_ci_low":56.111,"return_mean_ci_high":56.6292,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.012,"fall_rate_ci_low":0.0077,"fall_rate_ci_high":0.0163,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2704,"frozen_fraction_ci_low":0.2696,"frozen_fraction_ci_high":0.2713,"n_seeds":3},{"condition":"baseline","freeze_prob":0.05,"freeze_duration":5,"return_mean":57.2315,"return_mean_ci_low":56.8374,"return_mean_ci_high":57.6257,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0103,"fall_rate_ci_low":0.0016,"fall_rate_ci_high":0.0191,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2038,"frozen_fraction_ci_low":0.2037,"frozen_fraction_ci_high":0.204,"n_seeds":3},{"condition":"baseline","freeze_prob":0.05,"freeze_duration":10,"return_mean":55.2019,"return_mean_ci_low":54.9378,"return_mean_ci_high":55.4661,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0133,"fall_rate_ci_low":0.0033,"fall_rate_ci_high":0.0234,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3328,"frozen_fraction_ci_low":0.3324,"frozen_fraction_ci_high":0.3333,"n_seeds":3},{"condition":"baseline","freeze_prob":0.05,"freeze_duration":20,"return_mean":52.6082,"return_mean_ci_low":52.4984,"return_mean_ci_high":52.7181,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0193,"fall_rate_ci_low":0.0117,"fall_rate_ci_high":0.0269,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.4873,"frozen_fraction_ci_low":0.4872,"frozen_fraction_ci_high":0.4875,"n_seeds":3},{"condition":"baseline","freeze_prob":0.1,"freeze_duration":5,"return_mean":54.7317,"return_mean_ci_low":54.3923,"return_mean_ci_high":55.0711,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.01,"fall_rate_ci_low":-0.0014,"fall_rate_ci_high":0.0214,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3523,"frozen_fraction_ci_low":0.3518,"frozen_fraction_ci_high":0.3529,"n_seeds":3},{"condition":"baseline","freeze_prob":0.1,"freeze_duration":10,"return_mean":51.9746,"return_mean_ci_low":51.3929,"return_mean_ci_high":52.5563,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0153,"fall_rate_ci_low":0.001,"fall_rate_ci_high":0.0297,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5156,"frozen_fraction_ci_low":0.5154,"frozen_fraction_ci_high":0.5157,"n_seeds":3},{"condition":"baseline","freeze_prob":0.1,"freeze_duration":20,"return_mean":49.3774,"return_mean_ci_low":48.7672,"return_mean_ci_high":49.9876,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0247,"fall_rate_ci_low":0.0072,"fall_rate_ci_high":0.0421,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.6707,"frozen_fraction_ci_low":0.6706,"frozen_fraction_ci_high":0.6708,"n_seeds":3},{"condition":"baseline","freeze_prob":0.2,"freeze_duration":5,"return_mean":50.8227,"return_mean_ci_low":50.1176,"return_mean_ci_high":51.5279,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.02,"fall_rate_ci_low":0.0012,"fall_rate_ci_high":0.0388,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5504,"frozen_fraction_ci_low":0.5503,"frozen_fraction_ci_high":0.5505,"n_seeds":3},{"condition":"baseline","freeze_prob":0.2,"freeze_duration":10,"return_mean":48.0693,"return_mean_ci_low":47.2431,"return_mean_ci_high":48.8954,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.025,"fall_rate_ci_low":0.0047,"fall_rate_ci_high":0.0453,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.7062,"frozen_fraction_ci_low":0.706,"frozen_fraction_ci_high":0.7063,"n_seeds":3},{"condition":"baseline","freeze_prob":0.2,"freeze_duration":20,"return_mean":46.6229,"return_mean_ci_low":45.8874,"return_mean_ci_high":47.3585,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.028,"fall_rate_ci_low":0.0086,"fall_rate_ci_high":0.0474,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.8178,"frozen_fraction_ci_low":0.8174,"frozen_fraction_ci_high":0.8183,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.0,"freeze_duration":5,"return_mean":61.9683,"return_mean_ci_low":61.2536,"return_mean_ci_high":62.6831,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0023,"fall_rate_ci_low":0.0009,"fall_rate_ci_high":0.0038,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.0,"freeze_duration":10,"return_mean":61.9683,"return_mean_ci_low":61.2536,"return_mean_ci_high":62.6831,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0023,"fall_rate_ci_low":0.0009,"fall_rate_ci_high":0.0038,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.0,"freeze_duration":20,"return_mean":61.9683,"return_mean_ci_low":61.2536,"return_mean_ci_high":62.6831,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0023,"fall_rate_ci_low":0.0009,"fall_rate_ci_high":0.0038,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.01,"freeze_duration":5,"return_mean":60.9618,"return_mean_ci_low":60.4583,"return_mean_ci_high":61.4653,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0027,"fall_rate_ci_low":-0.0002,"fall_rate_ci_high":0.0055,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0483,"frozen_fraction_ci_low":0.0482,"frozen_fraction_ci_high":0.0483,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.01,"freeze_duration":10,"return_mean":60.1659,"return_mean_ci_low":59.8008,"return_mean_ci_high":60.531,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.004,"fall_rate_ci_low":0.0015,"fall_rate_ci_high":0.0065,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0894,"frozen_fraction_ci_low":0.0889,"frozen_fraction_ci_high":0.0899,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.01,"freeze_duration":20,"return_mean":58.8963,"return_mean_ci_low":58.2224,"return_mean_ci_high":59.5702,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0087,"fall_rate_ci_low":-0.0001,"fall_rate_ci_high":0.0174,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1566,"frozen_fraction_ci_low":0.1558,"frozen_fraction_ci_high":0.1573,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.02,"freeze_duration":5,"return_mean":60.0683,"return_mean_ci_low":59.6656,"return_mean_ci_high":60.471,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0027,"fall_rate_ci_low":-0.0025,"fall_rate_ci_high":0.0078,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0908,"frozen_fraction_ci_low":0.0907,"frozen_fraction_ci_high":0.0908,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.02,"freeze_duration":10,"return_mean":58.7199,"return_mean_ci_low":58.0654,"return_mean_ci_high":59.3744,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0053,"fall_rate_ci_low":-0.0069,"fall_rate_ci_high":0.0176,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1638,"frozen_fraction_ci_low":0.1634,"frozen_fraction_ci_high":0.1642,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.02,"freeze_duration":20,"return_mean":56.727,"return_mean_ci_low":55.8743,"return_mean_ci_high":57.5796,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0123,"fall_rate_ci_low":-0.007,"fall_rate_ci_high":0.0316,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2714,"frozen_fraction_ci_low":0.2709,"frozen_fraction_ci_high":0.2718,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.05,"freeze_duration":5,"return_mean":57.8385,"return_mean_ci_low":57.6227,"return_mean_ci_high":58.0543,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.005,"fall_rate_ci_low":-0.004,"fall_rate_ci_high":0.014,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2038,"frozen_fraction_ci_low":0.2036,"frozen_fraction_ci_high":0.204,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.05,"freeze_duration":10,"return_mean":55.4047,"return_mean_ci_low":54.926,"return_mean_ci_high":55.8834,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0087,"fall_rate_ci_low":-0.0093,"fall_rate_ci_high":0.0266,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3329,"frozen_fraction_ci_low":0.3324,"frozen_fraction_ci_high":0.3335,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.05,"freeze_duration":20,"return_mean":52.7057,"return_mean_ci_low":51.7619,"return_mean_ci_high":53.6496,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.02,"fall_rate_ci_low":-0.0058,"fall_rate_ci_high":0.0458,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.4875,"frozen_fraction_ci_low":0.4871,"frozen_fraction_ci_high":0.4879,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.1,"freeze_duration":5,"return_mean":55.0334,"return_mean_ci_low":54.7334,"return_mean_ci_high":55.3335,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.005,"fall_rate_ci_low":0.0025,"fall_rate_ci_high":0.0075,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3522,"frozen_fraction_ci_low":0.352,"frozen_fraction_ci_high":0.3523,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.1,"freeze_duration":10,"return_mean":52.0946,"return_mean_ci_low":51.7567,"return_mean_ci_high":52.4326,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0097,"fall_rate_ci_low":-0.0028,"fall_rate_ci_high":0.0222,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5156,"frozen_fraction_ci_low":0.5151,"frozen_fraction_ci_high":0.5161,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.1,"freeze_duration":20,"return_mean":49.3595,"return_mean_ci_low":48.2931,"return_mean_ci_high":50.4258,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0237,"fall_rate_ci_low":-0.0158,"fall_rate_ci_high":0.0631,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.6701,"frozen_fraction_ci_low":0.6694,"frozen_fraction_ci_high":0.6709,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.2,"freeze_duration":5,"return_mean":51.2592,"return_mean_ci_low":50.9365,"return_mean_ci_high":51.5819,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0083,"fall_rate_ci_low":0.0069,"fall_rate_ci_high":0.0098,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5505,"frozen_fraction_ci_low":0.55,"frozen_fraction_ci_high":0.5509,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.2,"freeze_duration":10,"return_mean":48.4778,"return_mean_ci_low":48.3539,"return_mean_ci_high":48.6016,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.014,"fall_rate_ci_low":-0.0015,"fall_rate_ci_high":0.0295,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.7059,"frozen_fraction_ci_low":0.7052,"frozen_fraction_ci_high":0.7067,"n_seeds":3},{"condition":"mean_clean","freeze_prob":0.2,"freeze_duration":20,"return_mean":46.7246,"return_mean_ci_low":45.6881,"return_mean_ci_high":47.761,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.023,"fall_rate_ci_low":-0.018,"fall_rate_ci_high":0.064,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.8179,"frozen_fraction_ci_low":0.8175,"frozen_fraction_ci_high":0.8182,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.0,"freeze_duration":5,"return_mean":59.8066,"return_mean_ci_low":59.2624,"return_mean_ci_high":60.3508,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0073,"fall_rate_ci_low":-0.0063,"fall_rate_ci_high":0.021,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.0,"freeze_duration":10,"return_mean":59.8066,"return_mean_ci_low":59.2624,"return_mean_ci_high":60.3508,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0073,"fall_rate_ci_low":-0.0063,"fall_rate_ci_high":0.021,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.0,"freeze_duration":20,"return_mean":59.8066,"return_mean_ci_low":59.2624,"return_mean_ci_high":60.3508,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0073,"fall_rate_ci_low":-0.0063,"fall_rate_ci_high":0.021,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.01,"freeze_duration":5,"return_mean":59.0764,"return_mean_ci_low":58.5058,"return_mean_ci_high":59.6469,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0057,"fall_rate_ci_low":-0.0055,"fall_rate_ci_high":0.0169,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0482,"frozen_fraction_ci_low":0.0481,"frozen_fraction_ci_high":0.0484,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.01,"freeze_duration":10,"return_mean":58.3956,"return_mean_ci_low":57.8957,"return_mean_ci_high":58.8954,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.006,"fall_rate_ci_low":-0.0054,"fall_rate_ci_high":0.0174,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0892,"frozen_fraction_ci_low":0.0891,"frozen_fraction_ci_high":0.0893,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.01,"freeze_duration":20,"return_mean":57.2711,"return_mean_ci_low":56.7313,"return_mean_ci_high":57.8109,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.012,"fall_rate_ci_low":0.003,"fall_rate_ci_high":0.021,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1559,"frozen_fraction_ci_low":0.1558,"frozen_fraction_ci_high":0.1561,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.02,"freeze_duration":5,"return_mean":58.4685,"return_mean_ci_low":58.0436,"return_mean_ci_high":58.8933,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0067,"fall_rate_ci_low":-0.0075,"fall_rate_ci_high":0.0208,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0908,"frozen_fraction_ci_low":0.0906,"frozen_fraction_ci_high":0.0911,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.02,"freeze_duration":10,"return_mean":57.2758,"return_mean_ci_low":56.9268,"return_mean_ci_high":57.6247,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0087,"fall_rate_ci_low":-0.0073,"fall_rate_ci_high":0.0246,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1636,"frozen_fraction_ci_low":0.1634,"frozen_fraction_ci_high":0.1639,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.02,"freeze_duration":20,"return_mean":55.5453,"return_mean_ci_low":54.8228,"return_mean_ci_high":56.2679,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0143,"fall_rate_ci_low":-0.0006,"fall_rate_ci_high":0.0293,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.271,"frozen_fraction_ci_low":0.2707,"frozen_fraction_ci_high":0.2713,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.05,"freeze_duration":5,"return_mean":56.5253,"return_mean_ci_low":56.2638,"return_mean_ci_high":56.7868,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0077,"fall_rate_ci_low":-0.0038,"fall_rate_ci_high":0.0191,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2039,"frozen_fraction_ci_low":0.2038,"frozen_fraction_ci_high":0.2039,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.05,"freeze_duration":10,"return_mean":54.4013,"return_mean_ci_low":53.9763,"return_mean_ci_high":54.8264,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0117,"fall_rate_ci_low":0.0079,"fall_rate_ci_high":0.0155,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3327,"frozen_fraction_ci_low":0.3323,"frozen_fraction_ci_high":0.3332,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.05,"freeze_duration":20,"return_mean":51.8444,"return_mean_ci_low":51.3758,"return_mean_ci_high":52.313,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.018,"fall_rate_ci_low":0.0155,"fall_rate_ci_high":0.0205,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.4873,"frozen_fraction_ci_low":0.4869,"frozen_fraction_ci_high":0.4878,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.1,"freeze_duration":5,"return_mean":54.2031,"return_mean_ci_low":53.8744,"return_mean_ci_high":54.5317,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0047,"fall_rate_ci_low":0.0009,"fall_rate_ci_high":0.0085,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3521,"frozen_fraction_ci_low":0.3519,"frozen_fraction_ci_high":0.3523,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.1,"freeze_duration":10,"return_mean":51.3756,"return_mean_ci_low":51.1734,"return_mean_ci_high":51.5778,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.012,"fall_rate_ci_low":0.0012,"fall_rate_ci_high":0.0228,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5151,"frozen_fraction_ci_low":0.5146,"frozen_fraction_ci_high":0.5156,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.1,"freeze_duration":20,"return_mean":48.6333,"return_mean_ci_low":48.3899,"return_mean_ci_high":48.8767,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0277,"fall_rate_ci_low":0.0115,"fall_rate_ci_high":0.0438,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.6706,"frozen_fraction_ci_low":0.6702,"frozen_fraction_ci_high":0.671,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.2,"freeze_duration":5,"return_mean":50.7153,"return_mean_ci_low":50.5181,"return_mean_ci_high":50.9125,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0097,"fall_rate_ci_low":-0.0049,"fall_rate_ci_high":0.0242,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5503,"frozen_fraction_ci_low":0.55,"frozen_fraction_ci_high":0.5507,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.2,"freeze_duration":10,"return_mean":47.8565,"return_mean_ci_low":47.5498,"return_mean_ci_high":48.1631,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0223,"fall_rate_ci_low":0.0035,"fall_rate_ci_high":0.0411,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.706,"frozen_fraction_ci_low":0.7055,"frozen_fraction_ci_high":0.7065,"n_seeds":3},{"condition":"mean_freeze","freeze_prob":0.2,"freeze_duration":20,"return_mean":46.158,"return_mean_ci_low":46.0657,"return_mean_ci_high":46.2504,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0267,"fall_rate_ci_low":0.013,"fall_rate_ci_high":0.0403,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.8177,"frozen_fraction_ci_low":0.8174,"frozen_fraction_ci_high":0.8179,"n_seeds":3},{"condition":"naive","freeze_prob":0.0,"freeze_duration":5,"return_mean":59.7854,"return_mean_ci_low":59.1263,"return_mean_ci_high":60.4445,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0133,"fall_rate_ci_low":-0.0055,"fall_rate_ci_high":0.0321,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"naive","freeze_prob":0.0,"freeze_duration":10,"return_mean":59.7854,"return_mean_ci_low":59.1263,"return_mean_ci_high":60.4445,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0133,"fall_rate_ci_low":-0.0055,"fall_rate_ci_high":0.0321,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"naive","freeze_prob":0.0,"freeze_duration":20,"return_mean":59.7854,"return_mean_ci_low":59.1263,"return_mean_ci_high":60.4445,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0133,"fall_rate_ci_low":-0.0055,"fall_rate_ci_high":0.0321,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"naive","freeze_prob":0.01,"freeze_duration":5,"return_mean":58.9805,"return_mean_ci_low":58.4314,"return_mean_ci_high":59.5297,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0117,"fall_rate_ci_low":-0.002,"fall_rate_ci_high":0.0253,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0482,"frozen_fraction_ci_low":0.048,"frozen_fraction_ci_high":0.0484,"n_seeds":3},{"condition":"naive","freeze_prob":0.01,"freeze_duration":10,"return_mean":58.3834,"return_mean_ci_low":57.9736,"return_mean_ci_high":58.7933,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0107,"fall_rate_ci_low":-0.0018,"fall_rate_ci_high":0.0232,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0891,"frozen_fraction_ci_low":0.0888,"frozen_fraction_ci_high":0.0894,"n_seeds":3},{"condition":"naive","freeze_prob":0.01,"freeze_duration":20,"return_mean":57.3305,"return_mean_ci_low":56.8609,"return_mean_ci_high":57.8002,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.013,"fall_rate_ci_low":-0.0008,"fall_rate_ci_high":0.0268,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1557,"frozen_fraction_ci_low":0.1553,"frozen_fraction_ci_high":0.156,"n_seeds":3},{"condition":"naive","freeze_prob":0.02,"freeze_duration":5,"return_mean":58.3146,"return_mean_ci_low":57.8252,"return_mean_ci_high":58.804,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0113,"fall_rate_ci_low":-0.0038,"fall_rate_ci_high":0.0265,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0908,"frozen_fraction_ci_low":0.0906,"frozen_fraction_ci_high":0.091,"n_seeds":3},{"condition":"naive","freeze_prob":0.02,"freeze_duration":10,"return_mean":57.2215,"return_mean_ci_low":56.9455,"return_mean_ci_high":57.4976,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.01,"fall_rate_ci_low":0.001,"fall_rate_ci_high":0.019,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1636,"frozen_fraction_ci_low":0.1635,"frozen_fraction_ci_high":0.1638,"n_seeds":3},{"condition":"naive","freeze_prob":0.02,"freeze_duration":20,"return_mean":55.4915,"return_mean_ci_low":55.114,"return_mean_ci_high":55.869,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0133,"fall_rate_ci_low":0.0008,"fall_rate_ci_high":0.0258,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2706,"frozen_fraction_ci_low":0.2703,"frozen_fraction_ci_high":0.2709,"n_seeds":3},{"condition":"naive","freeze_prob":0.05,"freeze_duration":5,"return_mean":56.5532,"return_mean_ci_low":56.0488,"return_mean_ci_high":57.0575,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.007,"fall_rate_ci_low":-0.0079,"fall_rate_ci_high":0.0219,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2038,"frozen_fraction_ci_low":0.2037,"frozen_fraction_ci_high":0.2039,"n_seeds":3},{"condition":"naive","freeze_prob":0.05,"freeze_duration":10,"return_mean":54.3679,"return_mean_ci_low":53.9757,"return_mean_ci_high":54.76,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0113,"fall_rate_ci_low":0.0037,"fall_rate_ci_high":0.0189,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3328,"frozen_fraction_ci_low":0.3323,"frozen_fraction_ci_high":0.3332,"n_seeds":3},{"condition":"naive","freeze_prob":0.05,"freeze_duration":20,"return_mean":51.8642,"return_mean_ci_low":51.4224,"return_mean_ci_high":52.306,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0137,"fall_rate_ci_low":-0.0,"fall_rate_ci_high":0.0273,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.4872,"frozen_fraction_ci_low":0.4868,"frozen_fraction_ci_high":0.4876,"n_seeds":3},{"condition":"naive","freeze_prob":0.1,"freeze_duration":5,"return_mean":54.1056,"return_mean_ci_low":53.6703,"return_mean_ci_high":54.5408,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.006,"fall_rate_ci_low":0.0035,"fall_rate_ci_high":0.0085,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3521,"frozen_fraction_ci_low":0.352,"frozen_fraction_ci_high":0.3522,"n_seeds":3},{"condition":"naive","freeze_prob":0.1,"freeze_duration":10,"return_mean":51.3549,"return_mean_ci_low":50.8578,"return_mean_ci_high":51.852,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.01,"fall_rate_ci_low":0.0014,"fall_rate_ci_high":0.0186,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5155,"frozen_fraction_ci_low":0.5152,"frozen_fraction_ci_high":0.5158,"n_seeds":3},{"condition":"naive","freeze_prob":0.1,"freeze_duration":20,"return_mean":48.9133,"return_mean_ci_low":48.3213,"return_mean_ci_high":49.5052,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0113,"fall_rate_ci_low":-0.0014,"fall_rate_ci_high":0.0241,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.6704,"frozen_fraction_ci_low":0.67,"frozen_fraction_ci_high":0.6708,"n_seeds":3},{"condition":"naive","freeze_prob":0.2,"freeze_duration":5,"return_mean":50.563,"return_mean_ci_low":50.0944,"return_mean_ci_high":51.0316,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.01,"fall_rate_ci_low":0.0034,"fall_rate_ci_high":0.0166,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5505,"frozen_fraction_ci_low":0.5502,"frozen_fraction_ci_high":0.5508,"n_seeds":3},{"condition":"naive","freeze_prob":0.2,"freeze_duration":10,"return_mean":47.827,"return_mean_ci_low":47.4166,"return_mean_ci_high":48.2374,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.014,"fall_rate_ci_low":-0.0009,"fall_rate_ci_high":0.0289,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.7058,"frozen_fraction_ci_low":0.7056,"frozen_fraction_ci_high":0.706,"n_seeds":3},{"condition":"naive","freeze_prob":0.2,"freeze_duration":20,"return_mean":46.1639,"return_mean_ci_low":45.6031,"return_mean_ci_high":46.7247,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0163,"fall_rate_ci_low":-0.003,"fall_rate_ci_high":0.0356,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.8179,"frozen_fraction_ci_low":0.8176,"frozen_fraction_ci_high":0.8183,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.0,"freeze_duration":5,"return_mean":59.676,"return_mean_ci_low":58.5161,"return_mean_ci_high":60.8359,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0123,"fall_rate_ci_low":0.0085,"fall_rate_ci_high":0.0161,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.0,"freeze_duration":10,"return_mean":59.676,"return_mean_ci_low":58.5161,"return_mean_ci_high":60.8359,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0123,"fall_rate_ci_low":0.0085,"fall_rate_ci_high":0.0161,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.0,"freeze_duration":20,"return_mean":59.676,"return_mean_ci_low":58.5161,"return_mean_ci_high":60.8359,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0123,"fall_rate_ci_low":0.0085,"fall_rate_ci_high":0.0161,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.01,"freeze_duration":5,"return_mean":58.8142,"return_mean_ci_low":57.6759,"return_mean_ci_high":59.9526,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.013,"fall_rate_ci_low":0.0064,"fall_rate_ci_high":0.0196,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0483,"frozen_fraction_ci_low":0.0482,"frozen_fraction_ci_high":0.0483,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.01,"freeze_duration":10,"return_mean":58.2114,"return_mean_ci_low":57.2682,"return_mean_ci_high":59.1546,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.012,"fall_rate_ci_low":0.0077,"fall_rate_ci_high":0.0163,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0891,"frozen_fraction_ci_low":0.089,"frozen_fraction_ci_high":0.0892,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.01,"freeze_duration":20,"return_mean":57.0995,"return_mean_ci_low":56.0152,"return_mean_ci_high":58.1837,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.019,"fall_rate_ci_low":0.0115,"fall_rate_ci_high":0.0265,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.156,"frozen_fraction_ci_low":0.1556,"frozen_fraction_ci_high":0.1563,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.02,"freeze_duration":5,"return_mean":58.1417,"return_mean_ci_low":57.2206,"return_mean_ci_high":59.0628,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0143,"fall_rate_ci_low":0.0067,"fall_rate_ci_high":0.0219,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0907,"frozen_fraction_ci_low":0.0906,"frozen_fraction_ci_high":0.0909,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.02,"freeze_duration":10,"return_mean":57.0695,"return_mean_ci_low":56.1984,"return_mean_ci_high":57.9405,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0123,"fall_rate_ci_low":0.0072,"fall_rate_ci_high":0.0175,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1635,"frozen_fraction_ci_low":0.1631,"frozen_fraction_ci_high":0.1638,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.02,"freeze_duration":20,"return_mean":55.3566,"return_mean_ci_low":54.5048,"return_mean_ci_high":56.2084,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0183,"fall_rate_ci_low":0.0089,"fall_rate_ci_high":0.0277,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2706,"frozen_fraction_ci_low":0.2701,"frozen_fraction_ci_high":0.271,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.05,"freeze_duration":5,"return_mean":56.2801,"return_mean_ci_low":55.5105,"return_mean_ci_high":57.0497,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.016,"fall_rate_ci_low":0.0094,"fall_rate_ci_high":0.0226,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2037,"frozen_fraction_ci_low":0.2036,"frozen_fraction_ci_high":0.2039,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.05,"freeze_duration":10,"return_mean":54.249,"return_mean_ci_low":53.3745,"return_mean_ci_high":55.1236,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0163,"fall_rate_ci_low":0.0051,"fall_rate_ci_high":0.0275,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3326,"frozen_fraction_ci_low":0.3321,"frozen_fraction_ci_high":0.3332,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.05,"freeze_duration":20,"return_mean":51.6785,"return_mean_ci_low":50.7599,"return_mean_ci_high":52.5971,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.024,"fall_rate_ci_low":0.0012,"fall_rate_ci_high":0.0468,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.487,"frozen_fraction_ci_low":0.486,"frozen_fraction_ci_high":0.4879,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.1,"freeze_duration":5,"return_mean":53.9191,"return_mean_ci_low":53.2357,"return_mean_ci_high":54.6025,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0147,"fall_rate_ci_low":0.0067,"fall_rate_ci_high":0.0227,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.352,"frozen_fraction_ci_low":0.3517,"frozen_fraction_ci_high":0.3522,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.1,"freeze_duration":10,"return_mean":51.3345,"return_mean_ci_low":50.7478,"return_mean_ci_high":51.9212,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0137,"fall_rate_ci_low":0.0033,"fall_rate_ci_high":0.024,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5153,"frozen_fraction_ci_low":0.5148,"frozen_fraction_ci_high":0.5158,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.1,"freeze_duration":20,"return_mean":48.6621,"return_mean_ci_low":47.8862,"return_mean_ci_high":49.4381,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.025,"fall_rate_ci_low":0.0112,"fall_rate_ci_high":0.0388,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.6705,"frozen_fraction_ci_low":0.6702,"frozen_fraction_ci_high":0.6709,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.2,"freeze_duration":5,"return_mean":50.5319,"return_mean_ci_low":49.9419,"return_mean_ci_high":51.1218,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0147,"fall_rate_ci_low":0.0071,"fall_rate_ci_high":0.0223,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5505,"frozen_fraction_ci_low":0.55,"frozen_fraction_ci_high":0.5511,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.2,"freeze_duration":10,"return_mean":47.8199,"return_mean_ci_low":47.0081,"return_mean_ci_high":48.6317,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0197,"fall_rate_ci_low":0.0039,"fall_rate_ci_high":0.0354,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.7057,"frozen_fraction_ci_low":0.7056,"frozen_fraction_ci_high":0.7059,"n_seeds":3},{"condition":"naive_masked","freeze_prob":0.2,"freeze_duration":20,"return_mean":46.0737,"return_mean_ci_low":45.3827,"return_mean_ci_high":46.7646,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0233,"fall_rate_ci_low":0.004,"fall_rate_ci_high":0.0426,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.8179,"frozen_fraction_ci_low":0.8178,"frozen_fraction_ci_high":0.8179,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.0,"freeze_duration":5,"return_mean":61.3706,"return_mean_ci_low":61.0212,"return_mean_ci_high":61.7199,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0027,"fall_rate_ci_low":0.0012,"fall_rate_ci_high":0.0041,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.0,"freeze_duration":10,"return_mean":61.3706,"return_mean_ci_low":61.0212,"return_mean_ci_high":61.7199,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0027,"fall_rate_ci_low":0.0012,"fall_rate_ci_high":0.0041,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.0,"freeze_duration":20,"return_mean":61.3706,"return_mean_ci_low":61.0212,"return_mean_ci_high":61.7199,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0027,"fall_rate_ci_low":0.0012,"fall_rate_ci_high":0.0041,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.01,"freeze_duration":5,"return_mean":60.0854,"return_mean_ci_low":59.6369,"return_mean_ci_high":60.5338,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.005,"fall_rate_ci_low":-0.004,"fall_rate_ci_high":0.014,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0482,"frozen_fraction_ci_low":0.0482,"frozen_fraction_ci_high":0.0483,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.01,"freeze_duration":10,"return_mean":59.1926,"return_mean_ci_low":58.6565,"return_mean_ci_high":59.7286,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0073,"fall_rate_ci_low":-0.0014,"fall_rate_ci_high":0.0161,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0893,"frozen_fraction_ci_low":0.089,"frozen_fraction_ci_high":0.0896,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.01,"freeze_duration":20,"return_mean":57.8906,"return_mean_ci_low":57.1785,"return_mean_ci_high":58.6026,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0123,"fall_rate_ci_low":0.0029,"fall_rate_ci_high":0.0217,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1561,"frozen_fraction_ci_low":0.1552,"frozen_fraction_ci_high":0.1571,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.02,"freeze_duration":5,"return_mean":59.0023,"return_mean_ci_low":58.551,"return_mean_ci_high":59.4536,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.006,"fall_rate_ci_low":-0.0015,"fall_rate_ci_high":0.0135,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0908,"frozen_fraction_ci_low":0.0907,"frozen_fraction_ci_high":0.0909,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.02,"freeze_duration":10,"return_mean":57.4887,"return_mean_ci_low":56.8828,"return_mean_ci_high":58.0946,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.01,"fall_rate_ci_low":-0.0051,"fall_rate_ci_high":0.0251,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1638,"frozen_fraction_ci_low":0.1635,"frozen_fraction_ci_high":0.164,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.02,"freeze_duration":20,"return_mean":55.4355,"return_mean_ci_low":54.6934,"return_mean_ci_high":56.1776,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.015,"fall_rate_ci_low":0.0026,"fall_rate_ci_high":0.0274,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2706,"frozen_fraction_ci_low":0.2695,"frozen_fraction_ci_high":0.2716,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.05,"freeze_duration":5,"return_mean":56.3188,"return_mean_ci_low":55.7892,"return_mean_ci_high":56.8484,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0077,"fall_rate_ci_low":0.0039,"fall_rate_ci_high":0.0115,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2039,"frozen_fraction_ci_low":0.2032,"frozen_fraction_ci_high":0.2046,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.05,"freeze_duration":10,"return_mean":53.7593,"return_mean_ci_low":53.3597,"return_mean_ci_high":54.1589,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.012,"fall_rate_ci_low":0.0006,"fall_rate_ci_high":0.0234,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3331,"frozen_fraction_ci_low":0.3318,"frozen_fraction_ci_high":0.3345,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.05,"freeze_duration":20,"return_mean":50.797,"return_mean_ci_low":50.3445,"return_mean_ci_high":51.2496,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.018,"fall_rate_ci_low":0.0114,"fall_rate_ci_high":0.0246,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.487,"frozen_fraction_ci_low":0.4859,"frozen_fraction_ci_high":0.4881,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.1,"freeze_duration":5,"return_mean":53.2275,"return_mean_ci_low":52.8349,"return_mean_ci_high":53.6202,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0087,"fall_rate_ci_low":0.0049,"fall_rate_ci_high":0.0125,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3522,"frozen_fraction_ci_low":0.352,"frozen_fraction_ci_high":0.3525,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.1,"freeze_duration":10,"return_mean":50.1319,"return_mean_ci_low":49.9126,"return_mean_ci_high":50.3512,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.01,"fall_rate_ci_low":0.0025,"fall_rate_ci_high":0.0175,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5157,"frozen_fraction_ci_low":0.5154,"frozen_fraction_ci_high":0.5159,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.1,"freeze_duration":20,"return_mean":47.0908,"return_mean_ci_low":46.8697,"return_mean_ci_high":47.3119,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.012,"fall_rate_ci_low":-0.0011,"fall_rate_ci_high":0.0251,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.6703,"frozen_fraction_ci_low":0.67,"frozen_fraction_ci_high":0.6706,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.2,"freeze_duration":5,"return_mean":49.38,"return_mean_ci_low":48.7416,"return_mean_ci_high":50.0185,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0097,"fall_rate_ci_low":0.0025,"fall_rate_ci_high":0.0168,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5503,"frozen_fraction_ci_low":0.5501,"frozen_fraction_ci_high":0.5505,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.2,"freeze_duration":10,"return_mean":46.2568,"return_mean_ci_low":45.5166,"return_mean_ci_high":46.9969,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.01,"fall_rate_ci_low":0.0025,"fall_rate_ci_high":0.0175,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.7058,"frozen_fraction_ci_low":0.7051,"frozen_fraction_ci_high":0.7064,"n_seeds":3},{"condition":"set_clean","freeze_prob":0.2,"freeze_duration":20,"return_mean":43.7879,"return_mean_ci_low":43.0198,"return_mean_ci_high":44.5561,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.012,"fall_rate_ci_low":0.0054,"fall_rate_ci_high":0.0186,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.8178,"frozen_fraction_ci_low":0.8172,"frozen_fraction_ci_high":0.8185,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.0,"freeze_duration":5,"return_mean":60.039,"return_mean_ci_low":58.9689,"return_mean_ci_high":61.1091,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0033,"fall_rate_ci_low":-0.0067,"fall_rate_ci_high":0.0134,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.0,"freeze_duration":10,"return_mean":60.039,"return_mean_ci_low":58.9689,"return_mean_ci_high":61.1091,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0033,"fall_rate_ci_low":-0.0067,"fall_rate_ci_high":0.0134,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.0,"freeze_duration":20,"return_mean":60.039,"return_mean_ci_low":58.9689,"return_mean_ci_high":61.1091,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0033,"fall_rate_ci_low":-0.0067,"fall_rate_ci_high":0.0134,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0,"frozen_fraction_ci_low":0.0,"frozen_fraction_ci_high":0.0,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.01,"freeze_duration":5,"return_mean":59.2433,"return_mean_ci_low":58.4535,"return_mean_ci_high":60.033,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.004,"fall_rate_ci_low":-0.0035,"fall_rate_ci_high":0.0115,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0482,"frozen_fraction_ci_low":0.0481,"frozen_fraction_ci_high":0.0483,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.01,"freeze_duration":10,"return_mean":58.5553,"return_mean_ci_low":57.7866,"return_mean_ci_high":59.324,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0047,"fall_rate_ci_low":-0.0047,"fall_rate_ci_high":0.0141,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0892,"frozen_fraction_ci_low":0.089,"frozen_fraction_ci_high":0.0893,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.01,"freeze_duration":20,"return_mean":57.3813,"return_mean_ci_low":56.5204,"return_mean_ci_high":58.2423,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0117,"fall_rate_ci_low":-0.0008,"fall_rate_ci_high":0.0242,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1559,"frozen_fraction_ci_low":0.1557,"frozen_fraction_ci_high":0.1561,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.02,"freeze_duration":5,"return_mean":58.57,"return_mean_ci_low":57.8804,"return_mean_ci_high":59.2597,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0033,"fall_rate_ci_low":-0.0024,"fall_rate_ci_high":0.0091,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.0908,"frozen_fraction_ci_low":0.0906,"frozen_fraction_ci_high":0.091,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.02,"freeze_duration":10,"return_mean":57.3941,"return_mean_ci_low":56.7372,"return_mean_ci_high":58.0511,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.005,"fall_rate_ci_low":-0.0036,"fall_rate_ci_high":0.0136,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.1637,"frozen_fraction_ci_low":0.1634,"frozen_fraction_ci_high":0.164,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.02,"freeze_duration":20,"return_mean":55.5694,"return_mean_ci_low":54.9482,"return_mean_ci_high":56.1905,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0137,"fall_rate_ci_low":0.0019,"fall_rate_ci_high":0.0254,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2707,"frozen_fraction_ci_low":0.2702,"frozen_fraction_ci_high":0.2711,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.05,"freeze_duration":5,"return_mean":56.6289,"return_mean_ci_low":56.3331,"return_mean_ci_high":56.9247,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0037,"fall_rate_ci_low":0.0008,"fall_rate_ci_high":0.0065,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.2038,"frozen_fraction_ci_low":0.2037,"frozen_fraction_ci_high":0.2039,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.05,"freeze_duration":10,"return_mean":54.5532,"return_mean_ci_low":54.2344,"return_mean_ci_high":54.872,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0073,"fall_rate_ci_low":0.0002,"fall_rate_ci_high":0.0145,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3328,"frozen_fraction_ci_low":0.3325,"frozen_fraction_ci_high":0.3332,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.05,"freeze_duration":20,"return_mean":51.7828,"return_mean_ci_low":51.2907,"return_mean_ci_high":52.275,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0247,"fall_rate_ci_low":0.0124,"fall_rate_ci_high":0.0369,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.4872,"frozen_fraction_ci_low":0.4871,"frozen_fraction_ci_high":0.4874,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.1,"freeze_duration":5,"return_mean":54.2192,"return_mean_ci_low":54.1179,"return_mean_ci_high":54.3205,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0037,"fall_rate_ci_low":0.0022,"fall_rate_ci_high":0.0051,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.3522,"frozen_fraction_ci_low":0.3519,"frozen_fraction_ci_high":0.3524,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.1,"freeze_duration":10,"return_mean":51.3421,"return_mean_ci_low":51.2121,"return_mean_ci_high":51.4721,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0133,"fall_rate_ci_low":0.0082,"fall_rate_ci_high":0.0185,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5153,"frozen_fraction_ci_low":0.5152,"frozen_fraction_ci_high":0.5155,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.1,"freeze_duration":20,"return_mean":48.4397,"return_mean_ci_low":47.9921,"return_mean_ci_high":48.8872,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0337,"fall_rate_ci_low":0.0225,"fall_rate_ci_high":0.0449,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.6703,"frozen_fraction_ci_low":0.6695,"frozen_fraction_ci_high":0.6712,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.2,"freeze_duration":5,"return_mean":50.7925,"return_mean_ci_low":50.5597,"return_mean_ci_high":51.0252,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0067,"fall_rate_ci_low":-0.0005,"fall_rate_ci_high":0.0138,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.5505,"frozen_fraction_ci_low":0.5502,"frozen_fraction_ci_high":0.5509,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.2,"freeze_duration":10,"return_mean":47.8043,"return_mean_ci_low":47.5535,"return_mean_ci_high":48.0552,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0203,"fall_rate_ci_low":0.0165,"fall_rate_ci_high":0.0241,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.7062,"frozen_fraction_ci_low":0.7057,"frozen_fraction_ci_high":0.7067,"n_seeds":3},{"condition":"set_freeze","freeze_prob":0.2,"freeze_duration":20,"return_mean":45.6595,"return_mean_ci_low":45.2121,"return_mean_ci_high":46.107,"success_rate":0.0,"success_rate_ci_low":0.0,"success_rate_ci_high":0.0,"fall_rate":0.0397,"fall_rate_ci_low":0.0231,"fall_rate_ci_high":0.0562,"steps_to_goal":null,"steps_to_goal_ci_low":null,"steps_to_goal_ci_high":null,"frozen_fraction":0.818,"frozen_fraction_ci_low":0.8177,"frozen_fraction_ci_high":0.8182,"n_seeds":3}],"grid_runs":["baseline-seed0","baseline-seed1","baseline-seed2","mean_clean-seed0","mean_clean-seed1","mean_clean-seed2","mean_freeze-seed0","mean_freeze-seed1","mean_freeze-seed2","naive-seed0","naive-seed1","naive-seed2","naive_masked-seed0","naive_masked-seed1","naive_masked-seed2","set_clean-seed0","set_clean-seed1","set_clean-seed2","set_freeze-seed0","set_freeze-seed1","set_freeze-seed2"],"saturation":{"freeze_prob":0.05,"freeze_duration":10,"episodes":1000,"eval_seed":2026,"saturation_threshold":0.95,"runs":[{"run_id":"baseline-seed0","unfrozen_agents_when_nobody_frozen":{"samples":266492,"mean_abs_x":0.7133071422576904,"mean_y":0.9891526699066162,"mean_force_norm":1.2495754957199097,"fraction_y_saturated":0.9782732725143433,"fraction_any_saturated":0.9925851225852966},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99771,"mean_abs_x":0.679445207118988,"mean_y":0.9900909066200256,"mean_force_norm":1.2325652837753296,"fraction_y_saturated":0.9842038154602051,"fraction_any_saturated":0.9924927949905396}},{"run_id":"baseline-seed1","unfrozen_agents_when_nobody_frozen":{"samples":266128,"mean_abs_x":0.6970536708831787,"mean_y":0.9872997999191284,"mean_force_norm":1.240172028541565,"fraction_y_saturated":0.9730017185211182,"fraction_any_saturated":0.9916468858718872},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99606,"mean_abs_x":0.6653621196746826,"mean_y":0.9888879656791687,"mean_force_norm":1.2248156070709229,"fraction_y_saturated":0.9804931282997131,"fraction_any_saturated":0.9918377995491028}},{"run_id":"baseline-seed2","unfrozen_agents_when_nobody_frozen":{"samples":266376,"mean_abs_x":0.6940418481826782,"mean_y":0.9878171682357788,"mean_force_norm":1.239904761314392,"fraction_y_saturated":0.977648138999939,"fraction_any_saturated":0.9921539425849915},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99597,"mean_abs_x":0.6609531044960022,"mean_y":0.9895692467689514,"mean_force_norm":1.223476529121399,"fraction_y_saturated":0.9828007221221924,"fraction_any_saturated":0.9924294948577881}},{"run_id":"mean_clean-seed0","unfrozen_agents_when_nobody_frozen":{"samples":266248,"mean_abs_x":0.7304105758666992,"mean_y":0.9916396141052246,"mean_force_norm":1.2612102031707764,"fraction_y_saturated":0.9830647110939026,"fraction_any_saturated":0.996446967124939},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99516,"mean_abs_x":0.6990808844566345,"mean_y":0.9929696321487427,"mean_force_norm":1.2445000410079956,"fraction_y_saturated":0.9880119562149048,"fraction_any_saturated":0.9961211681365967}},{"run_id":"mean_clean-seed1","unfrozen_agents_when_nobody_frozen":{"samples":265332,"mean_abs_x":0.7271267771720886,"mean_y":0.9879419803619385,"mean_force_norm":1.2572959661483765,"fraction_y_saturated":0.9726267457008362,"fraction_any_saturated":0.9949647784233093},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99294,"mean_abs_x":0.69468754529953,"mean_y":0.9895455241203308,"mean_force_norm":1.2408759593963623,"fraction_y_saturated":0.979616105556488,"fraction_any_saturated":0.9937660098075867}},{"run_id":"mean_clean-seed2","unfrozen_agents_when_nobody_frozen":{"samples":266560,"mean_abs_x":0.7204753756523132,"mean_y":0.9916461110115051,"mean_force_norm":1.2569001913070679,"fraction_y_saturated":0.9798957109451294,"fraction_any_saturated":0.9969612956047058},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99687,"mean_abs_x":0.6890368461608887,"mean_y":0.9935082197189331,"mean_force_norm":1.2404533624649048,"fraction_y_saturated":0.9863673448562622,"fraction_any_saturated":0.9965893030166626}},{"run_id":"mean_freeze-seed0","unfrozen_agents_when_nobody_frozen":{"samples":266120,"mean_abs_x":0.742281436920166,"mean_y":0.9886332154273987,"mean_force_norm":1.263995885848999,"fraction_y_saturated":0.9780775904655457,"fraction_any_saturated":0.9904592037200928},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99528,"mean_abs_x":0.7088746428489685,"mean_y":0.9915258288383484,"mean_force_norm":1.2476085424423218,"fraction_y_saturated":0.9865866303443909,"fraction_any_saturated":0.9933887720108032}},{"run_id":"mean_freeze-seed1","unfrozen_agents_when_nobody_frozen":{"samples":266192,"mean_abs_x":0.711492121219635,"mean_y":0.9873871803283691,"mean_force_norm":1.2474501132965088,"fraction_y_saturated":0.9754651188850403,"fraction_any_saturated":0.9914610385894775},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99387,"mean_abs_x":0.6780362129211426,"mean_y":0.9883125424385071,"mean_force_norm":1.2306751012802124,"fraction_y_saturated":0.9816877245903015,"fraction_any_saturated":0.9910954236984253}},{"run_id":"mean_freeze-seed2","unfrozen_agents_when_nobody_frozen":{"samples":266452,"mean_abs_x":0.722523033618927,"mean_y":0.9890618324279785,"mean_force_norm":1.2537708282470703,"fraction_y_saturated":0.9811486005783081,"fraction_any_saturated":0.9893977046012878},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99642,"mean_abs_x":0.6887317299842834,"mean_y":0.9902904033660889,"mean_force_norm":1.2363977432250977,"fraction_y_saturated":0.9860901832580566,"fraction_any_saturated":0.9896830320358276}},{"run_id":"naive-seed0","unfrozen_agents_when_nobody_frozen":{"samples":266448,"mean_abs_x":0.7121739387512207,"mean_y":0.9905251264572144,"mean_force_norm":1.249753475189209,"fraction_y_saturated":0.9811896085739136,"fraction_any_saturated":0.9899605512619019},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99594,"mean_abs_x":0.6820059418678284,"mean_y":0.9909513592720032,"mean_force_norm":1.2344509363174438,"fraction_y_saturated":0.9865553975105286,"fraction_any_saturated":0.9919673204421997}},{"run_id":"naive-seed1","unfrozen_agents_when_nobody_frozen":{"samples":266100,"mean_abs_x":0.7191811203956604,"mean_y":0.990129292011261,"mean_force_norm":1.2528102397918701,"fraction_y_saturated":0.9814280271530151,"fraction_any_saturated":0.9914129972457886},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99594,"mean_abs_x":0.685133159160614,"mean_y":0.9922022223472595,"mean_force_norm":1.2361373901367188,"fraction_y_saturated":0.9879510402679443,"fraction_any_saturated":0.993905246257782}},{"run_id":"naive-seed2","unfrozen_agents_when_nobody_frozen":{"samples":266584,"mean_abs_x":0.7267105579376221,"mean_y":0.9898090362548828,"mean_force_norm":1.2571278810501099,"fraction_y_saturated":0.9820957183837891,"fraction_any_saturated":0.9927302598953247},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99588,"mean_abs_x":0.6977604031562805,"mean_y":0.9921586513519287,"mean_force_norm":1.243093729019165,"fraction_y_saturated":0.9881311655044556,"fraction_any_saturated":0.9944370985031128}},{"run_id":"naive_masked-seed0","unfrozen_agents_when_nobody_frozen":{"samples":266388,"mean_abs_x":0.7111302018165588,"mean_y":0.9902057647705078,"mean_force_norm":1.2477937936782837,"fraction_y_saturated":0.9797213077545166,"fraction_any_saturated":0.9940875768661499},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99660,"mean_abs_x":0.6776150465011597,"mean_y":0.9908570051193237,"mean_force_norm":1.230767846107483,"fraction_y_saturated":0.9852297902107239,"fraction_any_saturated":0.994019627571106}},{"run_id":"naive_masked-seed1","unfrozen_agents_when_nobody_frozen":{"samples":266104,"mean_abs_x":0.7135696411132812,"mean_y":0.9895849227905273,"mean_force_norm":1.24838387966156,"fraction_y_saturated":0.9823452830314636,"fraction_any_saturated":0.9912403225898743},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99474,"mean_abs_x":0.6787752509117126,"mean_y":0.9902285933494568,"mean_force_norm":1.2303296327590942,"fraction_y_saturated":0.9866799116134644,"fraction_any_saturated":0.9914047718048096}},{"run_id":"naive_masked-seed2","unfrozen_agents_when_nobody_frozen":{"samples":266048,"mean_abs_x":0.7175979614257812,"mean_y":0.991136908531189,"mean_force_norm":1.2518452405929565,"fraction_y_saturated":0.9805824160575867,"fraction_any_saturated":0.9945611357688904},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99435,"mean_abs_x":0.6829419732093811,"mean_y":0.9922100901603699,"mean_force_norm":1.2346301078796387,"fraction_y_saturated":0.9871473908424377,"fraction_any_saturated":0.9950017929077148}},{"run_id":"set_clean-seed0","unfrozen_agents_when_nobody_frozen":{"samples":265744,"mean_abs_x":0.6923167705535889,"mean_y":0.9861318469047546,"mean_force_norm":1.2371493577957153,"fraction_y_saturated":0.9764623045921326,"fraction_any_saturated":0.9917852878570557},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99606,"mean_abs_x":0.6569024324417114,"mean_y":0.9863278865814209,"mean_force_norm":1.2183486223220825,"fraction_y_saturated":0.9791477918624878,"fraction_any_saturated":0.9903318881988525}},{"run_id":"set_clean-seed1","unfrozen_agents_when_nobody_frozen":{"samples":266036,"mean_abs_x":0.687056303024292,"mean_y":0.9827849268913269,"mean_force_norm":1.2319873571395874,"fraction_y_saturated":0.967361569404602,"fraction_any_saturated":0.98575758934021},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99498,"mean_abs_x":0.6542482376098633,"mean_y":0.9793974757194519,"mean_force_norm":1.2132039070129395,"fraction_y_saturated":0.9695069193840027,"fraction_any_saturated":0.9816679358482361}},{"run_id":"set_clean-seed2","unfrozen_agents_when_nobody_frozen":{"samples":266152,"mean_abs_x":0.6918306946754456,"mean_y":0.9883423447608948,"mean_force_norm":1.2387064695358276,"fraction_y_saturated":0.9769830703735352,"fraction_any_saturated":0.9917415976524353},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99663,"mean_abs_x":0.6630018353462219,"mean_y":0.9847269654273987,"mean_force_norm":1.2216389179229736,"fraction_y_saturated":0.9752064347267151,"fraction_any_saturated":0.9900464415550232}},{"run_id":"set_freeze-seed0","unfrozen_agents_when_nobody_frozen":{"samples":266220,"mean_abs_x":0.7116942405700684,"mean_y":0.989515483379364,"mean_force_norm":1.2473294734954834,"fraction_y_saturated":0.9835774898529053,"fraction_any_saturated":0.9943805932998657},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99657,"mean_abs_x":0.6789765954017639,"mean_y":0.9910567402839661,"mean_force_norm":1.2311108112335205,"fraction_y_saturated":0.9878382682800293,"fraction_any_saturated":0.9930160045623779}},{"run_id":"set_freeze-seed1","unfrozen_agents_when_nobody_frozen":{"samples":266640,"mean_abs_x":0.6878929138183594,"mean_y":0.988323450088501,"mean_force_norm":1.2327264547348022,"fraction_y_saturated":0.9806218147277832,"fraction_any_saturated":0.9909653663635254},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99684,"mean_abs_x":0.6560969948768616,"mean_y":0.9885216951370239,"mean_force_norm":1.2166863679885864,"fraction_y_saturated":0.9843705892562866,"fraction_any_saturated":0.9895570278167725}},{"run_id":"set_freeze-seed2","unfrozen_agents_when_nobody_frozen":{"samples":266520,"mean_abs_x":0.6990221738815308,"mean_y":0.9928904175758362,"mean_force_norm":1.242087960243225,"fraction_y_saturated":0.98067307472229,"fraction_any_saturated":0.9896442890167236},"unfrozen_agents_when_a_teammate_is_frozen":{"samples":99708,"mean_abs_x":0.676224410533905,"mean_y":0.9937557578086853,"mean_force_norm":1.2315787076950073,"fraction_y_saturated":0.9848357439041138,"fraction_any_saturated":0.9882957935333252}}]},"reference_policies":{"episodes":1000,"eval_seed":2026,"results":{"random_p0.0_k10":{"return_mean":-5.774696350097656,"success_rate":0.0,"fall_rate":0.34599998593330383,"steps_to_goal":null,"frozen_fraction":0.0,"return_std":6.029815196990967,"frozen_share_agent0":null,"frozen_share_agent1":null,"frozen_share_agent2":null,"frozen_share_agent3":null},"random_p0.05_k10":{"return_mean":-5.913468837738037,"success_rate":0.0,"fall_rate":0.3540000021457672,"steps_to_goal":null,"frozen_fraction":0.3299955129623413,"return_std":5.968457221984863,"frozen_share_agent0":0.25251704454421997,"frozen_share_agent1":0.24434725940227509,"frozen_share_agent2":0.2444828599691391,"frozen_share_agent3":0.25865283608436584},"vmas_heuristic_p0.0_k10":{"return_mean":11.700799942016602,"success_rate":0.0,"fall_rate":0.41499999165534973,"steps_to_goal":null,"frozen_fraction":0.0,"return_std":19.191051483154297,"frozen_share_agent0":null,"frozen_share_agent1":null,"frozen_share_agent2":null,"frozen_share_agent3":null},"vmas_heuristic_p0.05_k10":{"return_mean":11.060583114624023,"success_rate":0.0,"fall_rate":0.35100001096725464,"steps_to_goal":null,"frozen_fraction":0.3331798017024994,"return_std":16.265743255615234,"frozen_share_agent0":0.2515547275543213,"frozen_share_agent1":0.2443097084760666,"frozen_share_agent2":0.2485385537147522,"frozen_share_agent3":0.2555970251560211}},"timestamp_utc":"2026-10-14T00:21:52+00:00","git_commit":"0ef5ef0","python":"3.12.3","torch":"2.11.0+cu128","cuda":"12.8","vmas":"1.5.2","gpu":"NVIDIA GeForce RTX 5070","platform":"Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"},"headlines":{"degrade_title":"Freezes cost return steadily, and longer freezes cost more","recovery_title":"No recovery yet: no freeze-trained variant beats the baseline","summary_q1":"Q1: return falls steadily with p and k, almost linearly in the time a teammate is frozen (exploratory).","summary_q2":"Q2: training with freezes, with or without anonymous team information, never beat the baseline. Mean-of-others information helps a little without freezes, but that edge fades as freezes grow."}}</script>
+<script>
+/* === DATA (inlined by scripts/build_slides.py from results/summary/*.json) === */
+const DATA = JSON.parse(document.getElementById('slideData').textContent || 'null') || {};
+const LABEL = {
+  baseline: 'baseline', naive: 'naive (trained with freezes)', mean_freeze: 'mean of others + freezes',
+  set_freeze: 'set of others (DeepSets) + freezes', mean_clean: 'mean of others, no freezes', set_clean: 'set of others, no freezes',
+  naive_masked: 'naive + frozen agents masked in policy loss (exploratory)'
+};
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs = {}, parent) {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+function text(parent, x, y, str, attrs = {}) { const t = el('text', { x, y, ...attrs }, parent); t.textContent = str; return t; }
+const fmt = (v, d = 1) => (v === null || v === undefined || Number.isNaN(v)) ? '–' : Number(v).toFixed(d);
+function cell(cond, p, k) { return (DATA.grid || []).find(r => r.condition === cond && Math.abs(r.freeze_prob - p) < 1e-9 && r.freeze_duration === k); }
+
+/* === GENERIC LINE CHART (SVG): series = [{key, color, points:[{x,y,lo,hi}], thin?}] === */
+function lineChart(container, { width, height, series, xLabel, yLabel, title, xTicks, yDomain, xFmt = v => v }) {
+  const m = { l: 96, r: 26, t: title ? 52 : 18, b: 74 };
+  const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, class: 'chart', role: 'img', 'aria-label': title || yLabel });
+  const all = series.flatMap(s => s.points.flatMap(p => [p.y, p.lo ?? p.y, p.hi ?? p.y])).filter(Number.isFinite);
+  let [y0, y1] = yDomain || [Math.min(...all), Math.max(...all)];
+  if (!yDomain) { const pad = (y1 - y0) * 0.08 || 1; y0 -= pad; y1 += pad; }
+  const xs = series.flatMap(s => s.points.map(p => p.x));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const X = v => m.l + (v - x0) / (x1 - x0 || 1) * (width - m.l - m.r);
+  const Y = v => height - m.b - (v - y0) / (y1 - y0 || 1) * (height - m.t - m.b);
+  if (title) text(svg, m.l, 34, title, { class: 'title' });
+  const yt = niceTicks(y0, y1, 5);
+  yt.forEach(v => { el('line', { x1: m.l, x2: width - m.r, y1: Y(v), y2: Y(v), class: 'gridline' }, svg);
+    text(svg, m.l - 14, Y(v) + 8, Number.isInteger(v) ? v : v.toFixed(2), { 'text-anchor': 'end', 'font-size': 22 }); });
+  (xTicks || niceTicks(x0, x1, 6)).forEach(v => text(svg, X(v), height - m.b + 34, xFmt(v), { 'text-anchor': 'middle', 'font-size': 22 }));
+  el('line', { x1: m.l, x2: width - m.r, y1: height - m.b, y2: height - m.b, stroke: css('--rule'), 'stroke-width': 2 }, svg);
+  text(svg, (m.l + width - m.r) / 2, height - 14, xLabel, { 'text-anchor': 'middle', 'font-size': 23 });
+  const yl = text(svg, 0, 0, yLabel, { 'text-anchor': 'middle', 'font-size': 23, transform: `translate(26 ${(m.t + height - m.b) / 2}) rotate(-90)` });
+  for (const s of series) {
+    const pts = s.points.filter(p => Number.isFinite(p.y));
+    if (pts.some(p => Number.isFinite(p.lo))) {
+      const band = pts.map(p => `${X(p.x)},${Y(p.hi)}`).concat(pts.slice().reverse().map(p => `${X(p.x)},${Y(p.lo)}`));
+      el('polygon', { points: band.join(' '), fill: s.color, opacity: 0.14 }, svg);
+    }
+    if (!s.noLine) el('polyline', { points: pts.map(p => `${X(p.x)},${Y(p.y)}`).join(' '), fill: 'none', stroke: s.color,
+      'stroke-width': s.thin ? 1.5 : 3, opacity: s.thin ? 0.4 : 1, 'stroke-linejoin': 'round', 'stroke-dasharray': s.dash || 'none' }, svg);
+    if (!s.thin && s.markers !== false) pts.forEach(p => { const c = el('circle', { cx: X(p.x), cy: Y(p.y), r: s.noLine ? 9 : 6, fill: s.color, stroke: css('--paper'), 'stroke-width': 2 }, svg);
+      el('title', {}, c).textContent = `${s.label || LABEL[s.key] || s.key}: ${fmt(p.y, 2)}` + (Number.isFinite(p.lo) ? ` (95% CI ${fmt(p.lo, 2)} to ${fmt(p.hi, 2)})` : ''); });
+  }
+  container.appendChild(svg);
+  return svg;
+}
+function niceTicks(a, b, n) {
+  const span = b - a || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(f => f * mag).find(s => span / s <= n) || 10 * mag;
+  const out = []; for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function legend(container, keys) {
+  container.innerHTML = keys.map(k => `<span><span class="line" style="background:${css('--s-' + k)}"></span>${LABEL[k]}</span>`).join('');
+}
+function pending(container, message) { container.innerHTML = `<div class="pending">${message}</div>`; }
+
+/* === SLIDE 8: learning curves + reference scores === */
+function drawLearning() {
+  const box = document.getElementById('chartLearning'); box.innerHTML = '';
+  const curves = DATA.learning_curves || {};
+  const runs = Object.entries(curves).filter(([, r]) => r.condition === 'baseline');
+  if (!runs.length) return pending(box, 'Learning curves appear here after the baseline runs finish.');
+  const series = runs.map(([id, r]) => ({ key: 'baseline', color: css('--s-baseline'), thin: true,
+    points: r.frames_m.map((x, i) => ({ x, y: r.eval_return[i] })) }));
+  const byIter = {};
+  runs.forEach(([, r]) => r.frames_m.forEach((x, i) => { (byIter[i] ||= []).push([x, r.eval_return[i]]); }));
+  const mean = Object.values(byIter).filter(v => v.length === runs.length).map(v => ({ x: v.reduce((a, b) => a + b[0], 0) / v.length, y: v.reduce((a, b) => a + b[1], 0) / v.length }));
+  series.push({ key: 'baseline', color: css('--s-baseline'), markers: false, points: mean });
+  lineChart(box, { width: 1080, height: 640, series, xLabel: 'training frames (millions)', yLabel: 'evaluation return', title: `Baseline: ${runs.length} seeds (thin) and their mean (thick)` });
+  legend(document.getElementById('legendLearning'), ['baseline']);
+  const ref = (DATA.reference_policies || {}).results || {};
+  const b0 = cell('baseline', 0, 10);
+  const rows = [
+    ['Random actions', ref['random_p0.0_k10']?.return_mean, ref['random_p0.0_k10']?.fall_rate],
+    ['VMAS heuristic', ref['vmas_heuristic_p0.0_k10']?.return_mean, ref['vmas_heuristic_p0.0_k10']?.fall_rate],
+    ['MAPPO baseline (mean of seeds)', b0?.return_mean, b0?.fall_rate],
+  ];
+  document.getElementById('referenceTable').innerHTML = '<tr><th>Policy, no freezes</th><th style="text-align:right">Return</th><th style="text-align:right">Fall rate</th></tr>' +
+    rows.map(r => `<tr><td>${r[0]}</td><td class="n">${fmt(r[1])}</td><td class="n">${fmt(r[2], 2)}</td></tr>`).join('');
+  const costs = (DATA.training_cost || []).filter(c => c.run_id.startsWith('baseline'));
+  if (costs.length) {
+    const mins = costs.map(c => c.wall_minutes);
+    document.getElementById('costNote').textContent = `Cost: 10M frames per run, ${Math.min(...mins)}–${Math.max(...mins)} min each on one RTX 5070 (3 seeds in parallel). Evaluation: 1000 episodes, seed 2026, deterministic actions. Runs: ${costs.map(c => c.run_id).join(', ')}.`;
+  }
+}
+
+/* === SLIDE 9: baseline degradation vs p (one line per k) and vs realised frozen fraction === */
+function drawDegrade() {
+  const box = document.getElementById('chartDegrade'); box.innerHTML = '';
+  const right = document.getElementById('chartCollapse'); right.innerHTML = '';
+  const rows = (DATA.grid || []).filter(r => r.condition === 'baseline');
+  if (!rows.length) return pending(box, 'Degradation curves appear here after the evaluation grid runs.');
+  const ks = [5, 10, 20];
+  const byK = k => rows.filter(r => r.freeze_duration === k).sort((a, b) => a.freeze_prob - b.freeze_prob);
+  const all = rows.flatMap(r => [r.return_mean_ci_low, r.return_mean_ci_high]);
+  const yDomain = [Math.floor(Math.min(...all) - 1), Math.ceil(Math.max(...all) + 1)];
+  lineChart(box, { width: 820, height: 600, yDomain, xTicks: [0, 0.05, 0.1, 0.15, 0.2], xLabel: 'freeze probability p (per step)',
+    yLabel: 'mean episode return', title: 'Baseline policy under freezes',
+    series: ks.map(k => ({ key: 'k' + k, label: `k = ${k}`, color: css('--k' + k),
+      points: byK(k).map(r => ({ x: r.freeze_prob, y: r.return_mean, lo: r.return_mean_ci_low, hi: r.return_mean_ci_high })) })) });
+  const fit = (DATA.frozen_fraction_fit || {}).baseline;
+  const scatter = ks.map(k => ({ key: 'k' + k, label: `k = ${k}`, color: css('--k' + k), noLine: true,
+    points: byK(k).map(r => ({ x: r.frozen_fraction, y: r.return_mean })) }));
+  if (fit) scatter.unshift({ key: 'fit', label: 'least-squares line', color: css('--muted'), dash: '10 8', markers: false,
+    points: [0, 0.85].map(x => ({ x, y: fit.intercept + fit.slope * x })) });
+  lineChart(right, { width: 820, height: 600, yDomain, xTicks: [0, 0.2, 0.4, 0.6, 0.8], xLabel: 'fraction of steps with a frozen agent',
+    yLabel: '', title: 'Same 18 cells vs. frozen fraction (exploratory)', series: scatter });
+  document.getElementById('legendDegrade').innerHTML = ks.map(k => `<span><span class="line" style="background:${css('--k' + k)}"></span>k = ${k} steps</span>`).join('') +
+    '<span class="note">bands: 95% interval over 3 seeds</span>';
+  if (fit) document.getElementById('collapseNote').textContent =
+    `Dashed line: return ≈ ${fmt(fit.intercept)} − ${fmt(-fit.slope)} × frozen fraction (R² = ${fmt(fit.r2, 3)}). This suggests the total time a teammate is frozen, not how it is split into p and k, drives the loss.`;
+}
+
+/* === SLIDE 11: recovery comparison === */
+const SHORT_LABEL = { baseline: 'baseline', naive: 'naive (freeze-trained)', mean_freeze: 'mean of others + freezes',
+  set_freeze: 'set of others + freezes', mean_clean: 'mean of others, no freezes', set_clean: 'set of others, no freezes',
+  naive_masked: 'naive, masked loss (expl.)' };
+/* Forest plot: one row per condition, one panel per (p, k) cell, dot = mean over seeds, whisker = 95% CI. */
+function drawRecovery() {
+  const box = document.getElementById('chartRecovery'); box.innerHTML = '';
+  const order = ['baseline', 'naive', 'mean_freeze', 'set_freeze', 'mean_clean', 'set_clean', 'naive_masked'];
+  const conds = order.filter(c => (DATA.grid || []).some(r => r.condition === c));
+  if (!conds.some(c => c.endsWith('_freeze'))) return pending(box, 'Recovery results appear here after the mean and set conditions are trained and evaluated.');
+  const cells = [{ p: 0, k: 10, title: 'no freezes' }, { p: 0.05, k: 10, title: 'p = 0.05, k = 10 (training level)' }, { p: 0.2, k: 20, title: 'p = 0.2, k = 20 (harshest)' }];
+  const W = 1680, H = 540, labelW = 470, gap = 36, top = 56, bottom = 50;
+  const panelW = (W - labelW - gap * (cells.length - 1)) / cells.length;
+  const rowH = (H - top - bottom) / conds.length;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Return by condition in three freeze settings' });
+  conds.forEach((c, i) => {
+    const y = top + rowH * (i + 0.5);
+    if (c === 'mean_clean' || c === 'naive_masked') el('line', { x1: 0, x2: W, y1: top + rowH * i, y2: top + rowH * i, stroke: css('--muted'), 'stroke-width': 1.5, 'stroke-dasharray': '8 8' }, svg);
+    el('rect', { x: 0, y: y - 4, width: 26, height: 8, rx: 4, fill: css('--s-' + c) }, svg);
+    text(svg, 38, y + 10, SHORT_LABEL[c], { 'font-size': 27, fill: css('--ink') });
+  });
+  cells.forEach((cellSpec, j) => {
+    const x0 = labelW + j * (panelW + gap);
+    const rows = conds.map(c => cell(c, cellSpec.p, cellSpec.k)).filter(Boolean);
+    const lo = Math.min(...rows.map(r => r.return_mean_ci_low)), hi = Math.max(...rows.map(r => r.return_mean_ci_high));
+    const pad = Math.max((hi - lo) * 0.15, 0.5);
+    const X = v => x0 + (v - (lo - pad)) / ((hi + pad) - (lo - pad)) * panelW;
+    text(svg, x0, 30, cellSpec.title, { class: 'title', 'font-size': 27 });
+    niceTicks(lo - pad, hi + pad, 4).forEach(v => {
+      el('line', { x1: X(v), x2: X(v), y1: top, y2: H - bottom, class: 'gridline' }, svg);
+      text(svg, X(v), H - bottom + 28, v, { 'text-anchor': 'middle', 'font-size': 22 });
+    });
+    const base = cell('baseline', cellSpec.p, cellSpec.k);
+    if (base) el('line', { x1: X(base.return_mean), x2: X(base.return_mean), y1: top, y2: H - bottom, stroke: css('--s-baseline'), 'stroke-dasharray': '4 6', opacity: 0.7 }, svg);
+    conds.forEach((c, i) => {
+      const r = cell(c, cellSpec.p, cellSpec.k); if (!r) return;
+      const y = top + rowH * (i + 0.5);
+      el('line', { x1: X(r.return_mean_ci_low), x2: X(r.return_mean_ci_high), y1: y, y2: y, stroke: css('--s-' + c), 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+      const dot = el('circle', { cx: X(r.return_mean), cy: y, r: 9, fill: css('--s-' + c), stroke: css('--paper'), 'stroke-width': 2 }, svg);
+      el('title', {}, dot).textContent = `${LABEL[c]}: ${fmt(r.return_mean, 2)} (95% CI ${fmt(r.return_mean_ci_low, 2)} to ${fmt(r.return_mean_ci_high, 2)})`;
+      text(svg, X(r.return_mean_ci_high) + 10, y + 8, fmt(r.return_mean), { 'font-size': 23, fill: css('--ink-2') });
+    });
+  });
+  text(svg, labelW + (W - labelW) / 2, H - 2, 'mean episode return (dot = mean of 3 seeds, bar = 95% interval; dashed blue = baseline)', { 'text-anchor': 'middle', 'font-size': 22 });
+  box.appendChild(svg);
+  document.getElementById('recoveryNote').textContent = 'Rows below the dashed lines: controls trained without freezes, and the exploratory masked-loss variant. 1000 evaluation episodes per seed and cell; all policies face identical freeze events.';
+  const sat = (DATA.saturation || {}).runs || [];
+  const baseRuns = sat.filter(r => r.run_id.startsWith('baseline'));
+  if (baseRuns.length) {
+    const avg = key => baseRuns.reduce((a, r) => a + r[key].fraction_y_saturated, 0) / baseRuns.length;
+    document.getElementById('saturationText').innerHTML = `<b>A likely reason (exploratory):</b> even when nobody is frozen, the baseline's agents push upward at the force limit on ${fmt(100 * avg('unfrozen_agents_when_nobody_frozen'), 0)}% of steps (${baseRuns.length} seeds). There is no spare force left to cover for a frozen teammate.`;
+    document.getElementById('saturationCard').style.display = '';
+  }
+}
+
+/* === STATIC DIAGRAMS (drawn once, follow the theme through CSS classes) === */
+function drawFreezeLanes() {
+  const g = document.getElementById('freezeLanes'); if (g.childNodes.length) return;
+  const x0 = 160, step = 36, steps = 39;
+  const freezes = [{ agent: 2, start: 6, k: 10 }, { agent: 0, start: 21, k: 10 }];
+  for (let a = 0; a < 4; a++) {
+    const y = 40 + a * 86;
+    text(g, 40, y + 34, `agent ${a + 1}`, { class: 'lbl-strong' });
+    el('rect', { x: x0, y, width: steps * step, height: 50, rx: 8, class: 'paper2' }, g);
+    for (let t = 1; t < steps; t++) el('line', { x1: x0 + t * step, x2: x0 + t * step, y1: y + 38, y2: y + 50, class: 'muted', 'stroke-width': 1, opacity: 0.5 }, g);
+    text(g, x0 + steps * step - 12, y + 33, 'own action applied', { 'text-anchor': 'end', class: 'lbl', opacity: 0.7 });
+  }
+  freezes.forEach(fz => {
+    const y = 40 + fz.agent * 86;
+    const xs = x0 + fz.start * step;
+    el('rect', { x: xs, y: y - 4, width: fz.k * step, height: 58, rx: 8, class: 'accent-soft', style: 'stroke:var(--accent);stroke-width:3' }, g);
+    text(g, xs + fz.k * step / 2, y + 34, `frozen · force = 0`, { 'text-anchor': 'middle', class: 'lbl-strong', style: 'fill:var(--accent)' });
+  });
+}
+function drawMappo() {
+  const g = document.getElementById('mappoDiagram'); if (g.childNodes.length) return;
+  for (let i = 0; i < 4; i++) {
+    const y = 40 + i * 120;
+    el('rect', { x: 20, y, width: 170, height: 80, rx: 10, class: 'paper2' }, g);
+    text(g, 105, y + 50, `obs of agent ${i + 1}`, { 'text-anchor': 'middle', class: 'lbl' });
+    el('line', { x1: 190, y1: y + 40, x2: 330, y2: 280, class: 'muted', 'stroke-width': 2, 'marker-end': 'url(#arrowInk2)' }, g);
+    el('line', { x1: 530, y1: 280, x2: 660, y2: y + 40, class: 'muted', 'stroke-width': 2, 'marker-end': 'url(#arrowInk2)' }, g);
+    el('rect', { x: 668, y, width: 150, height: 80, rx: 10, class: 'paper2' }, g);
+    text(g, 743, y + 50, `force ${i + 1}`, { 'text-anchor': 'middle', class: 'lbl' });
+  }
+  el('rect', { x: 340, y: 210, width: 180, height: 140, rx: 16, style: 'fill:var(--s-baseline)' }, g);
+  text(g, 430, 270, 'one actor', { 'text-anchor': 'middle', style: 'fill:#fff;font-size:28px;font-weight:600' });
+  text(g, 430, 308, 'shared θ', { 'text-anchor': 'middle', style: 'fill:#fff;font-size:26px' });
+  el('rect', { x: 300, y: 500, width: 260, height: 80, rx: 12, style: 'fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:8 6' }, g);
+  text(g, 430, 535, 'central critic V(s)', { 'text-anchor': 'middle', class: 'lbl-strong' });
+  text(g, 430, 566, 'training only', { 'text-anchor': 'middle', class: 'lbl' });
+}
+function drawPool() {
+  const g = document.getElementById('poolDiagram'); if (g.childNodes.length) return;
+  const rows = ['Δpos₁, vel₁', 'Δpos₂, vel₂', 'Δpos₃, vel₃'];
+  text(g, 20, 40, 'the other three agents, in random order', { class: 'lbl-strong' });
+  rows.forEach((r, i) => { el('rect', { x: 20, y: 70 + i * 90, width: 290, height: 66, rx: 10, class: 'paper2' }, g); text(g, 165, 112 + i * 90, r, { 'text-anchor': 'middle', class: 'lbl' }); });
+  // Option A: mean
+  el('rect', { x: 470, y: 60, width: 420, height: 120, rx: 14, class: 'paper2' }, g);
+  text(g, 680, 108, 'A · mean over others', { 'text-anchor': 'middle', class: 'lbl-strong' });
+  text(g, 680, 148, '4 extra numbers', { 'text-anchor': 'middle', class: 'lbl' });
+  // Option B: DeepSets
+  el('rect', { x: 470, y: 260, width: 420, height: 160, rx: 14, class: 'paper2' }, g);
+  text(g, 680, 306, 'B · DeepSets', { 'text-anchor': 'middle', class: 'lbl-strong' });
+  text(g, 680, 346, 'same small net φ on each row,', { 'text-anchor': 'middle', class: 'lbl' });
+  text(g, 680, 382, 'then sum: Σ φ(rowⱼ)', { 'text-anchor': 'middle', class: 'lbl' });
+  [[310, 170, 470, 120], [310, 260, 470, 340]].forEach(([x1, y1, x2, y2]) => el('line', { x1, y1, x2, y2, class: 'muted', 'stroke-width': 2, 'marker-end': 'url(#arrowInk)' }, g));
+  el('rect', { x: 1060, y: 160, width: 300, height: 160, rx: 16, style: 'fill:var(--s-baseline)' }, g);
+  text(g, 1210, 232, 'shared actor', { 'text-anchor': 'middle', style: 'fill:#fff;font-size:28px;font-weight:600' });
+  text(g, 1210, 270, 'own 16 obs + team summary', { 'text-anchor': 'middle', style: 'fill:#fff;font-size:22px' });
+  [[890, 120], [890, 340]].forEach(([x1, y1]) => el('line', { x1, y1, x2: 1060, y2: 240, class: 'muted', 'stroke-width': 2, 'marker-end': 'url(#arrowInk)' }, g));
+  el('line', { x1: 1360, y1: 240, x2: 1480, y2: 240, class: 'muted', 'stroke-width': 2, 'marker-end': 'url(#arrowInk)' }, g);
+  text(g, 1500, 248, 'force', { class: 'lbl-strong' });
+  text(g, 20, 470, 'Same order-free summary for every agent; the critic is unchanged, so only the actor\'s input differs between conditions.', { class: 'lbl' });
+}
+
+/* === TEXT FILLED FROM DATA (headline numbers live in results, never typed by hand) === */
+function fillHeadlines() {
+  const h = DATA.headlines || {};
+  if (h.degrade_title) document.getElementById('degradeTitle').textContent = h.degrade_title;
+  if (h.recovery_title) document.getElementById('recoveryTitle').textContent = h.recovery_title;
+  if (h.summary_q1) document.getElementById('summaryQ1').textContent = h.summary_q1;
+  if (h.summary_q2) document.getElementById('summaryQ2').textContent = h.summary_q2;
+}
+
+function drawAll() { drawFreezeLanes(); drawMappo(); drawPool(); drawLearning(); drawDegrade(); drawRecovery(); fillHeadlines(); }
+
+/* === PRESENTATION CONTROLLER: scaling, keyboard, click, wheel, touch, counter, hash === */
+class Deck {
+  constructor() {
+    this.stage = document.getElementById('deckStage');
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.slides.forEach((s, i) => {
+      const chrome = document.createElement('div'); chrome.className = 'chrome';
+      chrome.innerHTML = `<span>Dewmina Silva Pulle · COMP4900I Project D${s.dataset.section ? ' · ' + s.dataset.section : ''}</span><span>${i + 1} / ${this.slides.length}</span>`;
+      if (i > 0) s.appendChild(chrome);
+    });
+    this.index = Math.min(Math.max(parseInt(location.hash.slice(1), 10) - 1 || 0, 0), this.slides.length - 1);
+    this.typed = '';
+    const scale = () => { const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+      this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`; };
+    scale(); addEventListener('resize', scale);
+    addEventListener('keydown', e => this.key(e));
+    this.stage.addEventListener('click', e => { if (e.target.closest('a,button')) return;
+      const r = this.stage.getBoundingClientRect(); (e.clientX - r.left) < r.width * 0.3 ? this.go(this.index - 1) : this.go(this.index + 1); });
+    let wheelLock = 0;
+    addEventListener('wheel', e => { const now = Date.now(); if (now - wheelLock < 600 || Math.abs(e.deltaY) < 20) return; wheelLock = now; this.go(this.index + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
+    let tx = null;
+    addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) this.go(this.index + (dx < 0 ? 1 : -1)); tx = null; });
+    addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10) - 1; if (n !== this.index && n >= 0) this.go(n); });
+    this.go(this.index);
+  }
+  key(e) {
+    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key) && !this.typed) { e.preventDefault(); this.go(this.index + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.go(this.index - 1); }
+    else if (e.key === 'Home') this.go(0);
+    else if (e.key === 'End') this.go(this.slides.length - 1);
+    else if (e.key === 't' || e.key === 'T') toggleTheme();
+    else if (/^[0-9]$/.test(e.key)) { this.typed += e.key; }
+    if (e.key === 'Enter' && this.typed) { this.go(parseInt(this.typed, 10) - 1); this.typed = ''; }
+  }
+  go(n) {
+    this.index = Math.max(0, Math.min(n, this.slides.length - 1));
+    this.slides.forEach((s, i) => s.classList.toggle('active', i === this.index));
+    history.replaceState(null, '', '#' + (this.index + 1));
+  }
+}
+
+/* === THEME TOGGLE (light/dark); charts are redrawn so colors follow === */
+function toggleTheme() {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('deck-theme', root.dataset.theme); } catch (e) { /* storage may be unavailable */ }
+  drawAll();
+}
+try { const saved = localStorage.getItem('deck-theme'); if (saved) document.documentElement.dataset.theme = saved; } catch (e) { /* ignore */ }
+document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
+
+drawAll();
+window.deck = new Deck();
+</script>
+</body>
+</html>

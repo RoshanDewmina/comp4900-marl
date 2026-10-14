@@ -301,7 +301,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
           <li><b>Shared actor</b>: one network, used by all 4 agents on their own observation. Decentralised execution, no messages.</li>
           <li><b>Centralised critic</b> sees all observations, but only during training.</li>
           <li>PPO clipped updates; settings copied from BenchMARL's tuned VMAS config.</li>
-          <li>Written from scratch (about 150 lines) so I can explain every line.</li>
+          <li>Written from scratch (one file, under 200 lines) so I can explain every line.</li>
         </ul>
       </div>
     </div>
@@ -312,7 +312,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
 <section class="slide" data-section="Design">
   <div class="frame">
     <div class="kicker">Experimental design · fixed before results</div>
-    <h2>Six training conditions, one evaluation grid</h2>
+    <h2>Six planned training conditions, one evaluation grid</h2>
     <div class="row">
       <div class="col" style="flex:0 0 1060px;">
         <table class="t">
@@ -455,7 +455,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
       <li>Shared-parameter MAPPO learns balance (3 seeds).</li>
       <li id="summaryQ1">Q1: degradation measured over p and k.</li>
       <li id="summaryQ2">Q2: two anonymous, order-free recovery inputs trained and compared.</li>
-      <li>Next: more seeds, sensitivity checks, and explaining <em class="k">why</em>.</li>
+      <li>Next: a variant where compensation is physically possible, 5 seeds, and explaining <em class="k">why</em>.</li>
     </ul>
     <p class="lede" style="margin-top:auto;">Thank you. I am happy to take questions.</p>
   </div>
@@ -587,6 +587,9 @@ function drawDegrade() {
 }
 
 /* === SLIDE 11: recovery comparison === */
+const SHORT_LABEL = { baseline: 'baseline', naive: 'naive (freeze-trained)', mean_freeze: 'mean of others + freezes',
+  set_freeze: 'set of others + freezes', mean_clean: 'mean of others, no freezes', set_clean: 'set of others, no freezes',
+  naive_masked: 'naive, masked loss (expl.)' };
 /* Forest plot: one row per condition, one panel per (p, k) cell, dot = mean over seeds, whisker = 95% CI. */
 function drawRecovery() {
   const box = document.getElementById('chartRecovery'); box.innerHTML = '';
@@ -600,9 +603,9 @@ function drawRecovery() {
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Return by condition in three freeze settings' });
   conds.forEach((c, i) => {
     const y = top + rowH * (i + 0.5);
-    if (c === 'mean_clean' || c === 'naive_masked') el('line', { x1: 0, x2: W, y1: top + rowH * i, y2: top + rowH * i, stroke: css('--rule'), 'stroke-dasharray': '6 6' }, svg);
+    if (c === 'mean_clean' || c === 'naive_masked') el('line', { x1: 0, x2: W, y1: top + rowH * i, y2: top + rowH * i, stroke: css('--muted'), 'stroke-width': 1.5, 'stroke-dasharray': '8 8' }, svg);
     el('rect', { x: 0, y: y - 4, width: 26, height: 8, rx: 4, fill: css('--s-' + c) }, svg);
-    text(svg, 38, y + 10, LABEL[c], { 'font-size': 27, fill: css('--ink') });
+    text(svg, 38, y + 10, SHORT_LABEL[c], { 'font-size': 27, fill: css('--ink') });
   });
   cells.forEach((cellSpec, j) => {
     const x0 = labelW + j * (panelW + gap);

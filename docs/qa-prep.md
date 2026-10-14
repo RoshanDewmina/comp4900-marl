@@ -49,6 +49,26 @@ The unit of replication is the training seed. For each trained policy I run 1000
 **Why do all policies face the same freeze events?**
 The freeze schedule has its own random generator, separate from the physics and the policy. With the same evaluation seed, every policy gets the same starting states and the same freeze events. That makes the comparison paired and removes a source of noise.
 
+## Results questions (numbers from `results/summary/`, 3 seeds, preliminary)
+
+**What did you find for Q1?**
+Return falls steadily as p and k grow. For the baseline it goes from 60.67 with no freezes to 55.20 at p=0.05, k=10 (about −9%) and 46.62 at p=0.2, k=20 (about −23%). Fall rate stays below 3%, so freezes mostly slow the package rather than drop it. Exploratory: across all 18 cells, return is almost exactly a straight line in the fraction of steps with a frozen agent (baseline: return ≈ 60.75 − 17.29 × fraction, R² = 0.998).
+
+**Why did training with freezes (naive) not help?**
+It was below the baseline in all 18 cells (6 clearly). My first guess was that the frozen agent gets blamed for outcomes it did not cause, so I tried masking frozen agents out of the policy loss (exploratory H4). That did not help either. My current best explanation has two parts. First, freezes add noise that no agent can observe to the *shared* advantage of every agent, not just the frozen one. Second, there is nothing useful to learn anyway if no compensation is possible (see saturation below).
+
+**Why did the anonymous team information not help?**
+Under freeze training, the mean and set versions are within about 0.5 of naive in every cell, never clearly better. The diagnostic suggests why: even when nobody is frozen, unfrozen agents push upward at more than 95% of the force limit on about 97–98% of steps, in every policy. If you are already pushing as hard as you can, knowing that a teammate is frozen does not let you push harder. That is my leading explanation, and it is exploratory.
+
+**But the agents have far more force than the weight. Why do they saturate?**
+Yes: 4 × 0.7 of upward force against about 0.5 of weight (gravity 0.05 × package and beam mass 10). They are not holding the load; they are racing. The reward pays for progress towards the goal each step, so faster is always better, and the best policy pushes at the limit. That is also why a lighter package would not create headroom. A speed cap on the package would, because then extra force stops being useful once the cap is reached.
+
+**Did anything help?**
+Without freezes in training, the mean-of-others input helped a little: 61.97 vs 60.67 at p=0 (clear), and also clearly at a few light-freeze cells. But the edge fades as freezes grow. The DeepSets version trained without freezes was clearly *worse* than the baseline under heavier freezes (e.g. 43.79 vs 46.62 at p=0.2, k=20). It seems to rely on its teammates in a way that breaks when one stops responding.
+
+**Isn't a negative result a failure?**
+The course grades what I learn. I now know three things I did not before: degradation is smooth and nearly linear in frozen time; training with freezes does not help here; and the likely bottleneck is physical (no spare force), not missing information. That tells me exactly what to test next: a variant with headroom.
+
 **Threats to validity?**
 Few seeds. Hyperparameters were tuned for the unmodified task. The beam's angle and angular velocity are already in every agent's observation, so agents can partly notice a freeze through its effect, and extra team information may add little. Success rate is uninformative here. GPU arithmetic is not bit-for-bit deterministic. One environment only (balance).
 

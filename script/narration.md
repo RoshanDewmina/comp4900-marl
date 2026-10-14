@@ -1,8 +1,8 @@
 # Narration script: COMP4900I Project D proposal
 
-DRAFT IN PROGRESS: slides 11 and 14 are completed after the recovery runs finish.
+**Length:** 2,347 spoken words (italic cues excluded), about 16.8 minutes at 140 words per minute (15.6 min at 150 wpm, 18.1 min at 130 wpm). Recount with `uv run python scripts/narration_stats.py`.
 
-Read this aloud over `slides/index.html`. *Italics are cues, not words to say.* Numbers match `results/summary/grid_table.md` and `results/summary/reference_policies.json`.
+Read this aloud over `slides/index.html`. *Italics are cues, not words to say.* Every number matches `results/summary/` (`grid_table.md`, `comparisons.csv`, `frozen_fraction_fit.json`, `saturation.json`, `reference_policies.json`, `training_cost.csv`). If results change, update this script.
 
 ---
 
@@ -14,7 +14,7 @@ The short version: I train a team of agents that all share one policy, and then 
 
 I already have a working baseline and some preliminary results, and I will show those as I go. *Pause.*
 
-## Slide 2 — Motivation (target 1:15)
+## Slide 2 — Motivation (target 1:00)
 
 Here is the motivation. When people train large teams of robots with reinforcement learning, a very common trick is parameter sharing. Every robot runs the same neural network, but each one feeds in its own sensor readings. That makes learning much more efficient, and it scales to big swarms.
 
@@ -22,7 +22,7 @@ But real robots are not perfect. A motor stalls for a second, a battery dips, a 
 
 The rest of the team keeps going. So the question is: does the team notice, and can it make up for the missing teammate, *without talking*? In this project there is no communication channel at all. The only thing an agent has is its own observations.
 
-## Slide 3 — Two research questions (target 1:00)
+## Slide 3 — Two research questions (target 0:45)
 
 That gives me two research questions, which come straight from the project stub.
 
@@ -32,7 +32,7 @@ Question two: can I recover the lost performance by giving each agent informatio
 
 The stub also fixes some constraints: full parameter sharing, no communication, and the VMAS balance scenario, with wheel as an optional extra.
 
-## Slide 4 — VMAS balance (target 1:30)
+## Slide 4 — VMAS balance (target 1:15)
 
 So, what is balance? VMAS is a vectorised multi-agent simulator from Cambridge's Prorok lab. It runs hundreds of copies of a 2D physics world in parallel on PyTorch tensors.
 
@@ -42,7 +42,7 @@ Each agent's action is a continuous two-dimensional force. Each agent observes s
 
 The reward is shared by the whole team. Every step, everyone gets one hundred times how much closer the package got to the goal. An episode lasts one hundred steps, and I run six hundred episodes in parallel.
 
-## Slide 5 — The freeze event (target 1:45)
+## Slide 5 — The freeze event (target 1:30)
 
 Now my modification: the freeze event. *Point at the timeline.*
 
@@ -52,7 +52,7 @@ While an agent is frozen, four things are true. *Go through the cards left to ri
 
 In the code, this is a small subclass of the VMAS scenario. VMAS has a hook called *process action* that runs after the policy's action is set and before the physics step, and that is where I zero the force. I have unit tests that check the applied force is exactly zero, that the observation does not change, and that every agent gets frozen about equally often.
 
-## Slide 6 — MAPPO with full parameter sharing (target 1:45)
+## Slide 6 — MAPPO with full parameter sharing (target 1:30)
 
 My starting algorithm is MAPPO, multi-agent PPO, with full parameter sharing.
 
@@ -62,19 +62,19 @@ During training there is also a centralised critic. It sees all four observation
 
 The policy is updated with PPO's clipped objective, which we saw in lecture six. I copied the hyperparameters from BenchMARL's tuned settings for VMAS, so I am starting from a configuration that is known to work.
 
-One decision I want to point out: I wrote MAPPO myself, in about one hundred and fifty lines, instead of using the BenchMARL library. BenchMARL is great, but it adds a lot of layers, and I want to be able to explain every line of my project. The trade-off is the risk of a bug, which I manage with unit tests and by checking that learning is stable across seeds.
+One decision I want to point out: I wrote MAPPO myself, in one file of under two hundred lines, instead of using the BenchMARL library. BenchMARL is great, but it adds a lot of layers, and I want to be able to explain every line of my project. The trade-off is the risk of a bug, which I manage with unit tests and by checking that learning is stable across seeds.
 
-## Slide 7 — Experimental design (target 1:45)
+## Slide 7 — Experimental design (target 1:30)
 
 Here is the experimental design. I wrote it down, including the hypotheses, before running the main experiments.
 
-There are six training conditions. The *baseline* never sees freezes during training. *Naive* is the same network, but trained with freezes switched on, at p equals zero point zero five and k equals ten, which means some agent is frozen about a third of the time. Then the two recovery variants, *mean* and *set*, which I will explain in a minute, are also trained with freezes. And there are two controls: the same recovery variants trained without freezes. Those tell me whether any gain is really about freezes, or just about having more information.
+There are six training conditions. The *baseline* never sees freezes during training. *Naive* is the same network, but trained with freezes switched on, at p equals zero point zero five and k equals ten, which means some agent is frozen about a third of the time. Then the two recovery variants, *mean* and *set*, which I will explain in a minute, are also trained with freezes. And there are two controls: the same recovery variants trained without freezes. Those tell me whether any gain is really about freezes, or just about having more information. There is also one exploratory condition, which I added after seeing the first results; I will come back to it.
 
 Every trained policy is then tested on a grid: six values of p, from zero to zero point two, and three durations k: five, ten and twenty steps.
 
 My main metric is the mean episode return. I also track the fall rate. Every cell uses a thousand episodes, and I train three seeds per condition, so the error bars are 95 percent intervals over seeds. One detail I like: the freeze schedule has its own random number generator, so every policy faces exactly the same freeze events. That makes the comparisons fair.
 
-## Slide 8 — The baseline learns balance (target 1:15)
+## Slide 8 — The baseline learns balance (target 1:00)
 
 First result: the baseline learns. *Point at the chart.* This is the evaluation return during training for three seeds. They rise quickly in the first two million frames and then level off at around sixty. The three seeds are almost on top of each other.
 
@@ -82,7 +82,7 @@ To give that number a scale, look at the table. Random actions get about minus s
 
 One honest caveat: the package almost never actually reaches the goal within one hundred steps. That is true for every policy I tried, including VMAS's own heuristic, because the goal starts on average about one and a half units away. So success rate is not informative here, and that is why return is my main metric. Each training run took about sixteen minutes on my RTX 5070.
 
-## Slide 9 — Degradation (target 1:45)
+## Slide 9 — Degradation (target 1:30)
 
 Now question one: what happens under freezes? *Point at the left chart.*
 
@@ -102,13 +102,23 @@ In both cases the summary goes into the shared actor alongside the agent's own s
 
 ## Slide 11 — Recovery results (target 1:45)
 
-*TO BE WRITTEN after the mean_freeze, set_freeze and control runs are evaluated.*
+Now question two. *Point at the chart.* Each row is one training condition, and the three panels are three settings: no freezes, the training freeze level, and the harshest setting. The dot is the mean of three seeds, the bar is a 95 percent interval, and the dashed blue line is the baseline.
 
-## Slide 12 — Timeline and risks (target 1:15)
+The first surprise: training with freezes did not help. The naive policy is below the baseline in all eighteen cells of my grid, even at its own training level: fifty-four point four against fifty-five point two. So my second hypothesis is not supported.
 
-Here is my plan. This week I built the environment, the baseline, the freeze model and the first results, and the proposal is due around October twentieth, which I still need to confirm. After the fall break I will act on the feedback, increase to five seeds, and run some sensitivity checks. November is for the deeper recovery study, and especially for understanding *why* things work or do not. If there is time I will repeat the main experiment on the wheel scenario. The final report, the packaged code and the defence come at the end of term.
+Adding anonymous team information on top of freeze training did not change that. The mean and set versions land within about half a point of naive, and never clearly above it, so hypothesis three is not supported either. I also tried one exploratory idea after seeing the naive result: leaving the frozen agent out of the policy loss. That did not help either.
 
-The main risks, on the right. Success rate is basically zero for every policy, so I rely on return and fall rate. RL results vary between seeds, so I will use more seeds and always report intervals. My hyperparameters were tuned without freezes, so I will do a small learning-rate and entropy sweep. And if recovery does not work, that is still a valid answer to question two. I would then test why, for example whether the beam's tilt, which every agent already observes, already reveals the freeze.
+The controls add a twist. The mean-of-others input, trained without freezes, is the best policy when there are no freezes, sixty-two against sixty point seven, but its edge fades as freezes grow. The set version trained without freezes even becomes clearly worse under heavier freezes.
+
+So why no recovery? *Point at the box.* Even when nobody is frozen, the agents already push upward at the force limit on about ninety-eight percent of steps. There is simply no spare force left to cover for a frozen teammate. That is my leading explanation, and it is exploratory.
+
+## Slide 12 — Timeline and risks (target 1:45)
+
+Here is my plan. In the first two days I built the environment, the baseline and the freeze model, and trained all seven conditions with three seeds each. The proposal is due around October twentieth, which I still need to confirm. After the fall break I will act on the feedback, move to five seeds, and check the learning rate and entropy for the freeze-trained runs.
+
+November is for the most important next experiment: a *headroom* version of balance. I would cap the package's speed so that three agents can already reach it. Then the fourth agent's force is spare, a freeze can actually be compensated, and I can ask question two again in a setting where physics does not decide the answer in advance. I also want to test the frozen-fraction pattern directly and, if there is time, repeat the study on wheel. The final report, the packaged code and the defence come at the end of term.
+
+The main risks are on the right. Success rate is zero for every policy, so I rely on return and fall rate. The agents already push at the force limit, which is exactly why I plan the headroom variant. Results vary between seeds, so I will use five seeds and always show intervals. And my hyperparameters were tuned without freezes, so I will run a small sweep for the freeze-trained runs.
 
 ## Slide 13 — AI use (target 0:45)
 
@@ -116,6 +126,12 @@ A note on AI use, which the course requires me to state. I used Claude Code, an 
 
 What stays mine is the choice of project and scope, checking the code and the results, and every decision I will defend in the Q and A. Every number I have shown comes from a logged run in my repository, with its run ID and configuration.
 
-## Slide 14 — Summary (target 0:45)
+## Slide 14 — Summary (target 1:00)
 
-*TO BE WRITTEN after the recovery results.*
+To sum up. I specified the freeze event precisely, implemented it as a small, tested hook in VMAS, and trained a shared-parameter MAPPO team that learns balance reliably.
+
+For question one, the preliminary answer is clear: performance falls steadily as freezes become more frequent or longer, almost exactly in proportion to how much of the time a teammate is frozen.
+
+For question two, the preliminary answer is negative: none of my freeze-trained variants beat the baseline, with or without anonymous team information. I think the reason is that the agents have no spare force. So the next step is a version of the task where compensation is physically possible, with more seeds, so that I can explain *why*.
+
+Thank you for listening. I am happy to take questions.

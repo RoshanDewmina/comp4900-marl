@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Full pipeline: train every condition (3 seeds each, seeds in parallel), evaluate the grid, analyse.
 # Conditions that already have all seeds trained are skipped.
-# Usage: scripts/run_all.sh [conditions...]   (default: all six conditions)
+# Usage: scripts/run_all.sh [conditions...]   (default: all seven conditions)
 set -euo pipefail
 if [ $# -gt 0 ]; then
   conditions=("$@")
 else
-  conditions=(baseline naive mean_freeze set_freeze mean_clean set_clean)
+  conditions=(baseline naive mean_freeze set_freeze mean_clean set_clean naive_masked)
 fi
 seeds=(0 1 2)
 for condition in "${conditions[@]}"; do

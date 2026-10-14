@@ -27,23 +27,27 @@ uv run pytest -q                          # unit tests (freeze model, invariance
 uv run python scripts/smoke_vmas.py       # 1-minute environment smoke test
 ```
 
-Train one condition and seed (about 10 min alone on an RTX 5070, about 20 min with 3 in parallel):
+Train one condition and seed (about 16 min with 3 runs in parallel on an RTX 5070 + Ryzen 7 9800X3D; about 20 min for the DeepSets "set" conditions):
 ```bash
 uv run python -m freeze_marl.train --config configs/baseline.yaml --seed 0
 ```
 
-Everything (6 conditions x 3 seeds, the evaluation grid, summaries and figures; about 2.5 hours):
+Everything (7 conditions x 3 seeds, the evaluation grid, summaries and figures; about 2 h 15 min of wall-clock time):
 ```bash
 scripts/run_all.sh
+uv run python scripts/reference_policies.py       # random / VMAS-heuristic scale
+uv run python scripts/diagnose_saturation.py results/runs/*-seed*
+uv run python scripts/analyze.py                  # re-run so slide data includes the saturation numbers
+uv run python scripts/build_slides.py
+uv run python scripts/build_pdf.py                # docs/proposal.pdf via headless Chrome
 ```
 
 Individual steps:
 ```bash
 scripts/train_seeds.sh configs/naive.yaml 0 1 2                              # 3 seeds in parallel
 uv run python -m freeze_marl.evaluate --runs results/runs/*-seed* --out results/eval/grid.csv
-uv run python scripts/reference_policies.py                                   # random / heuristic scale
 uv run python scripts/analyze.py                                              # tables + figures
-uv run python scripts/build_slides.py                                         # rebuild slides/index.html
+uv run python scripts/narration_stats.py                                      # word count / duration of the script
 ```
 
 **WSL2 note:** WSL shuts its VM down soon after the last terminal attached to it closes, which kills background (`nohup`) jobs. Keep a WSL terminal open for the whole run (or run inside `tmux` in an open terminal).
