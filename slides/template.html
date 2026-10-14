@@ -322,6 +322,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
           <tr><td><span class="swatch" style="background:var(--s-mean_freeze)"></span>mean</td><td>mean of others' relative position and velocity</td><td>p = 0.05, k = 10</td></tr>
           <tr><td><span class="swatch" style="background:var(--s-set_freeze)"></span>set</td><td>shuffled set of others, DeepSets sum</td><td>p = 0.05, k = 10</td></tr>
           <tr><td class="small" colspan="3">+ controls: mean and set trained without freezes</td></tr>
+          <tr><td class="small" colspan="3">+ exploratory, added after seeing naive: naive with frozen agents left out of the policy loss</td></tr>
         </table>
       </div>
       <div class="col">
@@ -387,7 +388,12 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
     <span class="tag prelim">preliminary · 3 seeds</span>
     <h2 id="recoveryTitle">Does anonymous team information help?</h2>
     <div id="chartRecovery" style="flex:1; min-height:0;"></div>
-    <p class="note" id="recoveryNote" style="margin-top:6px;"></p>
+    <div class="row" style="margin-top:8px; gap:40px; align-items:center;">
+      <p class="note col" id="recoveryNote"></p>
+      <div class="card col" id="saturationCard" style="flex:0 0 760px; padding:20px 28px; display:none;">
+        <p class="small" id="saturationText" style="font-size:25px;"></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -400,19 +406,19 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
       <div class="col">
         <table class="t">
           <tr><th>When</th><th>What</th></tr>
-          <tr><td>Oct 13–16</td><td>Environment, baseline, freeze model, first grid ✓</td></tr>
+          <tr><td>Oct 13–14</td><td>Environment, baseline, freeze model, 7 conditions × 3 seeds, full grid ✓</td></tr>
           <tr><td>~Oct 20 (TBC)</td><td>Proposal document and this video</td></tr>
-          <tr><td>After the fall break</td><td>Act on feedback; 5 seeds; sensitivity checks</td></tr>
-          <tr><td>November</td><td>Deeper recovery study; why it works or not; wheel if time</td></tr>
+          <tr><td>After the fall break</td><td>Act on feedback; 5 seeds; learning-rate and entropy checks</td></tr>
+          <tr><td>November</td><td>"Headroom" variant where compensation is possible; re-test Q2 there; test the frozen-fraction pattern; wheel if time</td></tr>
           <tr><td>Week 13</td><td>Report, packaged code, 30–40 min defence</td></tr>
         </table>
       </div>
       <div class="col">
         <ul class="clean">
           <li class="small"><b>Success rate is ~0 for every policy</b> (goal too far for 100 steps): use return and fall rate.</li>
-          <li class="small"><b>Seed variance:</b> move to 5 seeds; report intervals.</li>
-          <li class="small"><b>Settings tuned without freezes:</b> small learning-rate and entropy sweep.</li>
-          <li class="small"><b>No recovery:</b> still answers Q2; I would test why, e.g. the beam's tilt may already reveal a freeze.</li>
+          <li class="small"><b>Agents already push at the force limit</b>, so balance may not allow compensation: cap the package's speed so three agents can reach it, then re-test.</li>
+          <li class="small"><b>Seed variance:</b> 5 seeds; always report intervals.</li>
+          <li class="small"><b>Settings tuned without freezes:</b> small sweep for the freeze-trained runs.</li>
         </ul>
       </div>
     </div>
@@ -588,7 +594,7 @@ function drawRecovery() {
   const conds = order.filter(c => (DATA.grid || []).some(r => r.condition === c));
   if (!conds.some(c => c.endsWith('_freeze'))) return pending(box, 'Recovery results appear here after the mean and set conditions are trained and evaluated.');
   const cells = [{ p: 0, k: 10, title: 'no freezes' }, { p: 0.05, k: 10, title: 'p = 0.05, k = 10 (training level)' }, { p: 0.2, k: 20, title: 'p = 0.2, k = 20 (harshest)' }];
-  const W = 1680, H = 640, labelW = 420, gap = 40, top = 70, bottom = 60;
+  const W = 1680, H = 540, labelW = 470, gap = 36, top = 56, bottom = 50;
   const panelW = (W - labelW - gap * (cells.length - 1)) / cells.length;
   const rowH = (H - top - bottom) / conds.length;
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Return by condition in three freeze settings' });
@@ -596,7 +602,7 @@ function drawRecovery() {
     const y = top + rowH * (i + 0.5);
     if (c === 'mean_clean' || c === 'naive_masked') el('line', { x1: 0, x2: W, y1: top + rowH * i, y2: top + rowH * i, stroke: css('--rule'), 'stroke-dasharray': '6 6' }, svg);
     el('rect', { x: 0, y: y - 4, width: 26, height: 8, rx: 4, fill: css('--s-' + c) }, svg);
-    text(svg, 38, y + 9, LABEL[c], { 'font-size': 23, fill: css('--ink') });
+    text(svg, 38, y + 10, LABEL[c], { 'font-size': 27, fill: css('--ink') });
   });
   cells.forEach((cellSpec, j) => {
     const x0 = labelW + j * (panelW + gap);
@@ -604,10 +610,10 @@ function drawRecovery() {
     const lo = Math.min(...rows.map(r => r.return_mean_ci_low)), hi = Math.max(...rows.map(r => r.return_mean_ci_high));
     const pad = Math.max((hi - lo) * 0.15, 0.5);
     const X = v => x0 + (v - (lo - pad)) / ((hi + pad) - (lo - pad)) * panelW;
-    text(svg, x0, 34, cellSpec.title, { class: 'title', 'font-size': 24 });
+    text(svg, x0, 30, cellSpec.title, { class: 'title', 'font-size': 27 });
     niceTicks(lo - pad, hi + pad, 4).forEach(v => {
       el('line', { x1: X(v), x2: X(v), y1: top, y2: H - bottom, class: 'gridline' }, svg);
-      text(svg, X(v), H - bottom + 30, v, { 'text-anchor': 'middle', 'font-size': 20 });
+      text(svg, X(v), H - bottom + 28, v, { 'text-anchor': 'middle', 'font-size': 22 });
     });
     const base = cell('baseline', cellSpec.p, cellSpec.k);
     if (base) el('line', { x1: X(base.return_mean), x2: X(base.return_mean), y1: top, y2: H - bottom, stroke: css('--s-baseline'), 'stroke-dasharray': '4 6', opacity: 0.7 }, svg);
@@ -617,12 +623,19 @@ function drawRecovery() {
       el('line', { x1: X(r.return_mean_ci_low), x2: X(r.return_mean_ci_high), y1: y, y2: y, stroke: css('--s-' + c), 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
       const dot = el('circle', { cx: X(r.return_mean), cy: y, r: 9, fill: css('--s-' + c), stroke: css('--paper'), 'stroke-width': 2 }, svg);
       el('title', {}, dot).textContent = `${LABEL[c]}: ${fmt(r.return_mean, 2)} (95% CI ${fmt(r.return_mean_ci_low, 2)} to ${fmt(r.return_mean_ci_high, 2)})`;
-      text(svg, X(r.return_mean_ci_high) + 10, y + 7, fmt(r.return_mean), { 'font-size': 19, fill: css('--ink-2') });
+      text(svg, X(r.return_mean_ci_high) + 10, y + 8, fmt(r.return_mean), { 'font-size': 23, fill: css('--ink-2') });
     });
   });
-  text(svg, labelW + (W - labelW) / 2, H - 6, 'mean episode return (dot = mean of 3 seeds, bar = 95% interval; dashed blue = baseline)', { 'text-anchor': 'middle', 'font-size': 21 });
+  text(svg, labelW + (W - labelW) / 2, H - 2, 'mean episode return (dot = mean of 3 seeds, bar = 95% interval; dashed blue = baseline)', { 'text-anchor': 'middle', 'font-size': 22 });
   box.appendChild(svg);
   document.getElementById('recoveryNote').textContent = 'Rows below the dashed lines: controls trained without freezes, and the exploratory masked-loss variant. 1000 evaluation episodes per seed and cell; all policies face identical freeze events.';
+  const sat = (DATA.saturation || {}).runs || [];
+  const baseRuns = sat.filter(r => r.run_id.startsWith('baseline'));
+  if (baseRuns.length) {
+    const avg = key => baseRuns.reduce((a, r) => a + r[key].fraction_y_saturated, 0) / baseRuns.length;
+    document.getElementById('saturationText').innerHTML = `<b>A likely reason (exploratory):</b> even when nobody is frozen, the baseline's agents push upward at the force limit on ${fmt(100 * avg('unfrozen_agents_when_nobody_frozen'), 0)}% of steps (${baseRuns.length} seeds). There is no spare force left to cover for a frozen teammate.`;
+    document.getElementById('saturationCard').style.display = '';
+  }
 }
 
 /* === STATIC DIAGRAMS (drawn once, follow the theme through CSS classes) === */

@@ -46,6 +46,8 @@ uv run python scripts/analyze.py                                              # 
 uv run python scripts/build_slides.py                                         # rebuild slides/index.html
 ```
 
+**WSL2 note:** WSL shuts its VM down soon after the last terminal attached to it closes, which kills background (`nohup`) jobs. Keep a WSL terminal open for the whole run (or run inside `tmux` in an open terminal).
+
 Any config value can be overridden from the command line, e.g. `env.freeze_prob=0.1 train.total_frames=600000`.
 
 ## Layout

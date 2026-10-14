@@ -17,7 +17,13 @@ Newest session at the top. "Verified" means checked by running something, not ju
 ### Provenance note
 `metadata.json` originally recorded the git commit at the *end* of a run. Fixed in d0b4196, where the commit is captured at the start. The baseline runs record 0ef5ef0 and the naive runs record d0b4196, but both ran the algorithm code first committed in 7654ca5. `git diff 7654ca5 d0b4196 -- src/freeze_marl/{scenario,mappo,networks,env,config}.py` is empty. The masked-loss flag added in 6c5e4e3 defaults to off and leaves the original loss path unchanged.
 
+### Incident (2026-10-13 ~21:38 → found 2026-10-14 11:24)
+WSL2 shuts its VM down shortly after the last `wsl.exe` session closes, and that killed the `nohup` background jobs. The three `set_clean` runs died at about 7.9M of 10M frames (no checkpoint is written mid-run), and the chained `naive_masked` queue never started. The 15 finished runs were not affected (each has `actor.pt` and `metadata.json`). Fix: the resumed pipeline runs inside a `wsl.exe` session that stays attached until it finishes. `set_clean` was retrained from scratch, so its partial logs were overwritten. README now warns about this.
+
 ### Running (logged before launch)
+- 2026-10-14 11:25, resumed (log `results/logs/run_all_resume.log`): retrain `set_clean`, train `naive_masked`, evaluate all 21 runs, saturation diagnostic, analysis. About 50 min.
+
+### Superseded run plan (2026-10-13)
 1. `scripts/run_all.sh` (log `results/logs/run_all.log`): trains mean_freeze, set_freeze, mean_clean and set_clean (3 seeds each), then evaluates all runs and analyses. Started 20:13; expected end about 21:50.
 2. Chained after it (log `results/logs/queue2.log`): train `naive_masked` (3 seeds), re-evaluate everything into `results/eval/grid.csv`, re-run the analysis. Expected end about 22:20.
 

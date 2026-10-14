@@ -233,6 +233,9 @@ def main():
         slide_data["grid"] = summary.drop(columns=["run_ids"]).round(4).to_dict(orient="records")
         slide_data["grid_runs"] = sorted(grid.run_id.unique())
 
+    saturation_path = SUMMARY / "saturation.json"
+    if saturation_path.exists():
+        slide_data["saturation"] = json.loads(saturation_path.read_text())
     write_json(SUMMARY / "slide_data.json", slide_data, indent=1)
     print(f"wrote {SUMMARY} and {FIGURES}")
 
