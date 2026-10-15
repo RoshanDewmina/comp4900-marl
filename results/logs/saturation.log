@@ -23,6 +23,11 @@ h_naive-seed2: y-saturated 0.316 -> 0.303, mean y 0.734 -> 0.734, |a| 0.779 -> 0
 h_naive-seed3: y-saturated 0.345 -> 0.335, mean y 0.719 -> 0.719, |a| 0.763 -> 0.762
 h_naive-seed4: y-saturated 0.320 -> 0.304, mean y 0.719 -> 0.718, |a| 0.761 -> 0.758
 h_naive-seed5: y-saturated 0.335 -> 0.322, mean y 0.726 -> 0.723, |a| 0.767 -> 0.764
+h_oracle_freeze-seed1: y-saturated 0.371 -> 0.358, mean y 0.734 -> 0.735, |a| 0.775 -> 0.777
+h_oracle_freeze-seed2: y-saturated 0.387 -> 0.397, mean y 0.721 -> 0.734, |a| 0.761 -> 0.772
+h_oracle_freeze-seed3: y-saturated 0.348 -> 0.333, mean y 0.737 -> 0.740, |a| 0.777 -> 0.781
+h_oracle_freeze-seed4: y-saturated 0.303 -> 0.341, mean y 0.710 -> 0.726, |a| 0.752 -> 0.768
+h_oracle_freeze-seed5: y-saturated 0.389 -> 0.385, mean y 0.724 -> 0.723, |a| 0.767 -> 0.768
 h_set_clean-seed1: y-saturated 0.181 -> 0.163, mean y 0.658 -> 0.653, |a| 0.710 -> 0.704
 h_set_clean-seed2: y-saturated 0.182 -> 0.159, mean y 0.647 -> 0.643, |a| 0.697 -> 0.692
 h_set_clean-seed3: y-saturated 0.209 -> 0.189, mean y 0.672 -> 0.667, |a| 0.726 -> 0.721

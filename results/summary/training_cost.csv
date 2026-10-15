@@ -24,6 +24,11 @@ h_naive-seed2,10005796,168,24.8,04687a3
 h_naive-seed3,10011786,168,24.7,04687a3
 h_naive-seed4,10005339,168,24.8,04687a3
 h_naive-seed5,10002884,168,24.8,04687a3
+h_oracle_freeze-seed1,10009631,168,26.1,5caa1b9
+h_oracle_freeze-seed2,10003854,168,26.1,5caa1b9
+h_oracle_freeze-seed3,10013140,168,26.2,5caa1b9
+h_oracle_freeze-seed4,10009815,168,26.0,5caa1b9
+h_oracle_freeze-seed5,10003504,168,26.1,5caa1b9
 h_set_clean-seed1,10016577,168,31.9,b17d618
 h_set_clean-seed2,10022675,168,31.9,b17d618
 h_set_clean-seed3,10017934,168,31.9,b17d618

@@ -8,11 +8,13 @@ baseline,set_freeze,0,0,16,2
 h_baseline,h_mean_clean,0,3,0,15
 h_baseline,h_mean_freeze,14,4,0,0
 h_baseline,h_naive,12,6,0,0
+h_baseline,h_oracle_freeze,12,6,0,0
 h_baseline,h_set_clean,0,5,0,13
 h_baseline,h_set_freeze,12,6,0,0
 h_naive,h_baseline,0,0,12,6
 h_naive,h_mean_clean,0,0,9,9
 h_naive,h_mean_freeze,0,14,0,4
+h_naive,h_oracle_freeze,0,8,0,10
 h_naive,h_set_clean,0,0,11,7
 h_naive,h_set_freeze,0,10,0,8
 naive,baseline,16,2,0,0
