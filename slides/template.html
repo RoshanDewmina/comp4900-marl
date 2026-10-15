@@ -30,6 +30,7 @@
   --s-mean_clean: #e87ba4;
   --s-set_clean: #008300;
   --s-naive_masked: #e34948;
+  --s-oracle_freeze: #eda100;
   --grid: #e3d9c8;
   --k5: #86b6ef; --k10: #2a78d6; --k20: #104281;
   --stage-bg: #e9e1d2;
@@ -44,7 +45,7 @@
     --paper: #1c1a16; --paper-2: #262219; --ink: #f3ede2; --ink-2: #cfc6b6; --muted: #9a907f;
     --rule: #3d372d; --accent: #e88a5c; --accent-soft: #3a2a20; --good: #7fc28f;
     --s-baseline: #3987e5; --s-naive: #d95926; --s-mean_freeze: #199e70; --s-set_freeze: #9085e9;
-    --s-mean_clean: #d55181; --s-set_clean: #2f9e2f; --s-naive_masked: #e66767;
+    --s-mean_clean: #d55181; --s-set_clean: #2f9e2f; --s-naive_masked: #e66767; --s-oracle_freeze: #c98500;
     --grid: #322d25; --stage-bg: #0f0e0c; color-scheme: dark;
     --k5: #b7d3f6; --k10: #5598e7; --k20: #256abf;
   }
@@ -53,7 +54,7 @@
   --paper: #1c1a16; --paper-2: #262219; --ink: #f3ede2; --ink-2: #cfc6b6; --muted: #9a907f;
   --rule: #3d372d; --accent: #e88a5c; --accent-soft: #3a2a20; --good: #7fc28f;
   --s-baseline: #3987e5; --s-naive: #d95926; --s-mean_freeze: #199e70; --s-set_freeze: #9085e9;
-  --s-mean_clean: #d55181; --s-set_clean: #2f9e2f; --s-naive_masked: #e66767;
+  --s-mean_clean: #d55181; --s-set_clean: #2f9e2f; --s-naive_masked: #e66767; --s-oracle_freeze: #c98500;
   --grid: #322d25; --stage-bg: #0f0e0c; color-scheme: dark;
   --k5: #b7d3f6; --k10: #5598e7; --k20: #256abf;
 }
@@ -68,6 +69,7 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background:
 .slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block;
   visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg); transition: opacity .35s ease; }
 .slide.active { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+html.static .slide { transition: none; } /* ?static in the URL: no fade (screenshots, export) */
 img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 @media print {
   html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
@@ -323,11 +325,12 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
           <tr><td><span class="swatch" style="background:var(--s-set_freeze)"></span>set</td><td>shuffled set of others, DeepSets sum</td><td>p = 0.05, k = 10</td></tr>
           <tr><td class="small" colspan="3">+ controls: mean and set trained without freezes</td></tr>
           <tr><td class="small" colspan="3">+ exploratory, added after seeing naive: naive with frozen agents left out of the policy loss</td></tr>
+          <tr><td class="small" colspan="3">+ the same comparison in a "headroom" setting, and an oracle check (slide 12)</td></tr>
         </table>
       </div>
       <div class="col">
         <div class="card" style="margin-bottom:26px;"><h3>Grid</h3><p>p ∈ {0, 0.01, 0.02, 0.05, 0.1, 0.2}<br>k ∈ {5, 10, 20}</p></div>
-        <div class="card"><h3>Measure</h3><p>Return (primary), fall rate. 1000 episodes per cell, 3 seeds, 95% intervals over seeds. Same freeze events for every policy.</p></div>
+        <div class="card"><h3>Measure</h3><p>Return (primary), fall rate. 1000 episodes per cell, <span class="seed-count">?</span> seeds, 95% intervals over seeds. Same freeze events for every policy.</p></div>
       </div>
     </div>
   </div>
@@ -337,7 +340,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
 <section class="slide" data-section="Preliminary results">
   <div class="frame">
     <div class="kicker">Preliminary result 1</div>
-    <span class="tag prelim">preliminary · 3 seeds</span>
+    <span class="tag prelim">preliminary · <span class="seed-count">?</span> seeds</span>
     <h2>The baseline learns balance</h2>
     <div class="row" style="flex:1; gap:56px;">
       <div class="col" style="flex:0 0 1080px; display:flex; flex-direction:column;">
@@ -356,7 +359,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
 <section class="slide" data-section="Preliminary results">
   <div class="frame">
     <div class="kicker">Preliminary result 2 · Q1</div>
-    <span class="tag prelim">preliminary · 3 seeds</span>
+    <span class="tag prelim">preliminary · <span class="seed-count">?</span> seeds</span>
     <h2 id="degradeTitle">Freezes hurt, and longer freezes hurt more</h2>
     <div class="row" style="flex:1; min-height:0; gap:40px;">
       <div class="col" id="chartDegrade"></div>
@@ -385,7 +388,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
 <section class="slide" data-section="Preliminary results">
   <div class="frame">
     <div class="kicker">Preliminary result 3 · Q2</div>
-    <span class="tag prelim">preliminary · 3 seeds</span>
+    <span class="tag prelim">preliminary · <span class="seed-count">?</span> seeds</span>
     <h2 id="recoveryTitle">Does anonymous team information help?</h2>
     <div id="chartRecovery" style="flex:1; min-height:0;"></div>
     <div class="row" style="margin-top:8px; gap:40px; align-items:center;">
@@ -397,7 +400,23 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
   </div>
 </section>
 
-<!-- === SLIDE 12: PLAN, TIMELINE, RISKS === -->
+<!-- === SLIDE 12: HEADROOM SETTING + ORACLE === -->
+<section class="slide" data-section="Preliminary results">
+  <div class="frame">
+    <div class="kicker">Preliminary result 4 · Q2 with spare force</div>
+    <span class="tag prelim">preliminary · <span class="seed-count">?</span> seeds</span>
+    <h2 id="headroomTitle">With spare force, freeze training helps; team information still does not</h2>
+    <div id="chartHeadroom" style="flex:1; min-height:0;"></div>
+    <div class="row" style="margin-top:8px; gap:40px; align-items:center;">
+      <p class="note col" id="headroomNote"></p>
+      <div class="card col" id="reactionCard" style="flex:0 0 760px; padding:20px 28px; display:none;">
+        <p class="small" id="reactionText" style="font-size:25px;"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === SLIDE 13: PLAN, TIMELINE, RISKS === -->
 <section class="slide" data-section="Plan">
   <div class="frame">
     <div class="kicker">Plan to the final defence</div>
@@ -406,18 +425,18 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
       <div class="col">
         <table class="t">
           <tr><th>When</th><th>What</th></tr>
-          <tr><td>Oct 13–14</td><td>Environment, baseline, freeze model, 7 conditions × 3 seeds, full grid ✓</td></tr>
+          <tr><td>Oct 13–14</td><td>Freeze model, baseline; both settings × 7 conditions × 5 seeds; oracle check ✓</td></tr>
           <tr><td>~Oct 20 (TBC)</td><td>Proposal document and this video</td></tr>
-          <tr><td>After the fall break</td><td>Act on feedback; 5 seeds; learning-rate and entropy checks</td></tr>
-          <tr><td>November</td><td>"Headroom" variant where compensation is possible; re-test Q2 there; test the frozen-fraction pattern; wheel if time</td></tr>
-          <tr><td>Week 13</td><td>Report, packaged code, 30–40 min defence</td></tr>
+          <tr><td>After the fall break</td><td>Act on feedback; learning-rate and entropy checks</td></tr>
+          <tr><td>November</td><td>Why agents do not react: longer horizon, per-agent credit, longer freezes; test the frozen-fraction pattern; wheel if time</td></tr>
+          <tr><td>Week 13</td><td>Report (draft exists), packaged code, 30–40 min defence</td></tr>
         </table>
       </div>
       <div class="col">
         <ul class="clean">
-          <li class="small"><b>Success rate is ~0 for every policy</b> (goal too far for 100 steps): use return and fall rate.</li>
-          <li class="small"><b>Agents already push at the force limit</b>, so balance may not allow compensation: cap the package's speed so three agents can reach it, then re-test.</li>
-          <li class="small"><b>Seed variance:</b> 5 seeds; always report intervals.</li>
+          <li class="small"><b>Success rate is ~0 for every policy</b> (goal too far for 100 steps): use return, fall rate and progress.</li>
+          <li class="small"><b>No method recovers so far:</b> already a valid, explained answer; next work targets the explanation.</li>
+          <li class="small"><b>Headroom changes the task:</b> reported as a second, clearly labelled setting.</li>
           <li class="small"><b>Settings tuned without freezes:</b> small sweep for the freeze-trained runs.</li>
         </ul>
       </div>
@@ -425,7 +444,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
   </div>
 </section>
 
-<!-- === SLIDE 13: AI USE === -->
+<!-- === SLIDE 14: AI USE === -->
 <section class="slide" data-section="AI use">
   <div class="frame">
     <div class="kicker">AI-use statement</div>
@@ -445,17 +464,17 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
   </div>
 </section>
 
-<!-- === SLIDE 14: SUMMARY === -->
+<!-- === SLIDE 15: SUMMARY === -->
 <section class="slide" data-section="Summary">
   <div class="frame">
     <div class="kicker">Summary</div>
     <h2>Where the project stands</h2>
     <ul class="clean" id="summaryList" style="margin-top:10px;">
       <li>Freeze model specified, implemented in a VMAS scenario hook, and unit-tested.</li>
-      <li>Shared-parameter MAPPO learns balance (3 seeds).</li>
+      <li>Shared-parameter MAPPO learns balance (<span class="seed-count">?</span> seeds per condition).</li>
       <li id="summaryQ1">Q1: degradation measured over p and k.</li>
       <li id="summaryQ2">Q2: two anonymous, order-free recovery inputs trained and compared.</li>
-      <li>Next: a variant where compensation is physically possible, 5 seeds, and explaining <em class="k">why</em>.</li>
+      <li>Next: find out <em class="k">why</em> agents do not react: horizon, credit assignment, longer freezes.</li>
     </ul>
     <p class="lede" style="margin-top:auto;">Thank you. I am happy to take questions.</p>
   </div>
@@ -555,7 +574,7 @@ function drawLearning() {
   const costs = (DATA.training_cost || []).filter(c => c.run_id.startsWith('baseline'));
   if (costs.length) {
     const mins = costs.map(c => c.wall_minutes);
-    document.getElementById('costNote').textContent = `Cost: 10M frames per run, ${Math.min(...mins)}–${Math.max(...mins)} min each on one RTX 5070 (3 seeds in parallel). Evaluation: 1000 episodes, seed 2026, deterministic actions. Runs: ${costs.map(c => c.run_id).join(', ')}.`;
+    document.getElementById('costNote').textContent = `Cost: 10M frames per run, ${Math.min(...mins)}–${Math.max(...mins)} min each on one RTX 5070 (2–3 runs in parallel). Evaluation: 1000 episodes, seed 2026, deterministic actions. Runs: ${costs.map(c => c.run_id).join(', ')}.`;
   }
 }
 
@@ -581,7 +600,7 @@ function drawDegrade() {
   lineChart(right, { width: 820, height: 600, yDomain, xTicks: [0, 0.2, 0.4, 0.6, 0.8], xLabel: 'fraction of steps with a frozen agent',
     yLabel: '', title: 'Same 18 cells vs. frozen fraction (exploratory)', series: scatter });
   document.getElementById('legendDegrade').innerHTML = ks.map(k => `<span><span class="line" style="background:${css('--k' + k)}"></span>k = ${k} steps</span>`).join('') +
-    '<span class="note">bands: 95% interval over 3 seeds</span>';
+    `<span class="note">bands: 95% interval over ${seedCount()} seeds</span>`;
   if (fit) document.getElementById('collapseNote').textContent =
     `Dashed line: return ≈ ${fmt(fit.intercept)} − ${fmt(-fit.slope)} × frozen fraction (R² = ${fmt(fit.r2, 3)}). This suggests the total time a teammate is frozen, not how it is split into p and k, drives the loss.`;
 }
@@ -589,55 +608,81 @@ function drawDegrade() {
 /* === SLIDE 11: recovery comparison === */
 const SHORT_LABEL = { baseline: 'baseline', naive: 'naive (freeze-trained)', mean_freeze: 'mean of others + freezes',
   set_freeze: 'set of others + freezes', mean_clean: 'mean of others, no freezes', set_clean: 'set of others, no freezes',
-  naive_masked: 'naive, masked loss (expl.)' };
-/* Forest plot: one row per condition, one panel per (p, k) cell, dot = mean over seeds, whisker = 95% CI. */
-function drawRecovery() {
-  const box = document.getElementById('chartRecovery'); box.innerHTML = '';
-  const order = ['baseline', 'naive', 'mean_freeze', 'set_freeze', 'mean_clean', 'set_clean', 'naive_masked'];
-  const conds = order.filter(c => (DATA.grid || []).some(r => r.condition === c));
-  if (!conds.some(c => c.endsWith('_freeze'))) return pending(box, 'Recovery results appear here after the mean and set conditions are trained and evaluated.');
-  const cells = [{ p: 0, k: 10, title: 'no freezes' }, { p: 0.05, k: 10, title: 'p = 0.05, k = 10 (training level)' }, { p: 0.2, k: 20, title: 'p = 0.2, k = 20 (harshest)' }];
+  naive_masked: 'naive, masked loss (expl.)', oracle_freeze: 'oracle: share frozen (diag.)' };
+const baseName = c => c.replace(/^h_/, '');
+const seriesColor = c => css('--s-' + baseName(c));
+function seedCount() { const r = cell('baseline', 0, 10); return r ? r.n_seeds : '?'; }
+
+/* Forest plot: one row per condition, one panel per (p, k) cell, dot = mean over seeds, whisker = 95% CI.
+   `separators` lists conditions above which a dashed line is drawn; `reference` is drawn as a dashed vertical. */
+function forestPlot(box, conds, cells, reference, separators) {
   const W = 1680, H = 540, labelW = 470, gap = 36, top = 56, bottom = 50;
   const panelW = (W - labelW - gap * (cells.length - 1)) / cells.length;
   const rowH = (H - top - bottom) / conds.length;
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Return by condition in three freeze settings' });
   conds.forEach((c, i) => {
     const y = top + rowH * (i + 0.5);
-    if (c === 'mean_clean' || c === 'naive_masked') el('line', { x1: 0, x2: W, y1: top + rowH * i, y2: top + rowH * i, stroke: css('--muted'), 'stroke-width': 1.5, 'stroke-dasharray': '8 8' }, svg);
-    el('rect', { x: 0, y: y - 4, width: 26, height: 8, rx: 4, fill: css('--s-' + c) }, svg);
-    text(svg, 38, y + 10, SHORT_LABEL[c], { 'font-size': 27, fill: css('--ink') });
+    if (separators.includes(c)) el('line', { x1: 0, x2: W, y1: top + rowH * i, y2: top + rowH * i, stroke: css('--muted'), 'stroke-width': 1.5, 'stroke-dasharray': '8 8' }, svg);
+    el('rect', { x: 0, y: y - 4, width: 26, height: 8, rx: 4, fill: seriesColor(c) }, svg);
+    text(svg, 38, y + 10, SHORT_LABEL[baseName(c)], { 'font-size': 27, fill: css('--ink') });
   });
   cells.forEach((cellSpec, j) => {
     const x0 = labelW + j * (panelW + gap);
     const rows = conds.map(c => cell(c, cellSpec.p, cellSpec.k)).filter(Boolean);
     const lo = Math.min(...rows.map(r => r.return_mean_ci_low)), hi = Math.max(...rows.map(r => r.return_mean_ci_high));
     const pad = Math.max((hi - lo) * 0.15, 0.5);
-    const X = v => x0 + (v - (lo - pad)) / ((hi + pad) - (lo - pad)) * panelW;
+    const X = v => x0 + (v - (lo - pad)) / ((hi + pad) - (lo - pad)) * (panelW - 70);  // 70px kept free for value labels
     text(svg, x0, 30, cellSpec.title, { class: 'title', 'font-size': 27 });
     niceTicks(lo - pad, hi + pad, 4).forEach(v => {
       el('line', { x1: X(v), x2: X(v), y1: top, y2: H - bottom, class: 'gridline' }, svg);
       text(svg, X(v), H - bottom + 28, v, { 'text-anchor': 'middle', 'font-size': 22 });
     });
-    const base = cell('baseline', cellSpec.p, cellSpec.k);
-    if (base) el('line', { x1: X(base.return_mean), x2: X(base.return_mean), y1: top, y2: H - bottom, stroke: css('--s-baseline'), 'stroke-dasharray': '4 6', opacity: 0.7 }, svg);
+    const ref = cell(reference, cellSpec.p, cellSpec.k);
+    if (ref) el('line', { x1: X(ref.return_mean), x2: X(ref.return_mean), y1: top, y2: H - bottom, stroke: seriesColor(reference), 'stroke-dasharray': '4 6', opacity: 0.7 }, svg);
     conds.forEach((c, i) => {
       const r = cell(c, cellSpec.p, cellSpec.k); if (!r) return;
       const y = top + rowH * (i + 0.5);
-      el('line', { x1: X(r.return_mean_ci_low), x2: X(r.return_mean_ci_high), y1: y, y2: y, stroke: css('--s-' + c), 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
-      const dot = el('circle', { cx: X(r.return_mean), cy: y, r: 9, fill: css('--s-' + c), stroke: css('--paper'), 'stroke-width': 2 }, svg);
-      el('title', {}, dot).textContent = `${LABEL[c]}: ${fmt(r.return_mean, 2)} (95% CI ${fmt(r.return_mean_ci_low, 2)} to ${fmt(r.return_mean_ci_high, 2)})`;
+      el('line', { x1: X(r.return_mean_ci_low), x2: X(r.return_mean_ci_high), y1: y, y2: y, stroke: seriesColor(c), 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+      const dot = el('circle', { cx: X(r.return_mean), cy: y, r: 9, fill: seriesColor(c), stroke: css('--paper'), 'stroke-width': 2 }, svg);
+      el('title', {}, dot).textContent = `${c}: ${fmt(r.return_mean, 2)} (95% CI ${fmt(r.return_mean_ci_low, 2)} to ${fmt(r.return_mean_ci_high, 2)})`;
       text(svg, X(r.return_mean_ci_high) + 10, y + 8, fmt(r.return_mean), { 'font-size': 23, fill: css('--ink-2') });
     });
   });
-  text(svg, labelW + (W - labelW) / 2, H - 2, 'mean episode return (dot = mean of 3 seeds, bar = 95% interval; dashed blue = baseline)', { 'text-anchor': 'middle', 'font-size': 22 });
+  text(svg, labelW + (W - labelW) / 2, H - 2, `mean episode return (dot = mean of ${seedCount()} seeds, bar = 95% interval; dashed = ${SHORT_LABEL[baseName(reference)]})`, { 'text-anchor': 'middle', 'font-size': 22 });
   box.appendChild(svg);
+}
+const CELLS = [{ p: 0, k: 10, title: 'no freezes' }, { p: 0.05, k: 10, title: 'p = 0.05, k = 10 (training level)' }, { p: 0.2, k: 20, title: 'p = 0.2, k = 20 (harshest)' }];
+const present = order => order.filter(c => (DATA.grid || []).some(r => r.condition === c));
+
+function drawRecovery() {
+  const box = document.getElementById('chartRecovery'); box.innerHTML = '';
+  const conds = present(['baseline', 'naive', 'mean_freeze', 'set_freeze', 'mean_clean', 'set_clean', 'naive_masked']);
+  if (!conds.some(c => c.endsWith('_freeze'))) return pending(box, 'Recovery results appear here after the mean and set conditions are trained and evaluated.');
+  forestPlot(box, conds, CELLS, 'baseline', ['mean_clean', 'naive_masked']);
   document.getElementById('recoveryNote').textContent = 'Rows below the dashed lines: controls trained without freezes, and the exploratory masked-loss variant. 1000 evaluation episodes per seed and cell; all policies face identical freeze events.';
-  const sat = (DATA.saturation || {}).runs || [];
-  const baseRuns = sat.filter(r => r.run_id.startsWith('baseline'));
-  if (baseRuns.length) {
-    const avg = key => baseRuns.reduce((a, r) => a + r[key].fraction_y_saturated, 0) / baseRuns.length;
-    document.getElementById('saturationText').innerHTML = `<b>A likely reason (exploratory):</b> even when nobody is frozen, the baseline's agents push upward at the force limit on ${fmt(100 * avg('unfrozen_agents_when_nobody_frozen'), 0)}% of steps (${baseRuns.length} seeds). There is no spare force left to cover for a frozen teammate.`;
+  const sat = (DATA.saturation_summary || []).find(r => r.condition === 'baseline');
+  if (sat) {
+    document.getElementById('saturationText').innerHTML = `<b>Why (exploratory):</b> even when nobody is frozen, the baseline's agents push upward at the force limit on ${fmt(100 * sat.saturation, 0)}% of steps. There is no spare force left to cover for a frozen teammate.`;
     document.getElementById('saturationCard').style.display = '';
+  }
+}
+
+/* === SLIDE 12: headroom setting (energy cost) and the oracle diagnostic === */
+function drawHeadroom() {
+  const box = document.getElementById('chartHeadroom'); box.innerHTML = '';
+  const conds = present(['h_baseline', 'h_naive', 'h_mean_freeze', 'h_set_freeze', 'h_mean_clean', 'h_set_clean', 'h_oracle_freeze']);
+  if (conds.length < 3) return pending(box, 'Headroom results appear here after the headroom conditions are trained and evaluated.');
+  forestPlot(box, conds, CELLS, 'h_baseline', ['h_mean_clean', 'h_oracle_freeze']);
+  const pilot = (DATA.pilot_selection || {}).candidates || [];
+  const chosen = pilot.find(c => c.candidate === (DATA.pilot_selection || {}).chosen);
+  const std = (DATA.saturation_summary || []).find(r => r.condition === 'baseline');
+  document.getElementById('headroomNote').textContent = (chosen && std ? `Headroom setting: reward minus 0.3 × mean squared force, chosen by a rule fixed before the pilot. Saturation drops from ${fmt(100 * std.saturation, 0)}% to ${fmt(100 * chosen.saturation, 0)}%. ` : '') +
+    'Bottom row: oracle diagnostic that sees the share of teammates frozen (privileged; not a solution).';
+  const sat = DATA.saturation_summary || [];
+  const naive = sat.find(r => r.condition === 'h_naive'), oracle = sat.find(r => r.condition === 'h_oracle_freeze');
+  if (naive && oracle) {
+    document.getElementById('reactionText').innerHTML = `<b>No reaction:</b> when a teammate is frozen, the others change their force by ${fmt(naive.force_increase, 3)} (naive) and ${fmt(oracle.force_increase, 3)} [${fmt(oracle.force_increase_ci_low, 3)}, ${fmt(oracle.force_increase_ci_high, 3)}] (oracle). Freeze-trained teams are robust in advance, not reactive.`;
+    document.getElementById('reactionCard').style.display = '';
   }
 }
 
@@ -709,9 +754,11 @@ function fillHeadlines() {
   if (h.recovery_title) document.getElementById('recoveryTitle').textContent = h.recovery_title;
   if (h.summary_q1) document.getElementById('summaryQ1').textContent = h.summary_q1;
   if (h.summary_q2) document.getElementById('summaryQ2').textContent = h.summary_q2;
+  if (h.headroom_title) document.getElementById('headroomTitle').textContent = h.headroom_title;
+  document.querySelectorAll('.seed-count').forEach(e => { e.textContent = seedCount(); });
 }
 
-function drawAll() { drawFreezeLanes(); drawMappo(); drawPool(); drawLearning(); drawDegrade(); drawRecovery(); fillHeadlines(); }
+function drawAll() { drawFreezeLanes(); drawMappo(); drawPool(); drawLearning(); drawDegrade(); drawRecovery(); drawHeadroom(); fillHeadlines(); }
 
 /* === PRESENTATION CONTROLLER: scaling, keyboard, click, wheel, touch, counter, hash === */
 class Deck {
@@ -767,6 +814,7 @@ try { const saved = localStorage.getItem('deck-theme'); if (saved) document.docu
 document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
 
+if (new URLSearchParams(location.search).has("static")) document.documentElement.classList.add("static");
 drawAll();
 window.deck = new Deck();
 </script>

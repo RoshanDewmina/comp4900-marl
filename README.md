@@ -15,6 +15,8 @@ Status and results: see `docs/PROGRESS.md`. Design and pre-registered hypotheses
 | Slide deck (single offline HTML file) | `slides/index.html` (built from `slides/template.html`) |
 | Narration script | `script/narration.md` |
 | Q and A prep and code walkthrough | `docs/qa-prep.md` |
+| Study guide (concepts → code → self-check) | `docs/study-guide.md` |
+| Final report (draft) | `docs/report.md` |
 
 Open the deck by double-clicking `slides/index.html`. Keys: Right/Space = next, Left = back, Home/End, T = light/dark, type a number then Enter to jump. `#7` in the URL opens slide 7.
 
@@ -32,20 +34,22 @@ Train one condition and seed (about 16 min with 3 runs in parallel on an RTX 507
 uv run python -m freeze_marl.train --config configs/baseline.yaml --seed 0
 ```
 
-Everything (7 conditions x 3 seeds, the evaluation grid, summaries and figures; about 2 h 15 min of wall-clock time):
+Everything, in order (about 7 hours of wall-clock time in total on this machine):
 ```bash
-scripts/run_all.sh
+scripts/run_all.sh                 # standard balance: 7 conditions x seeds 0-4, evaluation, analysis
+scripts/run_phase4.sh              # headroom setting (energy cost 0.3): 6 conditions x seeds 1-5, re-evaluation, saturation, analysis
+scripts/run_phase5.sh              # oracle diagnostic h_oracle_freeze x seeds 1-5, re-evaluation, saturation, analysis
 uv run python scripts/reference_policies.py       # random / VMAS-heuristic scale
-uv run python scripts/diagnose_saturation.py results/runs/*-seed*
-uv run python scripts/analyze.py                  # re-run so slide data includes the saturation numbers
-uv run python scripts/build_slides.py
+uv run python scripts/build_slides.py             # rebuild slides/index.html from results
 uv run python scripts/build_pdf.py                # docs/proposal.pdf via headless Chrome
 ```
+The headroom pilot (one seed each of `configs/pilot_*.yaml`) and its selection rule: `scripts/pilot_select.py`; package-speed measurement: `scripts/measure_payload_speed.py`.
 
 Individual steps:
 ```bash
-scripts/train_seeds.sh configs/naive.yaml 0 1 2                              # 3 seeds in parallel
+scripts/train_seeds.sh configs/naive.yaml 0 1 2 3 4                          # seeds in parallel
 uv run python -m freeze_marl.evaluate --runs results/runs/*-seed* --out results/eval/grid.csv
+uv run python scripts/diagnose_saturation.py results/runs/*-seed*           # force / saturation diagnostic
 uv run python scripts/analyze.py                                              # tables + figures
 uv run python scripts/narration_stats.py                                      # word count / duration of the script
 ```

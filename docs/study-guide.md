@@ -87,14 +87,22 @@ Work through this in order, with the code open. Each section has the idea, where
 4. Why did we pick the headroom setting with a fixed rule and use fresh seeds afterwards?
 
 ## 9. The results and their explanation
-**Standard balance (preliminary, 3 seeds; 5 seeds coming).** Freezes cost return almost linearly in frozen time. Training with freezes didn't help; team information didn't help; masking frozen agents out of the loss didn't help. Agents push at the force limit ~98% of the time, so no spare force exists.
+**Standard balance (5 seeds).**
+- Freezes cost return almost linearly in frozen time.
+- Training with freezes didn't help; team information didn't help; masking frozen agents out of the loss didn't help.
+- Agents push at the force limit ~98% of the time, so no spare force exists.
 
-**Headroom setting (energy cost 0.3).** The pilot shows saturation drops to 23% and freezes still hurt (13.7% progress loss). The full 5-seed comparison is running now (H5: does team information help here? H6: do unfrozen agents push harder when a teammate is frozen?).
+**Headroom setting (energy cost 0.3, 5 seeds).**
+- Saturation drops to about 22%, and freezes hurt more (they now cause falls).
+- Training with freezes clearly helps (`h_naive` beats `h_baseline` in all 18 cells), but mean or set information adds nothing on top (H5 not supported).
+- Unfrozen agents do not push harder when a teammate is frozen (H6 not supported). Freeze-trained agents push a bit harder all the time instead: robust in advance.
+- Even an oracle input (share of teammates frozen) produces no clear reaction or gain (H7 not supported).
 
 **Check yourself.**
-1. Explain to a classmate, in two minutes, why "no recovery" in standard balance is probably physics and not missing information.
+1. Explain to a classmate, in two minutes, why "no recovery" in standard balance is physics and not missing information.
 2. Why does a speed cap not create headroom but an energy cost does? (`pilot_selection.json`, `payload_speed.json`)
-3. What result in the headroom setting would *falsify* the saturation explanation?
+3. The oracle result rules out "weak signal" as the main reason agents do not react. What explanations remain, and how would you test each one?
+4. Why was the oracle condition labelled a diagnostic and not a solution to Q2?
 
 ## 10. Practical
 - Run `uv run pytest -q` and read each test name: can you say what it protects against?

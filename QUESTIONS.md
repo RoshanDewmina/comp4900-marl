@@ -15,3 +15,6 @@ For the student, the TA (Adam Koziak) or the professor. The agent adds items her
 8. Is a hand-written MAPPO acceptable, or does the course prefer a library implementation (BenchMARL)? *Default: own implementation with BenchMARL's hyperparameters, for explainability.*
 9. The proposal video: is about 18 minutes (14 slides) the right length for "about 20 minutes"? *Default: yes.*
 10. Before submitting, the student should confirm the AI-use statement wording matches how they actually worked.
+11. Is a second "headroom" setting (balance with an energy cost) acceptable as part of Project D? *Default: yes, reported separately and labelled.*
+12. Is the oracle input (share of teammates frozen) acceptable as a diagnostic? *Default: yes, explicitly not presented as a solution.*
+13. Should the proposal video include the headroom and oracle results (15 slides, about 18 min), or keep to the core (13 slides)? *Default: include them, since they are what answers "why".*

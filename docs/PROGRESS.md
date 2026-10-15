@@ -9,6 +9,12 @@ Newest session at the top. "Verified" means checked by running something, not ju
 - Launched `scripts/run_phase4.sh` at 12:42 (log `results/logs/phase4.log`); logged before launch.
 - [verified] Also added: `docs/study-guide.md` (concepts → code → self-check questions); evaluation now skips unfinished runs.
 
+### Phase 5 complete and deliverables refreshed (2026-10-14 ~21:00)
+- [verified] Oracle diagnostic `h_oracle_freeze` × 5 seeds. H7 not supported: no clear gain over `h_naive` (−0.10 to +0.53), force reaction 0.007 [−0.001, 0.015]. Re-evaluating all 73 runs reproduced every earlier number exactly.
+- [verified] Proposal, slides (now 15 slides, including a headroom/oracle slide), narration (2,550 words, about 18.2 min), Q and A prep, study guide and README updated from 3-seed to 5-seed numbers plus the headroom and oracle findings. All mean [CI] values in the proposal (47) and report (45) match `grid_table.md`. No 3-seed numbers remain. 22 tests pass. Slides checked with headless-Chrome screenshots and a DOM overflow check (no overflow on any slide).
+- [draft] `docs/report.md`: full final-report draft; structure to adapt once the rubric is published.
+- **Not done:** the follow-ups on *why* agents do not react (longer horizon, per-agent credit, longer training freezes); the final 30–40 min defence deck and script (best built after those follow-ups and the rubric); wheel.
+
 ### Resumed 2026-10-14 16:52 → Phase 4 complete 19:46
 - [verified] All 13 conditions × 5 seeds trained and evaluated (68 runs incl. 3 pilots; `results/eval/grid.csv` has 1,224 rows). The pipeline stopped once at `run_all.sh: Permission denied`: the file had lost its executable bit when I rewrote it from Windows. Fixed on disk and in git (`git update-index --chmod=+x`).
 - Outcome (dated amendment in `EXPERIMENT_DESIGN.md`):

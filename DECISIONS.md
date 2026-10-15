@@ -2,6 +2,13 @@
 
 Each entry: date, decision, why, who decided. Add new entries at the top. Do not rewrite history; add a superseding entry instead.
 
+## 2026-10-14 (agent, session 2: final-project work)
+- **Headroom setting by pre-registered pilot**, not by hand. Energy cost 0.3 qualified; the package speed cap failed, as predicted (three agents reach the cap). The main study uses fresh seeds 1–5 so the selection seed is not reused.
+- **Five seeds** for every condition in both settings. Standard balance was extended with seeds 3–4.
+- **Oracle diagnostic (`h_oracle_freeze`)**: the share of teammates frozen on the previous step. It is anonymous but privileged sensing, so it is reported only as an upper bound, never as a solution to Q2.
+- **Proposal refreshed to 5 seeds** and extended with the headroom and oracle findings, so documents and repository data agree.
+- **Final defence deck deferred** until the rubric is published and the "why no reaction" follow-ups are done; the report is drafted now.
+
 ## 2026-10-13 (agent, implementation session 1)
 - **Own small MAPPO instead of BenchMARL.** Why: the freeze hook and the observation variants live in a VMAS scenario subclass, which a hand-written rollout loop can use directly. BenchMARL adds Hydra configs, TorchRL collectors, TensorDicts and loss modules that the student would also have to explain in Q and A. The whole algorithm here is under 200 lines (`src/freeze_marl/mappo.py`). To stay comparable to a standard setup, the hyperparameters copy BenchMARL's tuned VMAS config (gamma 0.9, lambda 0.9, lr 5e-5, 600 envs, 45 epochs, minibatch 4096, 256x256 tanh MLPs, 10M frames). Risk: a bug in our own implementation. Mitigation: unit tests plus a learning-curve check. BenchMARL stays the fallback.
 - **4 agents** (BenchMARL's balance setting; the VMAS default is 3). Freezing one of four agents is a 25% loss of team actuators.
