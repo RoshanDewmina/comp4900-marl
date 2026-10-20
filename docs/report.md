@@ -12,7 +12,7 @@ Code and data: <https://github.com/RoshanDewmina/comp4900-marl> (the README expl
 
 ## Abstract
 
-A common recipe for robot swarms is to train one policy network that every agent runs on its own sensor readings (full parameter sharing), with no communication between agents. Real robots, however, fail for short periods: a motor stalls or a controller restarts. I study this with a *freeze event* on the VMAS *balance* task: at random times one random agent's chosen actions stop being applied for k steps, while it keeps observing and deciding, and nobody is told. I trained my own implementation of MAPPO with 4 agents: 25 training conditions with 5 seeds each (3 for a small sensitivity check), in the standard task and in a pre-registered "headroom" variant, and then follow-up experiments on why the agents never react to a frozen teammate.
+A common recipe for robot swarms is to train one policy network that every agent runs on its own sensor readings (full parameter sharing), with no communication between agents. Real robots, however, fail for short periods: a motor stalls or a controller restarts. I study this with a *freeze event* on the VMAS *balance* task: at random times one random agent's chosen actions stop being applied for k steps, while it keeps observing and deciding, and nobody is told. I trained my own implementation of MAPPO with 4 agents: 25 training conditions with 5 seeds each (3 for a small sensitivity check), in the standard task and in a "headroom" variant chosen by a pre-registered rule, and then follow-up experiments on why the agents never react to a frozen teammate.
 
 - **Q1 (degradation):** return falls smoothly as freezes get more frequent (p) and longer (k), and is almost exactly linear in the fraction of time some agent is frozen (R² = 0.998 for the baseline).
 - **Q2 (recovery), standard task:** neither training with freezes nor anonymous team information (a mean over teammates, or a DeepSets set encoding) recovers performance. A diagnostic explains why: the agents already push at their force limit about 98% of the time, so there is no spare force to cover for a frozen teammate.
@@ -20,7 +20,7 @@ A common recipe for robot swarms is to train one policy network that every agent
 - **Why no reaction:** even an oracle input that says how many teammates are frozen does not produce a useful reaction. Measured agent by agent along the beam, there is still none. Longer training freezes or a cleaner credit signal, together with the oracle input, produce a small but measurable push-back by the neighbour of a frozen agent (about 1–2% of its normal push) that does not improve return. A longer horizon (γ = 0.99) raises return in every setting, but by pushing at the force limit again, which removes most of the spare force.
 - **One lead:** in a small sensitivity check (3 seeds), with an entropy bonus the mean input was clearly better than plain freeze training in 4 of 18 settings.
 
-Most of the value of the project is in this chain of negative results and the diagnostics that explain them. Every hypothesis was written down before its experiment was run.
+Most of the value of the project is in this chain of negative results and the diagnostics that explain them. H1–H3 and H5–H9 were written down before their experiments; H4 and the saturation diagnostic came after I saw results and are labelled exploratory.
 
 ---
 
@@ -31,7 +31,7 @@ Most of the value of the project is in this chain of negative results and the di
 - **Q1.** How does performance change as a function of the freeze probability p (and the freeze duration k)?
 - **Q2.** Can the algorithm be modified to recover performance, if each agent may also observe information about the others that is **anonymous** (no identities) and **non-ordered** (swapping two teammates changes nothing)?
 
-These are the two questions of my submitted proposal (`docs/proposal-submitted/`). The proposal also named a backup plan for the case where nothing helps: find out why (for example, agents may already push at full force), test a version with spare capacity, and try longer freezes during training. That backup plan turned out to be the main story of the project.
+These are the two questions of my submitted proposal (`docs/proposal-submitted/`). The proposal describes the plan; in practice I had started early, so the baseline, the freeze model and the first experiments already existed when it was submitted on 2026-10-20 (the dates are in the git history and `docs/PROGRESS.md`). The proposal also named a backup plan for the case where nothing helps: find out why (for example, agents may already push at full force), test a version with spare capacity, and try longer freezes during training. That backup plan turned out to be the main story of the project.
 
 **What I did.**
 
@@ -41,7 +41,7 @@ These are the two questions of my submitted proposal (`docs/proposal-submitted/`
 4. Two anonymous recovery inputs, mean and DeepSets, each trained with and without freezes (§4.3).
 5. When nothing recovered: a saturation diagnostic, a "headroom" variant chosen by a rule fixed before the pilot, an oracle upper bound, a local reaction measure, and incentive follow-ups (longer horizon, longer training freezes, a credit-assignment change), plus a small hyperparameter check (§4.4–4.7).
 
-**How I worked.** I treated the project like a small pre-registered study. Before each phase, I wrote the hypotheses, metrics and the rule for reading the results into `docs/EXPERIMENT_DESIGN.md`, and committed that file before running anything. When results forced a change, I added a dated amendment instead of editing the plan. Every number in this report is generated by `scripts/analyze.py` from logged runs, and each run directory records its config, versions and git commit. §5.2 lists what went wrong along the way.
+**How I worked.** I treated the project like a small pre-registered study. Before each phase, the hypotheses, metrics and the rule for reading the results were written into `docs/EXPERIMENT_DESIGN.md` and committed before running anything. When results forced a change, a dated amendment was added instead of editing the plan, and ideas that came from looking at results are labelled exploratory. Every number in this report is generated by `scripts/analyze.py` from logged runs, and each run directory records its config, versions and git commit. §5.2 lists what went wrong along the way.
 
 ---
 
@@ -103,7 +103,7 @@ Neither contains an identity, and the order cannot matter (unit-tested in `tests
 
 ### 4.1 Protocol and baselines
 
-- **Pre-registration.** Metrics, hypotheses H1–H9 and the reading rule were written into `docs/EXPERIMENT_DESIGN.md` before the experiments they concern, with dated amendments for every change.
+- **Pre-registration.** Metrics, the reading rule and hypotheses H1–H3 and H5–H9 were written into `docs/EXPERIMENT_DESIGN.md` before the experiments they concern, with dated amendments for every change. H4, the saturation diagnostic and the frozen-fraction pattern came after seeing results and are labelled exploratory. Standard balance first ran with 3 seeds and was extended to 5, as the original design planned ("5 for the final report"); the conclusions did not change.
 - **Evaluation grid.** p ∈ {0, 0.01, 0.02, 0.05, 0.1, 0.2} × k ∈ {5, 10, 20}: 18 cells, 1000 episodes per cell, deterministic actions, evaluation seed 2026 for every policy.
 - **Metrics.** Primary: mean episode return. Secondary: fall rate, and "progress" (the return without the floor penalty and energy terms, i.e. 100 × distance gained). Success rate (reaching the goal) is 0 for *every* policy, including VMAS's own heuristic, because the goal starts 1.54 units away on average and must be overlapped within 100 steps; I checked with a teleport test that goal detection works.
 - **Statistics.** Each training seed contributes one number per cell (its 1000-episode mean). Across the 5 seeds I report the mean and a 95% t-interval. **Reading rule:** a difference is *clear* if the two intervals do not overlap, *suggestive* if the means differ but the intervals overlap.
@@ -147,6 +147,7 @@ Without freezes the baseline scores 60.88 [60.48, 61.29], against −5.77 for ra
 - **H2 not supported.** Training with freezes (`naive`) is *below* `baseline` in all 18 cells (16 clearly).
 - **H3 not supported.** `mean_freeze` and `set_freeze` differ from `naive` by −0.56 to +0.23, never clearly higher.
 - **H4 (exploratory) not supported.** Masking frozen agents out of the policy loss does not help: `naive_masked` is below `naive` in all 18 cells, none clearly.
+- **No-freeze check (asked for in the proposal).** Without freezes, `naive`, `mean_freeze` and `set_freeze` score 59.85–59.95 against the baseline's 60.88 (clearly lower), so training with freezes costs about one point of return when nothing goes wrong. The mean input trained without freezes is the only one clearly better at p = 0.
 - **Controls.** `mean_clean` is clearly above `baseline` without freezes and under light freezes (9 cells, all with p ≤ 0.05), but its edge fades under heavier freezes. `set_clean` is clearly *below* `baseline` in 11 cells with p ≥ 0.02: a team encoding learned without freezes seems to rely on teammates in a way that breaks when one stops responding.
 
 ![Standard balance: return vs p](figures/return_vs_p.png)
@@ -156,7 +157,7 @@ Without freezes the baseline scores 60.88 [60.48, 61.29], against −5.77 for ra
 **Why nothing recovers: the agents are already at full force.** I measured how hard unfrozen agents push (`scripts/diagnose_saturation.py`). With nobody frozen, they push upward at more than 95% of their limit on 97–98% of steps, in every standard-balance policy (`results/summary/saturation_summary.csv`). The four agents together can push far more than the weight of the beam and package (4 × 0.7 against 0.05 × 10 = 0.5), so they are not straining to hold the load; they saturate to move faster, because the reward pays for progress per step. With every actuator already at its limit, no input can make the others push harder for a frozen teammate. This is a property of the task, not a failure of the learning method.
 
 ### 4.4 Q2 with spare force: the headroom setting
-**How the setting was chosen.** Following the backup plan, I needed a variant where extra force is possible but not always worth it. I wrote down two candidates and a selection rule before the pilot: choose the candidate with the lowest saturation among those with saturation below 0.5, a progress drop of at least 5% at p = 0.05, k = 10, and progress without freezes of at least 50% of standard balance (`docs/EXPERIMENT_DESIGN.md`, Phase 4).
+**How the setting was chosen.** Following the backup plan, I needed a variant where extra force is possible but not always worth it. Two kinds of candidate (three pilot values) and a selection rule were written down before the pilot: choose the candidate with the lowest saturation among those with saturation below 0.5, a progress drop of at least 5% at p = 0.05, k = 10, and progress without freezes of at least 50% of standard balance (`docs/EXPERIMENT_DESIGN.md`, Phase 4).
 
 | Candidate (1 seed each) | Saturation | Progress drop at p = 0.05, k = 10 | Progress vs standard | Qualifies |
 |---|---|---|---|---|
@@ -195,7 +196,7 @@ With spare force, freezes hurt more (−19% at p = 0.05, k = 10 and −50% at p 
 
 **Local reaction (H8, Phase 6a).** A pooled average could hide a two-sided reaction: the agent next to the frozen one pushes harder while the far one eases off to keep the beam level. So I ranked the agents along the beam at every step and compared each unfrozen agent's upward push with what an agent at the same place along the beam does when nobody is frozen (`src/freeze_marl/reaction.py`).
 
-**H8 not supported.** The neighbour of a frozen agent changes its upward push by +0.0001 [−0.0010, +0.0012] in `h_naive` and +0.0058 [−0.0038, +0.0153] in `h_oracle_freeze`. For scale, a calm agent's upward push is about 0.6–0.9 depending on its place on the beam (0.58–0.87 for `h_naive` seed 1). None of the Phase 4–5 conditions shows a neighbour response with an interval above zero. The pooled measure did not hide a local reaction, and the "robust in advance, not reactive" conclusion stands.
+**H8 not supported.** The neighbour of a frozen agent changes its upward push by +0.0001 [−0.0010, +0.0012] in `h_naive` and +0.0058 [−0.0038, +0.0153] in `h_oracle_freeze`. For scale, a calm agent's upward push is about 0.5–0.9 depending on its place on the beam (0.58–0.87 for `h_naive` seed 1). None of the Phase 4–5 conditions shows a neighbour response with an interval above zero. The pooled measure did not hide a local reaction, and the "robust in advance, not reactive" conclusion stands.
 
 ![Local reaction](figures/phase6_reaction.png)
 
@@ -266,7 +267,7 @@ The hyperparameters were tuned by BenchMARL for unmodified balance, not for free
 
 ### 5.3 Limitations
 
-- One task (balance) and one training freeze level for most conditions.
+- One task (balance) and one training freeze level for most conditions. The proposal's backup plan mentioned longer *or more frequent* training freezes; only longer ones (k40, at the same total frozen time) were tested.
 - The headroom setting's spare force partly depends on the short horizon: at γ = 0.99 the agents saturate again (§4.6).
 - Five seeds rule out large effects but not small ones: intervals are about ±0.2–0.5 return in standard balance and up to about ±2 for the headroom clean controls.
 - The headroom setting changes the objective (the reward includes the energy cost), so its returns cannot be compared with standard balance; progress is reported for that.
@@ -284,7 +285,7 @@ The hyperparameters were tuned by BenchMARL for unmodified balance, not for free
 
 ## 6. Reproducibility and traceability
 
-**Reproduce.** `uv sync`, then `scripts/run_all.sh`, `scripts/run_phase4.sh`, `scripts/run_phase5.sh` and `scripts/run_phase6.sh` re-create every run, evaluation, table and figure (about 13 hours on one RTX 5070). Exact versions are pinned in `uv.lock`; hardware is in `docs/ENVIRONMENT.md`. See the README for single-run commands.
+**Reproduce.** `uv sync`, then `scripts/run_all.sh`, `scripts/run_phase4.sh`, `scripts/run_phase5.sh` and `scripts/run_phase6.sh` re-create every run, evaluation, table and figure (about 48 run-hours of training on one RTX 5070; with several runs in parallel, Phase 6 alone took 4 h 17 min of wall-clock time, `results/logs/phase6.log`). Exact versions are pinned in `uv.lock`; hardware is in `docs/ENVIRONMENT.md`. See the README for single-run commands.
 
 | Report section | Code | Config / data | Output |
 |---|---|---|---|

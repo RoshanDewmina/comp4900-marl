@@ -11,7 +11,7 @@ Read this first, then say it back in your own words without looking.
 - **Q2: can anonymous team info fix it?** In normal balance, no: not training with freezes, not a mean of teammates, not DeepSets. Reason: agents already push at their force limit ~98% of the time, so nobody has spare force to cover for a frozen teammate.
 - **Backup plan.** Add an energy cost so force has a price, which creates spare force (chosen by a rule written before the pilot). Now training with freezes helps a lot, but team info still adds nothing.
 - **Why?** Freeze-trained agents don't react to a freeze; they push a bit harder all the time ("robust in advance"). Even an oracle that says "someone is frozen" doesn't make them react, so it isn't missing information. Measured agent by agent along the beam, there's still no reaction. Longer training freezes or a cleaner credit signal (with the oracle) create a tiny push-back, about 1–2% of a normal push, that doesn't change return. A longer horizon (γ = 0.99) raises return a lot, but by pushing at the force limit again, which brings back the standard task's problem. One lead: with more exploration (entropy bonus), the mean input helped in 4 of 18 cells (3 seeds).
-- **How I worked.** Every hypothesis was written down and committed before the experiment (H1–H9). Every policy meets exactly the same freezes. Five seeds, 95% intervals, and "clear" only when intervals don't overlap.
+- **How I worked.** H1–H3 and H5–H9 were written down and committed before their experiments; H4 and the saturation diagnostic came after seeing results and are labelled exploratory. Every policy meets exactly the same freezes. Five seeds, 95% intervals, and "clear" only when intervals don't overlap.
 
 ---
 
@@ -126,7 +126,7 @@ Comparing against the same rank matters: end agents and middle agents push diffe
 
 **Code.** `src/freeze_marl/reaction.py` (`beam_ranks`, `reaction_summary`), `scripts/diagnose_reaction.py` (runs the episodes), test `tests/test_reaction.py` (a 2-step hand example: work it out on paper). Output `results/summary/reaction_summary.csv`.
 
-**Result.** H8 not supported. Neighbour response: `h_naive` +0.0001 [−0.0010, +0.0012], `h_oracle_freeze` +0.0058 [−0.0038, +0.0153], against a normal upward push of about 0.6–0.9. No Phase 4–5 condition has a neighbour response with an interval above zero. So the earlier average wasn't hiding anything.
+**Result.** H8 not supported. Neighbour response: `h_naive` +0.0001 [−0.0010, +0.0012], `h_oracle_freeze` +0.0058 [−0.0038, +0.0153], against a normal upward push of about 0.5–0.9. No Phase 4–5 condition has a neighbour response with an interval above zero. So the earlier average wasn't hiding anything.
 
 **Check yourself.**
 1. Why is `beam_ranks` an argsort of an argsort? Try it on [0.3, −0.2, 0.9, 0.0].

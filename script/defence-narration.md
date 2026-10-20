@@ -1,6 +1,6 @@
 # Defence narration: COMP4900I Project D final defence
 
-**Length:** about 3,730 spoken words (italic cues excluded): about 27 minutes at 140 words per minute, about 29 at 130. Pausing on the charts brings it to roughly 30. Recount with `uv run python scripts/narration_stats.py --path script/defence-narration.md`.
+**Length:** about 3,720 spoken words (italic cues excluded): about 27 minutes at 140 words per minute, about 29 at 130. Pausing on the charts brings it to roughly 30. Recount with `uv run python scripts/narration_stats.py --path script/defence-narration.md`.
 
 Read this over `slides/defence.html` (press F11 or the browser's full screen, then use the arrow keys). *Italics are cues, not words to say.* You don't have to read it word for word. It's written the way you'd say it, so if a sentence doesn't sound like you, change it. Every number matches the slides and `results/summary/`; if you change a number, check it there first.
 
@@ -14,7 +14,7 @@ So the one-line version: I've got a team of agents that all share one policy, th
 
 ## Slide 2 — Roadmap (target 0:50)
 
-Here's the plan for the next half hour. First I'll set up the problem: the environment, what a freeze is, and the learner I built. Then the main results for both questions.
+Here's the plan for the next half hour. I'll start with the setup: the environment, what a freeze is, and the learner. After that, the main results for both questions.
 
 Then the part I actually spent most of my time on. Spoiler: the team never learns to react to a frozen teammate. So the second half is me trying to figure out why, one hypothesis at a time. And at the end I'll talk about what went wrong, how I worked, and how I used AI.
 
@@ -28,7 +28,7 @@ And the rest of the team just keeps going. So the question is, do they notice, a
 
 ## Slide 4 — Two research questions (target 0:50)
 
-So that gives me the same two questions I had in my proposal.
+So that gives me the same two questions I had in my proposal. Quick note on timing: I actually started early, so the baseline and the first experiments already existed when I handed the proposal in. The git history shows the real dates.
 
 Question one: how does performance drop as freezes get more likely, that's p, and longer, that's k?
 
@@ -58,15 +58,15 @@ For the learner I used MAPPO, which is basically PPO from lecture 6 extended to 
 
 There's one actor network, and all four agents use it, each on its own 16 numbers. That's the parameter sharing, and at execution time each agent only uses its own view, so no communication. Then there's a critic that sees all four observations together, but only during training, to judge how good a situation is. That's centralised training, decentralised execution.
 
-The PPO part works like this. Every iteration, I run 600 episodes in parallel with the current policy. For each step I estimate an advantage, which is basically "was this better or worse than the critic expected", using GAE. Then I nudge the policy to make good actions more likely and bad ones less likely, but the ratio between the new and old policy gets clipped, so one batch can't change the policy too much.
+The PPO part works like this. Every iteration, I run 600 episodes in parallel with the current policy. For each step I estimate an advantage, which is basically "was this better or worse than the critic expected", using GAE. Then the policy gets nudged to make good actions more likely and bad ones less likely, but the ratio between the new and old policy gets clipped, so one batch can't change the policy too much.
 
-I wrote it myself instead of using BenchMARL. The whole algorithm file is under 200 lines, so I can actually walk through every line. But I copied BenchMARL's tuned settings for VMAS, so the baseline is a standard one, not something I hand-tuned to look good.
+It's my own implementation, not BenchMARL. Claude Code drafted it, and I went through it line by line. The whole algorithm file is under 200 lines, so I can actually walk through every line. But I copied BenchMARL's tuned settings for VMAS, so the baseline is a standard one, not something tuned to look good.
 
 ## Slide 8 — How I built it (target 1:10)
 
 Here's the whole codebase, more or less. The scenario file is where the freeze lives. It's a subclass of VMAS's balance scenario, and it also adds the team inputs and the energy cost I'll get to later. The MAPPO file has the rollouts, the advantage estimates and the PPO update. The networks file has the shared actor, the DeepSets encoder and the critic.
 
-Then there's one script to train a run, one to evaluate it over the grid, a couple of diagnostics, and one analysis script that makes every table and figure from the result files.
+There's a script to train a run and one to evaluate it over the grid, plus a couple of diagnostics and one analysis script that makes every table and figure from the result files.
 
 And everything's reproducible. Versions are pinned, seeds are fixed, and every run saves its config, its training log, its weights, and the git commit it was trained on.
 
@@ -92,7 +92,7 @@ First, a sanity check. Does the baseline actually learn balance? Yeah. These are
 
 For scale: random actions get about minus 5.8, VMAS's own hand-written heuristic gets 11.7, and my baseline gets about 61 with no freezes.
 
-One thing that surprised me: success rate, meaning actually reaching the goal, is zero for every policy, even the heuristic. The goal is just too far away to reach in 100 steps. I checked that the goal detection works, and then switched to return and fall rate as my main metrics, and wrote that change down.
+One thing that surprised me: success rate, meaning actually reaching the goal, is zero for every policy, even the heuristic. The goal is just too far away to reach in 100 steps. I checked that the goal detection works, and then switched to return and fall rate as my main metrics, and logged that change.
 
 ## Slide 12 — Q1: how much do freezes hurt? (target 1:40)
 
@@ -136,7 +136,7 @@ So if everyone's already flat out, there's no spare force to cover for a frozen 
 
 This is exactly the backup plan from my proposal: if nothing helps, find out why, and then test a version where the agents have spare capacity.
 
-So I needed a setting where pushing harder is possible but not always worth it. Before running anything, I wrote down two candidates and a rule for picking one. The rule: the force-limit fraction has to be under half, a freeze has to cost at least 5%, and the team still has to make at least half the progress it makes in normal balance.
+So I needed a setting where pushing harder is possible but not always worth it. Before running anything, the candidate settings and a rule for picking one were written down. The rule: the force-limit fraction has to be under half, a freeze has to cost at least 5%, and the team still has to make at least half the progress it makes in normal balance.
 
 The energy cost, which charges the team for force, passed at 0.3. The force-limit fraction dropped from 98% to about 23%. The speed cap failed, and I'd actually predicted that in writing: three agents can already reach the capped speed, so losing one barely matters. I ran the main study on fresh seeds, so the seed I used to pick the setting isn't reused.
 
@@ -156,7 +156,7 @@ So how does freeze training help, if the extra information doesn't? I checked wh
 
 What changes is the default. Freeze-trained agents just push harder all the time, 0.77 versus 0.73 on average, and they're at the force limit about a third of the time instead of about a fifth. And they drop the package way less: a fall rate of 0.011 instead of 0.092.
 
-It's like carrying a sofa with friends who might let go. You don't wait to see who slips. You just hold a bit tighter the whole time.
+It's like carrying a sofa with friends who might let go. Basically you grip tighter the whole time.
 
 ## Slide 19 — Is it missing information? (target 1:00)
 
@@ -170,11 +170,11 @@ And even that didn't do it. Return is basically the same as naive, 18.06 versus 
 
 Then I got a bit suspicious of my own measure. Up to here I'd been averaging over all the unfrozen agents. But picture the frozen agent at the left end of the beam. The agent right next to it might push harder, and the one at the far end might ease off to keep the beam level. Average those two together and you get zero, even though there's a real reaction.
 
-So I wrote a better measure, and again I wrote the prediction down first. At every step I rank the agents left to right along the beam. Then I compare each unfrozen agent with what an agent in the same spot normally does when nobody's frozen. *Point at the orange dots.* Orange is the agent right next to the frozen one, blue is two places away, grey is three away.
+So I added a better measure, and again the prediction got written down first. At every step I rank the agents left to right along the beam. Then I compare each unfrozen agent with what an agent in the same spot normally does when nobody's frozen. *Point at the orange dots.* Orange is the agent right next to the frozen one, blue is two places away, grey is three away.
 
 And for naive and the oracle, the neighbour's change is basically zero: plus 0.0001 for naive, and plus 0.006 for the oracle, with an interval that crosses zero. For scale, a normal upward push is somewhere around 0.6 to 0.9. So no, my old measure wasn't hiding anything. They really don't react.
 
-## Slide 21 — Is it the learning problem? (target 1:40)
+## Slide 21 — Is it the learning problem? (target 2:20)
 
 So if it's not information, maybe reacting just isn't worth learning in my setup. I came up with three reasons that could be true, and tested each one.
 
@@ -184,7 +184,7 @@ Two: the freezes are short. So I trained with freezes four times longer, k = 40,
 
 Three: credit. The reward is shared, so the frozen agent gets blamed or credited for stuff it didn't do. So I left frozen agents out of the policy loss.
 
-I tried each one with and without the oracle input, plus one version with all three at once. *Point at the chart.*
+Each one with and without the oracle, plus all three at once. *Point at the chart.*
 
 And here's what happened. With longer freezes or the masked loss, plus the oracle, the neighbour does start pushing back a little. It's statistically real, but it's tiny, about 1 to 2% of a normal push. And it doesn't show up in the return. The oracle's advantage over naive is never clearly positive at the freeze levels I care about. So H9 is not supported either.
 
@@ -206,7 +206,7 @@ So, putting it together.
 
 Question one: freezes cost return smoothly, almost exactly in proportion to how long a teammate is frozen.
 
-Question two: anonymous team information doesn't bring the performance back. Without spare force, nothing can. With spare force, training with freezes helps, but the mean, DeepSets, and even the oracle add nothing at the tuned settings. The one exception is that small entropy lead.
+Question two: anonymous team information doesn't bring the performance back. If there's no spare force, nothing helps. With spare force, training with freezes helps, but the mean, DeepSets, and even the oracle add nothing at the tuned settings. The one exception is that small entropy lead.
 
 And the why: the team never learns a useful reaction. Better incentives only create a tiny push-back, and a longer horizon just makes them max out again.
 
@@ -224,11 +224,11 @@ And then the boring engineering stuff. WSL on Windows shuts down its Linux VM wh
 
 ## Slide 25 — How I worked (target 1:00)
 
-The thing I'd definitely keep is writing the prediction down before running the experiment. Every hypothesis, H1 to H9, went into my design file and got committed before the runs. When I changed something, I added a dated note instead of editing the plan. That kept me honest, because almost every hypothesis came back "not supported", and I report them that way.
+The thing I'd definitely keep is writing the prediction down before running the experiment. Most hypotheses went into my design file and got committed before the runs. The few ideas that came from looking at results, like the force diagnostic, are labelled exploratory. And when something changed, it got a dated note instead of an edit. Which is good, because pretty much every hypothesis flopped, and I couldn't quietly change the plan.
 
 Second, paired tests. Every policy sees exactly the same starts and the same freezes, so small differences are real and not just luck.
 
-And third, when something didn't work, I measured why instead of trying random fixes. If there's one takeaway, it's that a negative result is only useful if you can explain it. Most of this project is that explanation.
+And third, when something didn't work, I measured why instead of trying random fixes. My main takeaway is that "it didn't work" isn't worth much until you know why. Most of this project is me finding out why.
 
 ## Slide 26 — Limits and next steps (target 1:00)
 
@@ -244,6 +244,6 @@ I chose the project and the scope, made the main calls, and went through the cod
 
 ## Slide 28 — Summary (target 0:30)
 
-So to wrap up. Freezes cost return almost exactly in proportion to how long someone is frozen. Without spare force nothing helps. With spare force, training with freezes makes the team sturdier in advance. And anonymous team info, even an oracle signal, never taught the team to react. Better incentives only create a tiny push-back, and a longer horizon just brings the force limit back.
+So that's it. Freezes cost a predictable amount of return, and no amount of anonymous team info taught my agents to cover for a frozen teammate.
 
 The code, the data and the report are all on GitHub. Thanks for watching.

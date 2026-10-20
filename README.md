@@ -35,7 +35,7 @@ Train one condition and seed (about 16 min with 3 runs in parallel on an RTX 507
 uv run python -m freeze_marl.train --config configs/baseline.yaml --seed 0
 ```
 
-Everything, in order (about 13 hours of wall-clock time on this machine):
+Everything, in order (about 48 run-hours of training; with runs in parallel, Phase 6 alone took 4 h 17 min on this machine):
 ```bash
 scripts/run_all.sh                 # Phases 1-3, standard balance: 7 conditions x seeds 0-4, evaluation, analysis
 scripts/run_phase4.sh              # Phase 4, headroom setting (energy cost 0.3): 6 conditions x seeds 1-5, re-evaluation, saturation, analysis

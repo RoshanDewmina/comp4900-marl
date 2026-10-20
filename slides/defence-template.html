@@ -513,7 +513,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
 <section class="slide" data-section="Backup plan">
   <div class="frame">
     <div class="kicker">The backup plan from my proposal</div>
-    <h2>Make spare force possible, chosen by a rule I wrote first</h2>
+    <h2>Make spare force possible, chosen by a rule written down first</h2>
     <div class="row">
       <div class="col" style="flex:0 0 1040px;">
         <table class="t" id="pilotTable"></table>
@@ -659,7 +659,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
     <div class="kicker">How I worked, and what I'd keep</div>
     <h2>Write the prediction down first, then run it</h2>
     <div class="row" style="margin-top:6px;">
-      <div class="card col"><h3>Pre-registration</h3><p>Hypotheses H1–H9, metrics and the reading rule went into EXPERIMENT_DESIGN.md and were committed before each experiment. Changes are dated amendments.</p></div>
+      <div class="card col"><h3>Pre-registration</h3><p>H1–H3 and H5–H9, the metrics and the reading rule were committed to EXPERIMENT_DESIGN.md before their runs. Ideas from looking at results are labelled exploratory; changes are dated amendments.</p></div>
       <div class="card col"><h3>Paired tests</h3><p>Every policy meets the same starts and the same freezes, so small differences are real differences, not luck of the draw.</p></div>
       <div class="card col"><h3>Diagnostics over guesses</h3><p>When a result was negative, I measured why (saturation, force response, reaction) instead of trying random fixes.</p></div>
     </div>
@@ -866,7 +866,7 @@ function seedCount() { const r = cell('baseline', 0, 10); return r ? r.n_seeds :
 /* Forest plot: one row per condition, one panel per (p, k) cell, dot = mean over seeds, whisker = 95% CI.
    `separators` lists conditions above which a dashed line is drawn; `reference` is drawn as a dashed vertical. */
 function forestPlot(box, conds, cells, reference, separators) {
-  const W = 1680, H = 540, labelW = 470, gap = 36, top = 56, bottom = 50;
+  const W = 1680, H = 560, labelW = 470, gap = 36, top = 56, bottom = 66;
   const panelW = (W - labelW - gap * (cells.length - 1)) / cells.length;
   const rowH = (H - top - bottom) / conds.length;
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Return by condition in three freeze settings' });

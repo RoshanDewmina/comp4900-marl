@@ -58,13 +58,13 @@ Return falls steadily as p and k grow. For the baseline it goes from 60.88 with 
 It was below the baseline in all 18 cells (16 clearly). My first guess was that the frozen agent gets blamed for outcomes it did not cause, so I tried masking frozen agents out of the policy loss (exploratory H4). That did not help either. The main reason is physical: there is nothing useful to learn if no compensation is possible (see saturation below).
 
 **Why did the anonymous team information not help in standard balance?**
-Under freeze training, the mean and set versions are within about 0.5 of naive in every cell, never clearly better. Even when nobody is frozen, unfrozen agents push upward at more than 95% of the force limit on about 97–98% of steps, in every policy. If you are already pushing as hard as you can, knowing that a teammate is frozen does not let you push harder.
+Under freeze training, the mean and set versions are within about 0.6 of naive in every cell, never clearly better. Even when nobody is frozen, unfrozen agents push upward at more than 95% of the force limit on about 97–98% of steps, in every policy. If you are already pushing as hard as you can, knowing that a teammate is frozen does not let you push harder.
 
 **But the agents have far more force than the weight. Why do they saturate?**
 Yes: 4 × 0.7 of upward force against about 0.5 of weight (gravity 0.05 × package and beam mass 10). They are not holding the load; they are racing. The reward pays for progress towards the goal each step, so faster is always better, and the best policy pushes at the limit.
 
 **How did you get a setting with spare force, and why that one?**
-I wrote a pilot protocol and a selection rule before running it, then tried three candidates with one seed each:
+A pilot protocol and a selection rule were written down before running it, then three candidate settings were tried with one seed each:
 - energy cost 0.1: still saturated (0.93);
 - energy cost 0.3: saturation 0.23, freezes still cost 13.7% of progress, so it qualified;
 - a package speed cap: still saturated (0.95), and freezes barely mattered (3.5%), as I had predicted, because three agents can already reach the capped speed.
@@ -77,14 +77,14 @@ The rule chose energy cost 0.3. I then used fresh seeds 1–5 for the main study
 - The mean and set inputs still add nothing on top of naive (no clear difference in any cell).
 
 **How does freeze training help, if not by reacting?**
-I measured the force of unfrozen agents when a teammate is frozen versus when nobody is. The change is about zero for every policy. What changes is the default: freeze-trained agents push a little harder all the time (mean force 0.77 vs 0.73 with nobody frozen) and are much less likely to drop the package. They are robust in advance, not reactive.
+I measured the force of unfrozen agents when a teammate is frozen versus when nobody is. In the Phase 4 policies the change is about zero (−0.005 to +0.001). (Some Phase 6 oracle variants raise it slightly, +0.007 to +0.017, which is still only 1–2% of their force.) What changes is the default: freeze-trained agents push a little harder all the time (mean force 0.77 vs 0.73 with nobody frozen) and are much less likely to drop the package. They are robust in advance, not reactive.
 
 **What was the oracle experiment, and doesn't it break the rules?**
 I gave agents one anonymous number: the fraction of their teammates frozen on the previous step. It has no identities and no order, but it is privileged sensing, so I treat it as a diagnostic upper bound, not as a solution to Q2, and I said so before running it. Even with it, agents score no clearly better than naive (differences −0.10 to +0.53) and barely change their force (0.007, interval −0.001 to 0.015). So missing information is not the bottleneck.
 
 **So why don't agents react?**
 After the oracle, three explanations were left, and I tested each in Phase 6 (pre-registered as H8 and H9):
-- My measure could have hidden a reaction: the neighbour pushes harder, the far agent eases off, and the average cancels. So I measured agent by agent, by position along the beam. Result: no. The neighbour's push changes by +0.0001 (naive) and +0.006 (oracle, interval crosses zero), against a normal push of about 0.6–0.9.
+- My measure could have hidden a reaction: the neighbour pushes harder, the far agent eases off, and the average cancels. So I measured agent by agent, by position along the beam. Result: no. The neighbour's push changes by +0.0001 (naive) and +0.006 (oracle, interval crosses zero), against a normal push of about 0.5–0.9.
 - The horizon is short (γ = 0.9 is about 10 steps) and freezes are short (10 steps), so reacting pays off very little. I trained with γ = 0.99 and with 4× longer freezes (same total frozen time).
 - The advantage is shared, so a frozen agent gets credit or blame for things it didn't do. I left frozen agents out of the policy loss.
 Result: with the oracle plus longer freezes or the masked loss, the neighbour pushes back measurably, but only by about 1–2% of a normal push, and return doesn't improve. γ = 0.99 raises return by about 6 everywhere, but by pushing at the force limit on 90% of steps again, which removes the spare force. So my best answer is: reacting is never worth much in this task, and when you make the agents look further ahead, they choose to push harder all the time instead.
@@ -105,7 +105,7 @@ A difference reward pays each agent "team reward minus the team reward if I'd do
 Not fully. I kept BenchMARL's tuned settings so the baseline is standard, and ran a small check instead: naive and the mean input with a 3× learning rate and with an entropy bonus of 0.01, three seeds each. Result: the learning rate changed nothing. With the entropy bonus, the mean input beat naive clearly in 4 of 18 cells (all with freezes on), and its neighbour reaction is still about zero. With 3 seeds and no pre-registration, I call it a lead to re-test, not a result.
 
 **What does "pre-registered" mean in your project?**
-Before each phase I wrote the hypotheses, metrics and the rule for reading results into `docs/EXPERIMENT_DESIGN.md` and committed it before running anything. Later changes are dated amendments; nothing is rewritten. The git history shows the order. Anything I came up with after seeing results is labelled "exploratory".
+Before each phase, the hypotheses, metrics and the rule for reading results went into `docs/EXPERIMENT_DESIGN.md` and were committed before running anything. That holds for H1–H3 and H5–H9. H4, the saturation diagnostic and the frozen-fraction line came after seeing results, so they're labelled exploratory. Later changes are dated amendments; nothing is rewritten. The git history shows the order. Anything I came up with after seeing results is labelled "exploratory".
 
 **Did anything help in standard balance?**
 Without freezes in training, the mean-of-others input helped a little: 62.02 vs 60.88 at p=0 (clear), and also clearly at several light-freeze cells. But the edge fades as freezes grow. The DeepSets version trained without freezes was clearly *worse* than the baseline under heavier freezes (e.g. 43.58 vs 46.89 at p=0.2, k=20). It seems to rely on its teammates in a way that breaks when one stops responding.
@@ -130,6 +130,18 @@ Those together point to the learning incentive as the next thing to study.
 
 **What did the AI do?**
 I used Claude Code (Anthropic's coding assistant) for most of the hands-on work: it set up the environment, wrote first drafts of the code and tests, ran the training and analysis on my PC, and drafted the report, slides and scripts. I chose the project and scope and made the main calls (they're in `DECISIONS.md`). I'm responsible for all of it: I've gone through the code with the study guide, I can explain each design choice, and every number comes from a logged run in `results/`. *(Before the defence, make sure this answer matches exactly what you did, and change it if not.)*
+
+**Why did you add seeds 3 and 4 after seeing 3-seed results? Isn't that optional stopping?**
+The original design already said 3 seeds for the proposal and 5 for the final report. I extended every standard condition to 5 seeds, not just the ones that looked interesting, and the conclusions didn't change (H2 and H3 not supported at both 3 and 5 seeds).
+
+**Your proposal says the baseline is built in November, but your git history shows October. Why?**
+I started early, before the proposal was due, so the baseline, the freeze model and the first experiments existed when I submitted it. The proposal describes the plan; the report and the git history show what actually happened and when.
+
+**Why is naive worse than the baseline with no freezes at all?**
+Honestly, I don't have a measured explanation. It gives up about one point (59.85 vs 60.88), but with nobody frozen it pushes about as hard as the baseline (at the force limit 98% of the time for both), so it isn't simply pushing less. My guess is extra noise in training: a frozen agent's action still gets credit or blame for things it didn't cause. The masked-loss test (H4) didn't fix it, though, so that's a guess, not a result.
+
+**Which parts did the AI write, and which can you re-derive yourself?**
+Claude Code drafted all the code and documents. What I should be able to do on the spot, without notes: explain the freeze rule and derive the frozen-fraction formula; explain PPO clipping and GAE (and do the GAE test by hand); explain why mean and DeepSets are order-free; read any forest plot; explain saturation, the headroom rule, the oracle, the local reaction measure and the three Phase 6 knobs; and point to the line in the code for each. *(Rehearse these with the study guide; if any feels shaky, that's the part to study.)*
 
 ## Code walkthrough
 

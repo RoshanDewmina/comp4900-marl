@@ -3,13 +3,21 @@
 Newest session at the top. "Verified" means checked by running something, not just written.
 
 ## 2026-10-20 (session 3, Claude Code from the Mac over `ssh pc`): final project
-- [verified] Committed the student number in `docs/proposal.md` and archived the proposal as submitted in `docs/proposal-submitted/` (cec87b5).
-- [verified] Pre-registered Phase 6 (H8, H9, sensitivity) in `docs/EXPERIMENT_DESIGN.md`, with new code: `src/freeze_marl/reaction.py` + `scripts/diagnose_reaction.py` (+2 tests, 24 pass), `evaluate.py --probs/--durations`, Phase 6 analysis in `analyze.py` (existing summaries reproduce byte for byte), 11 configs, `scripts/run_phase6.sh` (e539de0, pushed before launch). A smoke run of the reaction script on `h_naive-seed1` printed its numbers before launch (that run's d1 response −0.001).
-- **Running:** `scripts/run_phase6.sh` in tmux session `phase6` on the PC since 15:20 (log `results/logs/phase6.log`; per-run logs `results/logs/h_*_{g99,k40,masked,all,lr3,ent}-seed*.log`). About 28 min per condition, 7 conditions + 2 sensitivity pairs + evaluation: expected done around 20:30.
-- [verified] H8 diagnostic on the 35 existing headroom runs (before Phase 6 training finished): responses are within about ±0.02 of zero on the ±1 action scale for every condition; the final pipeline re-runs it on all runs.
-- [verified] Brightspace (read only): defence = video link + slides, ~30 min, "same rules as the Seminar"; no seminar rule sheet found. RnD folder shows due "Dec 11, 2025" (typo?). Proposal folder showed "Not Submitted" at ~15:45; flagged to the parent session.
-- [draft] `docs/report.md` restructured to the required sections; Phase 6 placeholders «P6-…» to fill. `slides/defence-template.html` (28 slides) committed; Phase 6 slides show "pending" until results exist. README updated (deliverables, reproduction incl. Phase 6). Module docstrings point to report sections.
-- **Resume steps if interrupted:** `ssh pc`, `tmux attach -t phase6` (or `cd ~/dev/comp4900-marl && tmux new -s phase6 "export PATH=\$HOME/.local/bin:\$PATH; scripts/run_phase6.sh 2>&1 | tee -a results/logs/phase6.log"`; it skips finished runs). Then: write `slides/defence-headlines.json`, fill the «P6» placeholders in `docs/report.md` from `results/summary/{grid_table_phase6.md,comparisons_phase6_count.csv,reaction_summary.csv}`, build `docs/report.pdf` and `slides/defence.html`/`.pdf`, write `script/defence-narration.md`, update the study guide and Q and A prep, number-check, commit, copy to `~/Downloads/comp4900-final/` on the Mac.
+### Done (verified unless marked)
+- [verified] Proposal as submitted archived in `docs/proposal-submitted/` (re-copied twice after the student's edits: AI-use paragraph removed per the TA, timeline reworded as a plan). Student number added to `docs/proposal.md`.
+- [verified] Phase 6 pre-registered (e539de0) before any run, then run in tmux 15:20 → 19:37: 7 incentive conditions × 5 seeds, 4 sensitivity conditions × 3 seeds, evaluation (+ exploratory k = 40 cells for every headroom run), saturation and reaction diagnostics, analysis. 120 runs in total now. Earlier summary rows are unchanged (the re-analysis only added rows). 24 tests pass.
+- [verified] Outcome (dated in `docs/EXPERIMENT_DESIGN.md`): **H8 not supported** (no local reaction: neighbour response +0.0001 for `h_naive`, +0.0058 [−0.0038, +0.0153] for the oracle). **H9 not supported**: oracle + k40 or masked loss gives a measurable but tiny neighbour push-back (+0.0134, +0.0075; ~1–2% of a normal push) with no clear return gain at p ≥ 0.05. Exploratory: γ = 0.99 raises return by 5.6–6.2 in every cell but saturates the agents again (90% at the force limit), so the headroom partly came from the short horizon; k40 trades calm return for robustness. Sensitivity: lr × 3 no change; entropy 0.01 → mean input clearly better than naive in 4/18 cells (3 seeds, a lead).
+- [verified] Deliverables built and committed (9cb4564): `docs/report.md` + `docs/report.pdf` (required section order, traceability table), `slides/defence.html` + `slides/defence.pdf` (28 slides, data-driven; checked in the browser: no console errors, no overflow; PDF 28 pages), `script/defence-narration.md` (~3,730 words), study guide and Q and A prep updated, README reproduction updated.
+- [verified] Brightspace (read only): defence = video link + slides, ~30 min, "same rules as the Seminar"; no seminar rule sheet found. RnD folder shows "Dec 11, 2025" (typo?). Flagged to the student: the proposal folder showed "Not Submitted" at ~15:45. Whether it was then submitted was not re-checked here.
+- Fresh-context review (numbers; requirements/voice) run before finishing; fixes in the commit after 9cb4564.
+
+### Not done / open (see `QUESTIONS.md` 14–17)
+- The repo is private: the TA needs access (make public or add collaborators) before Dec 11.
+- The student must read everything, rehearse, record the video (~30 min), upload, and submit by Dec 6 (video + slides) and Dec 11 (report + repo link).
+- Optional follow-ups: entropy lead with 5 seeds; a headroom setting that keeps spare force at γ = 0.99; difference rewards; wheel.
+
+### Resume steps
+Everything is committed and pushed. To rebuild: `uv run python scripts/analyze.py`, `uv run python scripts/build_slides.py defence`, `uv run python scripts/build_pdf.py docs/report.md`; slide PDF: print `slides/defence.html?static` with headless Chrome (`--print-to-pdf --no-pdf-header-footer`).
 
 ## 2026-10-14 (session 2, Claude Code): final-project Phase 4
 - Pre-registered the Phase 4 plan (pilot protocol, selection rule, H5, H6) in `docs/EXPERIMENT_DESIGN.md` before any run.
