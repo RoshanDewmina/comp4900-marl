@@ -18,3 +18,9 @@ For the student, the TA (Adam Koziak) or the professor. The agent adds items her
 11. Is a second "headroom" setting (balance with an energy cost) acceptable as part of Project D? *Default: yes, reported separately and labelled.*
 12. Is the oracle input (share of teammates frozen) acceptable as a diagnostic? *Default: yes, explicitly not presented as a solution.*
 13. Should the proposal video include the headroom and oracle results (15 slides, about 18 min), or keep to the core (13 slides)? *Default: include them, since they are what answers "why".*
+
+## Added 2026-10-20 (final project), each with the default taken
+14. The GitHub repo `RoshanDewmina/comp4900-marl` is private. The report must link it, so the TA/professor need access. *Default: none taken; the student must either make it public or add the TA/professor as collaborators before Dec 11.*
+15. Brightspace shows the "Project RnD Report" folder due "Dec 11, **2025**" (shown as overdue). Probably a year typo for Dec 11, 2026. *Default: work to Dec 11, 2026; the student should ask the TA.*
+16. "Same rules as the Seminar": no seminar rule sheet or rubric was found on Brightspace. *Default: ~30-minute recorded talk over slides, slides uploaded as files.*
+17. On 2026-10-20 ~15:45 the Brightspace assignment list showed "PPDev 33: Preliminary Project Design — Not Submitted". *Default: flagged to the student immediately; nothing touched on Brightspace.*

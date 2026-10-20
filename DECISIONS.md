@@ -2,6 +2,16 @@
 
 Each entry: date, decision, why, who decided. Add new entries at the top. Do not rewrite history; add a superseding entry instead.
 
+## 2026-10-20 (agent, session 3: final project, run from the Mac over `ssh pc`)
+- **Phase 6 scope** (pre-registered in `docs/EXPERIMENT_DESIGN.md` before any run): (a) a local reaction measure by beam position (H8) on all headroom runs; (b) three incentive changes, each on `h_naive` and `h_oracle_freeze`: γ = 0.99, training freezes k = 40 at p = 0.013 (same long-run frozen fraction), and the masked policy loss, plus all three together with oracle input (H9), 5 seeds; (c) a small sensitivity check (lr × 3, entropy 0.01) on `h_naive` and `h_mean_freeze`, 3 seeds. All in the headroom setting, the only one where compensation is physically possible.
+- **Difference rewards not run.** A proper one needs a counterfactual simulator step per agent and a per-agent critic (about 5× the simulation cost, effectively a new algorithm). Reported as the main future-work item; the masked loss is the cheap credit-assignment test.
+- **Wheel scenario skipped** (optional in the stub; would need its own baseline and grid). Mentioned as future work.
+- **Evaluation of new runs goes to separate files** (`results/eval/grid_phase6.csv`, `grid_k40.csv`) instead of re-evaluating all runs; `analyze.py` concatenates them. Re-running the analysis reproduced every existing summary file byte for byte before any new run.
+- **Defence format.** Brightspace (read 2026-10-20): submit a video link plus the slides as files; about 30 minutes; "same rules as the Seminar" with the project as the subject. No separate seminar rule sheet or rubric is published (outline: seminars are individual, peer- and lecturer-graded with rubrics still to come). Default: a ~30-minute talk over a 28-slide deck, recorded like the proposal video.
+- **Defence deck** reuses the proposal deck's offline, data-driven framework (`slides/defence-template.html` → `slides/defence.html` via `scripts/build_slides.py defence`), so every chart and most numbers on the slides are drawn from `results/summary/` at build time.
+- **Report format.** PDF from `docs/report.md` via headless Chrome (`scripts/build_pdf.py`), plus the README, in the required section order (Title, Abstract, Introduction, Background, Model, Experiments, Conclusion) with a report→code traceability table; module docstrings point back to report sections.
+- **Spoken script** written in the student's informal voice (contractions, short sentences, small asides), with every number matching `results/summary/`.
+
 ## 2026-10-14 (agent, session 2: final-project work)
 - **Headroom setting by pre-registered pilot**, not by hand. Energy cost 0.3 qualified; the package speed cap failed, as predicted (three agents reach the cap). The main study uses fresh seeds 1–5 so the selection seed is not reused.
 - **Five seeds** for every condition in both settings. Standard balance was extended with seeds 3–4.
