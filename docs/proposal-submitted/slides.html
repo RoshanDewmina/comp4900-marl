@@ -32,7 +32,7 @@
   table.g th, table.g td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; }
   table.g th { background: var(--soft); font-size: 16px; text-align: center; }
   table.g th:first-child { text-align: left; }
-  table.g td.c { padding: 0; width: 7.5%; }
+  table.g td.c { padding: 0; width: 8.5%; }
   td.on { background: var(--accent); } td.done { background: #6d8b5a; } td.ms { background: var(--ink); }
   .hint { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); color: #aaa; font: 13px -apple-system, Arial, sans-serif; }
   @media print {
@@ -82,7 +82,7 @@
     </g>
   </svg>
   <ul style="font-size:26px">
-    <li><b>Sees:</b> only its own local view (its position, the beam, the package, the goal). <b>No communication.</b></li>
+    <li><b>Sees:</b> only its own local view (its position and speed, the beam, the package, the goal). <b>No communication.</b></li>
     <li><b>Does:</b> chooses a push force every step. <b>Reward:</b> shared by the team.</li>
     <li><b>One shared brain:</b> all four robots use the same policy network.</li>
   </ul>
@@ -135,8 +135,8 @@
     <li><b>MAPPO</b> = PPO (from the policy optimisation lecture) for many agents.</li>
     <li><b>Actor:</b> one network shared by all robots; each robot acts on its own view.</li>
     <li><b>Critic:</b> sees everyone, but only during training. <span class="muted">Centralised training, decentralised execution.</span></li>
-    <li><b>Why:</b> the standard strong method for VMAS; settings copied from the BenchMARL benchmark, so it is fair.</li>
-    <li><b>Why balance:</b> losing a pusher has a direct, visible effect. Freezes are a small change added inside VMAS.</li>
+    <li><b>Why:</b> the standard strong method for VMAS; settings taken from the BenchMARL benchmark, so it is fair.</li>
+    <li><b>Why balance:</b> losing a pusher has a direct, visible effect. Freezes can be added as a small change inside VMAS.</li>
   </ul>
   <div class="num">5 / 8</div>
 </section>
@@ -155,7 +155,8 @@
     </ol>
     <div class="card">
       <p><b>Backup plan</b></p>
-      <p style="margin-top:10px">If nothing helps, find out <i>why</i>. For example: robots may already push at full strength, leaving no spare force. Then test a version with spare capacity, and try longer training freezes.</p>
+      <p style="margin-top:10px">If nothing helps, find out <i>why</i>. For example: robots may already push at full strength, leaving no spare force. Then test a version with spare capacity, and try longer or more frequent training freezes.</p>
+      <p style="margin-top:10px">A clear "no, and here's why" is still an answer.</p>
     </div>
   </div>
   <div class="num">6 / 8</div>
@@ -180,15 +181,15 @@
   <div class="kicker">Plan · team</div>
   <h2>Timeline (solo project)</h2>
   <table class="g">
-    <tr><th>Task</th><th>Oct 13</th><th>Oct 20</th><th>Oct 27</th><th>Nov 3</th><th>Nov 10</th><th>Nov 17</th><th>Nov 24</th><th>Dec 1</th><th>Dec 8</th></tr>
-    <tr><td>Baseline + freeze version (done)</td><td class="c done"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
-    <tr><td>Proposal + video</td><td class="c"></td><td class="c ms"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
-    <tr><td>Feedback, fall break</td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
-    <tr><td>Q1: measure freezes</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
-    <tr><td>Q2: recovery methods</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c on"></td><td class="c"></td><td class="c"></td></tr>
-    <tr><td>Backup plan, if needed</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c"></td><td class="c"></td></tr>
-    <tr><td>Defence video (Dec 6)</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c"></td></tr>
-    <tr><td>Report + code (Dec 11)</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c ms"></td></tr>
+    <tr><th>Task</th><th>Oct 20</th><th>Oct 27</th><th>Nov 3</th><th>Nov 10</th><th>Nov 17</th><th>Nov 24</th><th>Dec 1</th><th>Dec 8</th></tr>
+    <tr><td>Proposal + video</td><td class="c ms"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Feedback, fall break</td><td class="c"></td><td class="c on"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Build baseline + freezes</td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Q1: measure freezes</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Q2: recovery methods</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c on"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Backup plan, if needed</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Analysis + defence video (Dec 6)</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c"></td></tr>
+    <tr><td>Report + code (Dec 11)</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c ms"></td></tr>
   </table>
   <div class="num">8 / 8</div>
 </section>

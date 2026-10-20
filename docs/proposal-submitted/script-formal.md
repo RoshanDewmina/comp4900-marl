@@ -12,7 +12,7 @@ Hi, I'm Dewmina Silva Pulle, and this is my preliminary project design for COMP 
 
 The environment is VMAS *balance*. Four robots stand under a long beam, and a heavy package sits on top. The team has to carry the package to a goal above them without letting it fall to the floor.
 
-Each robot only sees its own local view: where it is, where the beam and package are, and where the goal is. There is no communication. Every step, each robot chooses a push force, and the whole team shares one reward: they get reward for moving the package closer to the goal, and a penalty if it falls.
+Each robot only sees its own local view: where it is and how it's moving, where the beam and package are, and where the goal is. There is no communication. Every step, each robot chooses a push force, and the whole team shares one reward: they get reward for moving the package closer to the goal, and a penalty if it falls.
 
 All four robots use the same policy network, which is called parameter sharing. It's like one brain copied into every robot, each fed with its own view.
 
@@ -20,7 +20,7 @@ All four robots use the same policy network, which is called parameter sharing. 
 
 Now the twist, the freeze event. At every step, with probability *p*, one random robot freezes. The freeze lasts *k* steps, and only one robot can be frozen at a time.
 
-The important part is what freezing means. The frozen robot still sees everything and still picks an action, but the simulator ignores that action and applies zero force instead. And nobody is told about it, not the frozen robot and not its teammates. They can only notice from how things move.
+The important part is what freezing means. The frozen robot still sees everything and still picks an action, but the simulator ignores that action and applies no push at all. Gravity still acts on it. And nobody is told about it, not the frozen robot and not its teammates. They can only notice from how things move.
 
 ## Slide 4 — The goal and why it matters
 
@@ -36,7 +36,7 @@ My baseline is standard balance with no freezes, solved with MAPPO. MAPPO is jus
 
 It has two parts. The actor is the shared network that picks each robot's action from its own view. The critic sees everyone, but only during training, to judge how good a situation is. That's centralised training with decentralised execution.
 
-I picked MAPPO because it's the standard strong method for VMAS, and I copied its settings from the BenchMARL benchmark so the baseline is fair. I picked balance because losing a pusher has a direct, visible effect: the package tips or falls.
+I picked MAPPO because it's the standard strong method for VMAS, and I'll take its settings from the BenchMARL benchmark so the baseline is fair. I picked balance because losing a pusher has a direct, visible effect: the package tips or falls.
 
 ## Slide 6 — How I plan to solve it
 
@@ -44,7 +44,7 @@ My plan has three steps. First, measure the damage: take the trained baseline an
 
 Third, my main idea: give each robot a summary of its teammates that hides who is who. I'll try two versions. One is just the average of the teammates' positions and velocities, and an average doesn't change if you shuffle the teammates. The other is DeepSets: run each teammate through the same small network and add the results up. A sum also doesn't care about order, but it can learn a richer summary.
 
-If none of this helps, my backup plan is to find out why. For example, the robots might already be pushing at full strength, so there's no spare force to cover for a frozen teammate. Then I'd test a version where they have spare capacity, and try longer freezes during training.
+If none of this helps, my backup plan is to find out why. For example, the robots might already be pushing at full strength, so there's no spare force to cover for a frozen teammate. Then I'd test a version where they have spare capacity, and try longer or more frequent freezes during training. A clear "no, and here's why" is still a valid answer.
 
 ## Slide 7 — How I will test it
 
@@ -52,8 +52,8 @@ To compare fairly, every method gets exactly the same test: freeze probabilities
 
 "Better" means a higher team reward and fewer dropped packages at the same freeze rate. To make sure it isn't luck, I train each method five times and report averages with 95% confidence intervals. I'll also check that the new methods aren't worse when there are no freezes at all.
 
-And to check that each part is actually needed, I train the average and DeepSets versions both with and without freezes. That tells me whether extra information helps in general, or helps specifically against freezes.
+And to check that each part is actually needed, I train the average and DeepSets versions both with and without freezes. That tells me whether extra information helps in general, or helps specifically against freezes. Comparing with no extra information shows whether the DeepSets part is needed.
 
 ## Slide 8 — Timeline
 
-This is a solo project, so I do everything. The baseline and the freeze version are already built. After feedback and the fall break, I measure the effect of freezes in early November, work on the recovery methods through mid-November, and keep the backup plan in reserve. The defence video is due December 6 and the report and code December 11. Thanks for watching.
+This is a solo project, so I do everything. After feedback and the fall break, I build the baseline and add the freezes, then measure the effect of freezes in mid-November, work on the recovery methods through the end of November, and keep the backup plan in reserve. The defence video is due December 6 and the report and code December 11. Thanks for watching.
