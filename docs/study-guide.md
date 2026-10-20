@@ -1,6 +1,17 @@
 # Study guide: understand every part before the defence
 
-Work through this in order, with the code open. Each section has the idea, where it lives in the code, and self-check questions. Answer them out loud without notes; if you can't, reread the code and ask me. Line numbers are for commit 286ec58 and may shift slightly.
+Work through this in order, with the code open. Each section has the idea in plain words, where it lives in the code, and self-check questions. Answer them out loud without notes; if you can't, reread the code. Line numbers are approximate (they shift as files change); search for the function name instead.
+
+## 0. The whole project in five minutes
+Read this first, then say it back in your own words without looking.
+
+- **Setup.** Four agents push a beam with a package on it towards a goal (VMAS balance). They all run one shared policy network, each on its own 16 numbers, with no communication. I trained them with my own MAPPO.
+- **The twist.** Now and then one random agent "freezes" for k steps: it still sees and decides, but its force is set to zero, and nobody is told.
+- **Q1: how much does that hurt?** Return falls smoothly. It's almost a straight line in "fraction of time someone is frozen". Many short freezes or a few long ones cost about the same.
+- **Q2: can anonymous team info fix it?** In normal balance, no: not training with freezes, not a mean of teammates, not DeepSets. Reason: agents already push at their force limit ~98% of the time, so nobody has spare force to cover for a frozen teammate.
+- **Backup plan.** Add an energy cost so force has a price, which creates spare force (chosen by a rule written before the pilot). Now training with freezes helps a lot, but team info still adds nothing.
+- **Why?** Freeze-trained agents don't react to a freeze; they push a bit harder all the time ("robust in advance"). Even an oracle that says "someone is frozen" doesn't make them react, so it isn't missing information. Measured agent by agent along the beam, there's still no reaction. Longer training freezes or a cleaner credit signal (with the oracle) create a tiny push-back, about 1–2% of a normal push, that doesn't change return. A longer horizon (γ = 0.99) raises return a lot, but by pushing at the force limit again, which brings back the standard task's problem. One lead: with more exploration (entropy bonus), the mean input helped in 4 of 18 cells (3 seeds).
+- **How I worked.** Every hypothesis was written down and committed before the experiment (H1–H9). Every policy meets exactly the same freezes. Five seeds, 95% intervals, and "clear" only when intervals don't overlap.
 
 ---
 
@@ -104,7 +115,64 @@ Work through this in order, with the code open. Each section has the idea, where
 3. The oracle result rules out "weak signal" as the main reason agents do not react. What explanations remain, and how would you test each one?
 4. Why was the oracle condition labelled a diagnostic and not a solution to Q2?
 
-## 10. Practical
+## 10. Did the measure hide a reaction? (Phase 6a, H8)
+**Idea.** H6 averaged the force change over *all* unfrozen agents. Picture the frozen agent at the left end: the agent next to it might push harder, while the agent at the far right eases off so the beam stays level. Averaged together, that could look like zero. So the new measure looks agent by agent, by position along the beam:
+1. At every step, rank the agents left to right by x-position (rank 0 = leftmost).
+2. On calm steps (nobody frozen), compute the average upward push of the agent at each rank. That's the "normal" push for that spot on the beam.
+3. On freeze steps, for each unfrozen agent: response = its upward push minus the normal push for its rank.
+4. Group the responses by distance from the frozen agent (1 = next to it, 2, 3), and for the neighbours also by early (steps 1–3 of the freeze) vs late.
+
+Comparing against the same rank matters: end agents and middle agents push differently anyway, so comparing a neighbour with "all agents" would mix up position with reaction.
+
+**Code.** `src/freeze_marl/reaction.py` (`beam_ranks`, `reaction_summary`), `scripts/diagnose_reaction.py` (runs the episodes), test `tests/test_reaction.py` (a 2-step hand example: work it out on paper). Output `results/summary/reaction_summary.csv`.
+
+**Result.** H8 not supported. Neighbour response: `h_naive` +0.0001 [−0.0010, +0.0012], `h_oracle_freeze` +0.0058 [−0.0038, +0.0153], against a normal upward push of about 0.6–0.9. No Phase 4–5 condition has a neighbour response with an interval above zero. So the earlier average wasn't hiding anything.
+
+**Check yourself.**
+1. Why is `beam_ranks` an argsort of an argsort? Try it on [0.3, −0.2, 0.9, 0.0].
+2. Why compare with the same *rank*, not the same agent index?
+3. If H8 had come out positive, which earlier conclusion would have changed?
+
+## 11. Is the learning problem the bottleneck? (Phase 6b, H9)
+**Idea.** If even an oracle signal isn't used, maybe reacting just isn't worth learning in this setup. Three things could make it not worth it, and each gets a "knob":
+- **Short horizon (γ).** With γ = 0.9, rewards 10 steps ahead are worth 0.9¹⁰ ≈ 0.35 of a reward now; the effective horizon is about 1/(1 − γ) = 10 steps. A freeze also lasts 10 steps. So the payoff from noticing a freeze and covering for it is small and mostly in the "blurry" future. With γ = 0.99 the horizon is about 100 steps, the whole episode.
+- **Short freezes (k40).** Train with freezes 4× longer, so reacting pays off for longer each time. To change only the length, keep the long-run frozen fraction the same: solve 40p / (40p + 1 − p) = 0.345 (the value for p = 0.05, k = 10), which gives p ≈ 0.013.
+- **Credit (masked).** The reward is shared, so every agent gets the same advantage. A frozen agent's chosen action gets credit or blame for things it didn't do. The masked loss leaves frozen agents out of the policy loss. It uses the frozen flag only during centralised training (like the critic), never in an observation.
+- **All three together, with the oracle input (`h_oracle_all`)**: the best case for reacting.
+
+Each knob is applied to both naive (no extra input) and oracle. The question is whether the oracle-minus-naive gap opens up under a knob: if the information becomes useful only when reacting is worth it, that gap should grow.
+
+**Code.** Only configs change: `configs/h_*_{g99,k40,masked}.yaml`, `h_oracle_all.yaml` (`train.gamma`, `env.freeze_prob`/`env.freeze_duration`, `train.mask_frozen_in_policy_loss`). The masked loss is in `mappo.py` (`MAPPO.update`, the `weight = acted[idx]` branch).
+
+**Result.** H9 not supported (`grid_table_phase6.md`, `reaction_summary.csv`):
+- With k40 or the masked loss, *plus the oracle*, the neighbour does push back: +0.0134 and +0.0075, intervals above zero. That's real but tiny (1–2% of a normal push), and the oracle-minus-naive return gap is never clearly positive at p ≥ 0.05, k = 10 or 20.
+- γ = 0.99 raises return by about 6 in every cell, but its agents are at the force limit on 90% of calm steps (33% at γ = 0.9). Looking further ahead makes the energy cost worth paying, so the team saturates again. The oracle's gap under γ = 0.99 is clear only at p ≤ 0.02 and biggest at p = 0, so it isn't about freezes.
+- k40 trades calm performance (−0.81 with no freezes) for robustness (+0.71 at p = 0.2, k = 20).
+- Masking changes nothing clearly. All three together behave like γ = 0.99 alone.
+
+The honest one-liner: better incentives create a tiny reaction, not a useful one, and the longer horizon mostly removes the spare force again.
+
+**Check yourself.**
+1. Compute 0.9¹⁰ and 0.99¹⁰. What does that say about how far ahead each agent "cares"?
+2. Why match the frozen fraction for k40 instead of keeping p = 0.05? (Hint: what did Q1 say drives the loss?)
+3. Why is the masked loss allowed under the stub's rules, but a frozen flag in the observation is not?
+4. Why is the return still comparable across γ = 0.9 and γ = 0.99 runs? (Evaluation sums the undiscounted reward.)
+
+## 12. Do the settings matter? (Phase 6c, sensitivity)
+**Idea.** The learning rate and other settings were tuned by BenchMARL for balance *without* freezes. Maybe the mean input needs a different learning rate or more exploration to show its value. So `h_naive` and `h_mean_freeze` were retrained with a 3× learning rate and with an entropy bonus of 0.01 (the bonus rewards a wider, more random policy). Only 3 seeds each, so it's a rough check, not a full study.
+
+**Result.** A 3× learning rate changes nothing (mean vs naive: −0.32 to +0.13, never clear). With the entropy bonus, the mean input is clearly better than naive in 4 of 18 cells (+0.73 to +0.96, all with freezes on). Its neighbour response is still about zero, so it's a better default, not a reaction. Three seeds and not pre-registered: a lead to re-test with 5 seeds, not a conclusion.
+
+**Check yourself.**
+1. What does the entropy bonus do to the policy's standard deviation over training? Where would you see it? (`action_std` in `train_log.csv`.)
+2. Why is a 3-seed check weaker than the 5-seed results?
+
+## 13. How to read the slide charts
+- **Forest plots** (results slides): one row per condition, one panel per freeze setting. The dot is the mean over seeds, the bar is the 95% interval, the dashed vertical line is the reference condition. Two rows are "clearly" different only if their bars don't overlap.
+- **Q1 chart:** left, return vs p, one line per k (bands = 95% intervals). Right, the same 18 cells vs the realised frozen fraction, with a dashed least-squares line.
+- **Reaction chart:** per condition, three dots (neighbour, two away, three away), each with its 95% interval. Zero means "pushes exactly like a calm agent at that spot".
+
+## 14. Practical
 - Run `uv run pytest -q` and read each test name: can you say what it protects against?
 - Train a short run yourself: `uv run python -m freeze_marl.train --config configs/naive.yaml --seed 9 train.total_frames=600000` and watch the log.
 - Change one thing (e.g. `env.freeze_duration=20`) on the command line and predict the effect before running.

@@ -72,10 +72,11 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background:
 .slide.active { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
 html.static .slide { transition: none; } /* ?static in the URL: no fade (screenshots, export) */
 img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+@page { size: 1920px 1080px; margin: 0; }
 @media print {
   html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
   .deck-viewport { position: static; overflow: visible; }
-  .deck-stage { position: static; transform: none !important; }
+  .deck-stage { position: static; transform: none !important; height: auto; overflow: visible; }
   .slide { position: relative; visibility: visible !important; opacity: 1 !important; break-after: page; }
   .theme-toggle { display: none !important; }
 }
@@ -420,7 +421,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
 
 
 <!-- === SLIDE 8: PRELIMINARY RESULT — BASELINE LEARNS === -->
-<section class="slide" data-section="Preliminary results">
+<section class="slide" data-section="Results">
   <div class="frame">
     <div class="kicker">Result 1 · sanity check</div>
     <h2>The baseline learns balance</h2>
@@ -439,7 +440,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
 
 
 <!-- === SLIDE 9: PRELIMINARY RESULT — DEGRADATION === -->
-<section class="slide" data-section="Preliminary results">
+<section class="slide" data-section="Results">
   <div class="frame">
     <div class="kicker">Result 2 · Q1</div>
     <h2 id="degradeTitle">Freezes hurt, and longer freezes hurt more</h2>
@@ -469,7 +470,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
 
 
 <!-- === SLIDE 11: PRELIMINARY RESULT — RECOVERY === -->
-<section class="slide" data-section="Preliminary results">
+<section class="slide" data-section="Results">
   <div class="frame">
     <div class="kicker">Result 3 · Q2 in standard balance</div>
     <h2 id="recoveryTitle">Does anonymous team information help?</h2>
@@ -529,7 +530,7 @@ table.t td.n { font-variant-numeric: tabular-nums; text-align: right; white-spac
 
 
 <!-- === SLIDE 12: HEADROOM SETTING + ORACLE === -->
-<section class="slide" data-section="Preliminary results">
+<section class="slide" data-section="Results">
   <div class="frame">
     <div class="kicker">Result 4 · Q2 with spare force</div>
     <h2 id="headroomTitle">With spare force, freeze training helps; team information still does not</h2>
@@ -1060,7 +1061,7 @@ function drawReaction() {
   const box = document.getElementById('chartReaction'); box.innerHTML = '';
   const rows = REACTION_ORDER.map(c => (DATA.reaction_summary || []).find(r => r.condition === c)).filter(Boolean);
   if (!rows.length) return pending(box, 'The local reaction chart appears here after scripts/diagnose_reaction.py runs.');
-  const W = 1680, H = 600, m = { l: 110, r: 20, t: 30, b: 120 };
+  const W = 1680, H = 640, m = { l: 110, r: 20, t: 46, b: 130 };
   const buckets = [['d1', 'next to the frozen agent', css('--accent')], ['d2', 'two places away', css('--s-baseline')], ['d3', 'three places away', css('--muted')]];
   const vals = rows.flatMap(r => buckets.flatMap(([b]) => [r[`${b}_ci_low`], r[`${b}_ci_high`]])).filter(Number.isFinite).concat([0]);
   let y0 = Math.min(...vals), y1 = Math.max(...vals); const pad = (y1 - y0) * 0.1 || 0.01; y0 -= pad; y1 += pad;
@@ -1079,10 +1080,10 @@ function drawReaction() {
       const dot = el('circle', { cx: x, cy: Y(r[b]), r: 8, fill: color, stroke: css('--paper'), 'stroke-width': 2 }, svg);
       el('title', {}, dot).textContent = `${r.condition}, ${label}: ${fmt(r[b], 4)} (95% CI ${fmt(r[`${b}_ci_low`], 4)} to ${fmt(r[`${b}_ci_high`], 4)}; ${r.n_seeds} seeds)`;
     });
-    text(svg, cx, H - m.b + 30, SHORT_LABEL[baseName(r.condition)] || r.condition, { 'text-anchor': 'end', 'font-size': 21, transform: `rotate(-28 ${cx} ${H - m.b + 30})` });
+    text(svg, cx + 10, H - m.b + 30, baseName(r.condition).replace('_freeze', ''), { 'text-anchor': 'end', 'font-size': 23, transform: `rotate(-30 ${cx + 10} ${H - m.b + 30})` });
   });
   text(svg, 0, 0, 'change in upward push vs. calm', { 'text-anchor': 'middle', 'font-size': 22, transform: `translate(24 ${(m.t + H - m.b) / 2}) rotate(-90)` });
-  buckets.forEach(([, label, color], j) => { el('circle', { cx: W - 640 + j * 220, cy: 18, r: 8, fill: color }, svg); text(svg, W - 625 + j * 220, 26, label, { 'font-size': 21 }); });
+  buckets.forEach(([, label, color], j) => { el('circle', { cx: W - 930 + j * 320, cy: 18, r: 8, fill: color }, svg); text(svg, W - 915 + j * 320, 26, label, { 'font-size': 22 }); });
   box.appendChild(svg);
 }
 

@@ -1,0 +1,13 @@
+{
+  "degrade_title": "Freezes cost return steadily, and longer freezes cost more",
+  "recovery_title": "Standard task: nothing beats the baseline under freezes",
+  "headroom_title": "With spare force, freeze training helps; team information still doesn't",
+  "reaction_title": "Agent by agent, still no reaction (H8 not supported)",
+  "knobs_title": "Tiny reactions, no gain in return (H9 not supported)",
+  "knobs_note": "γ 0.99: look ~100 steps ahead instead of ~10 · k40: train with 4× longer freezes (same total frozen time) · masked: frozen agents get no credit or blame · all: all three, with the oracle input. The big jump with γ 0.99 comes from pushing at the force limit again (90% of steps), not from reacting.",
+  "sens_title": "Learning rate: no change. More exploration: a small lead",
+  "answer_q1": "Return falls smoothly, almost exactly in proportion to how long a teammate is frozen. Many short freezes or a few long ones cost about the same.",
+  "answer_q2": "No recovery from anonymous team information. Without spare force nothing can help; with spare force, training with freezes helps, but the mean, DeepSets and even an oracle add nothing at the tuned settings (one 3-seed lead with an entropy bonus).",
+  "answer_why": "The team never learns a useful reaction. Better incentives create only a tiny push-back (1–2% of normal), and a longer horizon makes the agents max out again.",
+  "thanks_why": "Better incentives only create a tiny push-back, and a longer horizon brings the force limit back."
+}

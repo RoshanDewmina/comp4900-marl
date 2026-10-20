@@ -49,7 +49,7 @@ The unit of replication is the training seed. For each trained policy I run 1000
 **Why do all policies face the same freeze events?**
 The freeze schedule has its own random generator, separate from the physics and the policy. With the same evaluation seed, every policy gets the same starting states and the same freeze events. That makes the comparison paired and removes a source of noise. (One subtlety I found: VMAS shares one random state across all environment instances, so each evaluation cell builds a fresh environment and resets it immediately, which keeps the starts identical.)
 
-## Results questions (numbers from `results/summary/`, 5 seeds, preliminary)
+## Results questions (numbers from `results/summary/`, 5 seeds unless stated)
 
 **What did you find for Q1?**
 Return falls steadily as p and k grow. For the baseline it goes from 60.88 with no freezes to 55.35 at p=0.05, k=10 (about −9%) and 46.89 at p=0.2, k=20 (about −23%). Fall rate stays below 3%, so freezes mostly slow the package rather than drop it. Exploratory: across all 18 cells, return is almost exactly a straight line in the fraction of steps with a frozen agent (baseline: return ≈ 60.92 − 17.22 × fraction, R² = 0.998).
@@ -83,11 +83,29 @@ I measured the force of unfrozen agents when a teammate is frozen versus when no
 I gave agents one anonymous number: the fraction of their teammates frozen on the previous step. It has no identities and no order, but it is privileged sensing, so I treat it as a diagnostic upper bound, not as a solution to Q2, and I said so before running it. Even with it, agents score no clearly better than naive (differences −0.10 to +0.53) and barely change their force (0.007, interval −0.001 to 0.015). So missing information is not the bottleneck.
 
 **So why don't agents react?**
-My candidate explanations:
-- The discount γ = 0.9 means a horizon of about 10 steps, and freezes last 10 steps, so the payoff from detecting and covering for a freeze is small.
-- The reward and advantage are shared, so an agent that pushes harder gets no specific credit for it.
+After the oracle, three explanations were left, and I tested each in Phase 6 (pre-registered as H8 and H9):
+- My measure could have hidden a reaction: the neighbour pushes harder, the far agent eases off, and the average cancels. So I measured agent by agent, by position along the beam. Result: no. The neighbour's push changes by +0.0001 (naive) and +0.006 (oracle, interval crosses zero), against a normal push of about 0.6–0.9.
+- The horizon is short (γ = 0.9 is about 10 steps) and freezes are short (10 steps), so reacting pays off very little. I trained with γ = 0.99 and with 4× longer freezes (same total frozen time).
+- The advantage is shared, so a frozen agent gets credit or blame for things it didn't do. I left frozen agents out of the policy loss.
+Result: with the oracle plus longer freezes or the masked loss, the neighbour pushes back measurably, but only by about 1–2% of a normal push, and return doesn't improve. γ = 0.99 raises return by about 6 everywhere, but by pushing at the force limit on 90% of steps again, which removes the spare force. So my best answer is: reacting is never worth much in this task, and when you make the agents look further ahead, they choose to push harder all the time instead.
 
-Testing those (longer horizon, per-agent or difference rewards, longer training freezes) is my plan for the rest of the term.
+**Why did γ = 0.99 help so much if not by reacting?**
+With γ = 0.9 the agents only care about the next ~10 steps, so the energy cost of pushing hard looks expensive compared with the progress it buys soon. With γ = 0.99 the progress over the whole episode counts, so pushing hard is worth it: return goes up by 5.57 to 6.21 in every cell, falls almost vanish, and the agents are at the force limit 90% of the time. That also means the spare force I built the headroom setting around was partly a product of the short horizon. I didn't predict it, and I report it as exploratory.
+
+**Why γ = 0.99 and not something else?**
+It's the standard "long" discount, and it makes the effective horizon about 100 steps, which is the whole episode. 0.9 is BenchMARL's tuned value for balance, which only needs about 10 steps of look-ahead to push the package forward. I changed only γ, not λ, so one thing changes at a time.
+
+**Why p = 0.013 for the k = 40 runs?**
+To change only the freeze *length*. From Q1, what drives the loss is the total time someone is frozen, so I kept that fixed: 40p / (40p + 1 − p) = 0.345, the same as p = 0.05, k = 10.
+
+**Why not difference rewards or COMA?**
+A difference reward pays each agent "team reward minus the team reward if I'd done the default action". Here the default action is exactly a freeze (zero force), so the simulator could compute it, but it needs an extra simulated step per agent per step (about 5× the simulation cost) and a critic per agent. That's a new algorithm, not a follow-up, so it's my first "next step". The masked loss was the credit change I could test inside my existing algorithm.
+
+**Did you tune hyperparameters for the freeze conditions?**
+Not fully. I kept BenchMARL's tuned settings so the baseline is standard, and ran a small check instead: naive and the mean input with a 3× learning rate and with an entropy bonus of 0.01, three seeds each. Result: the learning rate changed nothing. With the entropy bonus, the mean input beat naive clearly in 4 of 18 cells (all with freezes on), and its neighbour reaction is still about zero. With 3 seeds and no pre-registration, I call it a lead to re-test, not a result.
+
+**What does "pre-registered" mean in your project?**
+Before each phase I wrote the hypotheses, metrics and the rule for reading results into `docs/EXPERIMENT_DESIGN.md` and committed it before running anything. Later changes are dated amendments; nothing is rewritten. The git history shows the order. Anything I came up with after seeing results is labelled "exploratory".
 
 **Did anything help in standard balance?**
 Without freezes in training, the mean-of-others input helped a little: 62.02 vs 60.88 at p=0 (clear), and also clearly at several light-freeze cells. But the edge fades as freezes grow. The DeepSets version trained without freezes was clearly *worse* than the baseline under heavier freezes (e.g. 43.58 vs 46.89 at p=0.2, k=20). It seems to rely on its teammates in a way that breaks when one stops responding.
@@ -111,7 +129,7 @@ Those together point to the learning incentive as the next thing to study.
 - One environment only (balance).
 
 **What did the AI do?**
-I used Claude Code to set up the environment, write first drafts of the code and tests, run the experiments, and draft the documents, slides and script. I am responsible for all of it: I have read the code, I can explain each design choice (this file), and every number comes from a logged run in `results/`.
+I used Claude Code (Anthropic's coding assistant) for most of the hands-on work: it set up the environment, wrote first drafts of the code and tests, ran the training and analysis on my PC, and drafted the report, slides and scripts. I chose the project and scope and made the main calls (they're in `DECISIONS.md`). I'm responsible for all of it: I've gone through the code with the study guide, I can explain each design choice, and every number comes from a logged run in `results/`. *(Before the defence, make sure this answer matches exactly what you did, and change it if not.)*
 
 ## Code walkthrough
 

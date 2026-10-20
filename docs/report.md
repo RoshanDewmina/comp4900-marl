@@ -12,12 +12,13 @@ Code and data: <https://github.com/RoshanDewmina/comp4900-marl> (the README expl
 
 ## Abstract
 
-A common recipe for robot swarms is to train one policy network that every agent runs on its own sensor readings (full parameter sharing), with no communication between agents. Real robots, however, fail for short periods: a motor stalls or a controller restarts. I study this with a *freeze event* on the VMAS *balance* task: at random times one random agent's chosen actions stop being applied for k steps, while it keeps observing and deciding, and nobody is told. I trained my own implementation of MAPPO with 4 agents, 13 conditions and 5 seeds, in the standard task and in a pre-registered "headroom" variant. Then I ran follow-up experiments on why agents never react to a frozen teammate.
+A common recipe for robot swarms is to train one policy network that every agent runs on its own sensor readings (full parameter sharing), with no communication between agents. Real robots, however, fail for short periods: a motor stalls or a controller restarts. I study this with a *freeze event* on the VMAS *balance* task: at random times one random agent's chosen actions stop being applied for k steps, while it keeps observing and deciding, and nobody is told. I trained my own implementation of MAPPO with 4 agents: 25 training conditions with 5 seeds each (3 for a small sensitivity check), in the standard task and in a pre-registered "headroom" variant, and then follow-up experiments on why the agents never react to a frozen teammate.
 
 - **Q1 (degradation):** return falls smoothly as freezes get more frequent (p) and longer (k), and is almost exactly linear in the fraction of time some agent is frozen (R² = 0.998 for the baseline).
 - **Q2 (recovery), standard task:** neither training with freezes nor anonymous team information (a mean over teammates, or a DeepSets set encoding) recovers performance. A diagnostic explains why: the agents already push at their force limit about 98% of the time, so there is no spare force to cover for a frozen teammate.
 - **Q2, headroom variant** (a small energy cost on force): training with freezes clearly helps (higher return in 18/18 test settings, 12 clearly; far fewer falls), but anonymous team information adds nothing on top. The freeze-trained team is *robust in advance* (a stronger default push), not reactive.
-- **Why no reaction:** even an oracle input that says how many teammates are frozen does not produce a measurable reaction. «P6-ABSTRACT»
+- **Why no reaction:** even an oracle input that says how many teammates are frozen does not produce a useful reaction. Measured agent by agent along the beam, there is still none. Longer training freezes or a cleaner credit signal, together with the oracle input, produce a small but measurable push-back by the neighbour of a frozen agent (about 1–2% of its normal push) that does not improve return. A longer horizon (γ = 0.99) raises return in every setting, but by pushing at the force limit again, which removes most of the spare force.
+- **One lead:** in a small sensitivity check (3 seeds), with an entropy bonus the mean input was clearly better than plain freeze training in 4 of 18 settings.
 
 Most of the value of the project is in this chain of negative results and the diagnostics that explain them. Every hypothesis was written down before its experiment was run.
 
@@ -33,6 +34,7 @@ Most of the value of the project is in this chain of negative results and the di
 These are the two questions of my submitted proposal (`docs/proposal-submitted/`). The proposal also named a backup plan for the case where nothing helps: find out why (for example, agents may already push at full force), test a version with spare capacity, and try longer freezes during training. That backup plan turned out to be the main story of the project.
 
 **What I did.**
+
 1. A precise, unit-tested freeze model inside VMAS (§3.1).
 2. My own small MAPPO (one file of under 200 lines) with BenchMARL's tuned settings (§3.2).
 3. A degradation study over a 6 × 3 grid of (p, k), 1000 evaluation episodes per cell and 5 training seeds per condition (§4.2).
@@ -61,6 +63,7 @@ These are the two questions of my submitted proposal (`docs/proposal-submitted/`
 
 ### 3.1 The freeze event
 Implemented in `src/freeze_marl/scenario.py` (`FreezeBalanceScenario`, a subclass of VMAS's balance scenario):
+
 - At every step, in every parallel environment where no freeze is active, a freeze starts with probability p on an agent drawn uniformly at random. It covers that step and lasts k steps in total.
 - **At most one agent is frozen at a time.** The stub says "one random agent loses control"; the rule for overlapping freezes was my choice.
 - While frozen, the agent gets its normal observation and the shared policy still outputs an action (which is stored for learning), but VMAS's `process_action` hook replaces the applied force with zero. Gravity and contacts still act on it. Nobody is told who is frozen.
@@ -71,6 +74,7 @@ Unit tests (`tests/test_freeze.py`) check that a frozen agent's applied force is
 
 ### 3.2 The learner: MAPPO with full parameter sharing
 `src/freeze_marl/mappo.py` (rollout, GAE, PPO update) and `src/freeze_marl/networks.py` (actor and critic):
+
 - **One shared actor** (MLP 256-256, tanh) outputs the mean of a Gaussian over pre-tanh actions, with a learned standard deviation. Actions are squashed with tanh, with the matching log-probability correction. Evaluation uses the deterministic action tanh(mean).
 - **One centralised critic** reads the concatenation of the 4 agents' local observations (64 numbers). It is identical in every condition, so only the actor's input changes between conditions.
 - **Settings copied from BenchMARL's VMAS configuration:** γ = 0.9, λ = 0.9, clip 0.2, learning rate 5e-5, 600 parallel environments, 45 epochs per batch, minibatches of 4096 environment steps, 10M frames per run, no entropy bonus.
@@ -81,12 +85,14 @@ Unit tests (`tests/test_freeze.py`) check that a frozen agent's applied force is
 
 ### 3.3 Anonymous, order-free team information (Q2)
 For each agent, the per-teammate features are (relative position, velocity) of each of the other three agents (`scenario.py: other_agent_features`).
+
 - **mean:** the mean of the three rows, 4 extra numbers.
 - **set (DeepSets):** the three rows, shuffled every step, are fed through a shared network φ (embedding size 64) and summed, and the sum joins the actor's input (`networks.py`).
 
 Neither contains an identity, and the order cannot matter (unit-tested in `tests/test_mappo.py`). Conditions ending in `_freeze` are trained with freezes at p = 0.05, k = 10. Conditions ending in `_clean` are controls trained without freezes, which tell whether the information helps in general or specifically against freezes.
 
 ### 3.4 Variants added when nothing recovered
+
 - **Headroom setting** (`energy_cost` option): the shared reward gets an extra term −0.3 × mean over agents of ‖a‖², where a is the applied action. Force now has a price, so a good policy should not push at the limit all the time, and pushing harder to cover for a frozen teammate becomes possible. Condition names get the prefix `h_`. With the option off, the scenario matches standard VMAS balance exactly (unit-tested).
 - **Oracle diagnostic** (`obs_mode: frozen_fraction`): the actor also sees one number, the fraction of the *other* agents frozen on the previous step. It is anonymous and order-free, but it is privileged sensing, so I report it only as an upper bound on what information could do, never as an answer to Q2.
 - **Masked policy loss** (`train.mask_frozen_in_policy_loss`): frozen agents' samples are left out of the PPO policy loss, because they did not cause the outcome. It uses the frozen flag only inside centralised training (like the critic); observations and execution are unchanged.
@@ -96,12 +102,13 @@ Neither contains an identity, and the order cannot matter (unit-tested in `tests
 ## 4. Experiments
 
 ### 4.1 Protocol and baselines
+
 - **Pre-registration.** Metrics, hypotheses H1–H9 and the reading rule were written into `docs/EXPERIMENT_DESIGN.md` before the experiments they concern, with dated amendments for every change.
 - **Evaluation grid.** p ∈ {0, 0.01, 0.02, 0.05, 0.1, 0.2} × k ∈ {5, 10, 20}: 18 cells, 1000 episodes per cell, deterministic actions, evaluation seed 2026 for every policy.
 - **Metrics.** Primary: mean episode return. Secondary: fall rate, and "progress" (the return without the floor penalty and energy terms, i.e. 100 × distance gained). Success rate (reaching the goal) is 0 for *every* policy, including VMAS's own heuristic, because the goal starts 1.54 units away on average and must be overlapped within 100 steps; I checked with a teleport test that goal detection works.
 - **Statistics.** Each training seed contributes one number per cell (its 1000-episode mean). Across the 5 seeds I report the mean and a 95% t-interval. **Reading rule:** a difference is *clear* if the two intervals do not overlap, *suggestive* if the means differ but the intervals overlap.
 - **Baselines.** Random actions score −5.77 and VMAS's built-in heuristic 11.70 without freezes (`results/summary/reference_policies.json`). Within the study, `baseline` (no freezes in training, local observations only) is the reference for Q1, and `naive` (trained with freezes, local observations only) is the reference for Q2.
-- **Compute.** «P6-COMPUTE»
+- **Compute.** 120 training runs of 10M frames (25 conditions plus 3 pilot runs), 11.8–32.8 minutes each with 2–6 in parallel on one RTX 5070 and a Ryzen 7 9800X3D, about 48 run-hours in total (`results/summary/training_cost.csv`).
 
 | Phase | Setting | Conditions (5 seeds each unless noted) |
 |---|---|---|
@@ -121,7 +128,7 @@ Without freezes the baseline scores 60.88 [60.48, 61.29], against −5.77 for ra
 
 *Figure 2. Left: baseline return against freeze probability, one line per freeze duration (bands: 95% interval over 5 seeds). Right: the same 18 cells against the realised fraction of steps with a frozen agent.*
 
-**Exploratory finding.** Across all 18 cells, return is almost exactly a straight line in the realised frozen fraction f: for the baseline, return ≈ 60.92 − 17.22 f (R² = 0.998), and every main condition has R² ≥ 0.990 (`results/summary/frozen_fraction_fit.json`). So what matters is the total time a teammate is frozen, not how it is split into many short or few long freezes. In standard balance the fall rate stays at or below 0.043 in every cell: freezes slow the package down rather than drop it.
+**Exploratory finding.** Across all 18 cells, return is almost exactly a straight line in the realised frozen fraction f: for the baseline, return ≈ 60.92 − 17.22 f (R² = 0.998), and every condition from Phases 1–5 has R² ≥ 0.990 (the Phase 6 runs: ≥ 0.986; `results/summary/frozen_fraction_fit.json`). So what matters is the total time a teammate is frozen, not how it is split into many short or few long freezes. In standard balance the fall rate stays at or below 0.043 in every cell: freezes slow the package down rather than drop it.
 
 ### 4.3 Q2 in standard balance: does anything recover?
 
@@ -167,11 +174,12 @@ Without freezes the baseline scores 60.88 [60.48, 61.29], against −5.77 for ra
 | `h_set_freeze` | 21.22 [20.88, 21.57] | 18.21 [17.91, 18.50] | 12.51 [11.96, 13.06] | 0.015 |
 | `h_mean_clean` | 20.89 [19.96, 21.83] | 15.43 [13.32, 17.54] | 9.34 [8.29, 10.39] | 0.206 |
 | `h_set_clean` | 21.13 [20.71, 21.55] | 15.59 [14.15, 17.03] | 9.99 [8.95, 11.03] | 0.187 |
-| `h_oracle_freeze` | 21.21 [20.82, 21.60] | 18.06 [17.84, 18.27] | 12.65 [12.37, 12.93] | «P6-ORACLEFALL» |
+| `h_oracle_freeze` | 21.21 [20.82, 21.60] | 18.06 [17.84, 18.27] | 12.65 [12.37, 12.93] | 0.011 |
 
 *Table 3. Headroom setting, return mean [95% interval] over 5 seeds. Returns include the energy cost, so they are not comparable with standard balance.*
 
 With spare force, freezes hurt more (−19% at p = 0.05, k = 10 and −50% at p = 0.2, k = 20 for `h_baseline`) and now cause falls.
+
 - **Freeze training helps here.** `h_naive` beats `h_baseline` in all 18 cells, by 0.55 to 1.97 (12 clearly), and falls far less (0.011 vs 0.092 at the training level).
 - **H5 not supported.** `h_mean_freeze` and `h_set_freeze` differ from `h_naive` by −0.18 to +0.39, never clearly.
 - The clean controls are again the most fragile under freezes (fall rates around 0.2).
@@ -181,11 +189,13 @@ With spare force, freezes hurt more (−19% at p = 0.05, k = 10 and −50% at p 
 *Figure 4. Headroom setting: return against p for each freeze duration.*
 
 ### 4.5 Does the team react to a frozen teammate?
-**Pooled force response (H6).** I compared the force of unfrozen agents on steps when a teammate is frozen with steps when nobody is. In every headroom policy the change is about zero (between −0.005 and 0.000 for the Phase 4 conditions): **H6 not supported.** What freeze training changes is the *default*: with nobody frozen, `h_naive` pushes harder than `h_baseline` all the time (mean force 0.77 vs 0.73; saturation 0.33 vs 0.22), and falls far less. The freeze-trained team is **robust in advance**, not reactive.
+**Pooled force response (H6).** I compared the force of unfrozen agents on steps when a teammate is frozen with steps when nobody is. In every Phase 4 headroom policy the change is about zero (between −0.005 and +0.001): **H6 not supported.** What freeze training changes is the *default*: with nobody frozen, `h_naive` pushes harder than `h_baseline` all the time (mean force 0.77 vs 0.73; saturation 0.33 vs 0.22), and falls far less. The freeze-trained team is **robust in advance**, not reactive.
 
 **Oracle upper bound (H7).** `h_oracle_freeze` is told the fraction of teammates frozen on the previous step. Against `h_naive` its return differs by −0.10 to +0.53, never clearly; at the harshest setting it is suggestively higher (12.65 vs 12.12). Its unfrozen agents raise their force by 0.007 [−0.001, 0.015] when a teammate is frozen; the interval includes zero. **H7 not supported:** even with an explicit, clean signal the agents do not measurably react. So the anonymous features of H5 did not fail only because their signal was weak.
 
-**Local reaction (H8, Phase 6a).** A pooled average could hide a two-sided reaction: the agent next to the frozen one pushes harder while the far one eases off to keep the beam level. So I ranked the agents along the beam at every step and compared each unfrozen agent's upward push with what an agent at the same place along the beam does when nobody is frozen (`src/freeze_marl/reaction.py`). «P6-H8»
+**Local reaction (H8, Phase 6a).** A pooled average could hide a two-sided reaction: the agent next to the frozen one pushes harder while the far one eases off to keep the beam level. So I ranked the agents along the beam at every step and compared each unfrozen agent's upward push with what an agent at the same place along the beam does when nobody is frozen (`src/freeze_marl/reaction.py`).
+
+**H8 not supported.** The neighbour of a frozen agent changes its upward push by +0.0001 [−0.0010, +0.0012] in `h_naive` and +0.0058 [−0.0038, +0.0153] in `h_oracle_freeze`. For scale, a calm agent's upward push is about 0.6–0.9 depending on its place on the beam (0.58–0.87 for `h_naive` seed 1). None of the Phase 4–5 conditions shows a neighbour response with an interval above zero. The pooled measure did not hide a local reaction, and the "robust in advance, not reactive" conclusion stands.
 
 ![Local reaction](figures/phase6_reaction.png)
 
@@ -193,30 +203,60 @@ With spare force, freezes hurt more (−19% at p = 0.05, k = 10 and −50% at p 
 
 ### 4.6 Is the learning incentive the bottleneck? (H9, Phase 6b)
 If information is not the problem, perhaps the learning problem does not reward reacting. I tested three changes, each applied to both `h_naive` (no extra information) and `h_oracle_freeze` (oracle information). Information "becomes useful" under a change if the oracle-minus-naive gap grows.
+
 - **Longer horizon:** γ = 0.99 instead of 0.9 (an effective horizon of about 100 steps instead of about 10).
 - **Longer training freezes:** k = 40 at p = 0.013, which keeps the same long-run frozen fraction (0.345) as p = 0.05, k = 10, so reacting pays off for longer each time.
 - **Credit:** frozen agents left out of the policy loss.
 - **All three together** with oracle input (`h_oracle_all`), the best case for reacting.
 
-«P6-H9»
+| Condition | p = 0.05, k = 10 | p = 0.2, k = 20 | neighbour response | at force limit |
+|---|---|---|---|---|
+| `h_naive` | 18.10 [17.91, 18.29] | 12.12 [11.78, 12.46] | +0.0001 [−0.0010, +0.0012] | 0.330 |
+| `h_oracle_freeze` | 18.06 [17.84, 18.27] | 12.65 [12.37, 12.93] | +0.0058 [−0.0038, +0.0153] | 0.360 |
+| `h_naive_g99` | 23.96 [23.90, 24.02] | 18.26 [18.06, 18.45] | +0.0035 [+0.0029, +0.0042] | 0.905 |
+| `h_oracle_g99` | 24.17 [23.89, 24.46] | 18.44 [18.12, 18.76] | +0.0034 [−0.0006, +0.0074] | 0.900 |
+| `h_naive_k40` | 17.52 [17.20, 17.84] | 12.83 [12.51, 13.14] | +0.0032 [+0.0015, +0.0049] | 0.345 |
+| `h_oracle_k40` | 17.72 [17.31, 18.12] | 12.89 [12.58, 13.21] | +0.0134 [+0.0050, +0.0218] | 0.335 |
+| `h_naive_masked` | 18.07 [17.75, 18.39] | 12.44 [11.80, 13.08] | +0.0001 [−0.0006, +0.0009] | 0.352 |
+| `h_oracle_masked` | 17.73 [17.38, 18.09] | 12.51 [11.98, 13.04] | +0.0075 [+0.0022, +0.0128] | 0.322 |
+| `h_oracle_all` | 24.19 [23.91, 24.47] | 18.48 [18.19, 18.77] | −0.0016 [−0.0063, +0.0032] | 0.951 |
+
+*Table 4. Phase 6, headroom setting, 5 seeds: return at two cells, the neighbour's upward-force response (H8 measure, p = 0.05, k = 10), and the fraction of calm steps at the upward force limit. All cells: `results/summary/grid_table_phase6.md`.*
+
+- **H9 not supported.** Part (i) holds for two knobs: with longer training freezes or the masked loss, the oracle agents' neighbours push back measurably (+0.0134 and +0.0075, intervals above zero), about 1–2% of their normal push. But part (ii) fails for every knob: the oracle-minus-naive return gap is never clearly positive at p ≥ 0.05 with k = 10 or 20. With γ = 0.99 it is clearly positive only at p ≤ 0.02, and largest (+0.55) with no freezes at all, so it is not about freezes. Even without extra input, γ = 0.99 and k40 produce a tiny neighbour response (+0.0035, +0.0032). So the incentives do shape a reaction, but it stays far too small to matter.
+- **Exploratory, not predicted: a longer horizon removes the headroom.** γ = 0.99 raises return by 5.57 to 6.21 in all 18 cells (`h_naive_g99` vs `h_naive`, all clear), with almost no falls. But its agents push at the force limit on 90% of calm steps, against 33% at γ = 0.9. Looking about 100 steps ahead, paying the energy cost to move faster is worth it, so the team saturates again, as in standard balance. Part of the spare force I found at γ = 0.9 was a product of the short horizon.
+- **Long training freezes trade calm performance for robustness** (exploratory): `h_naive_k40` is clearly worse than `h_naive` with no freezes (−0.81) and clearly better under heavy freezes (+0.71 at p = 0.2, k = 20, and +1.18 at p = 0.2, k = 40 in the extra k = 40 cells, which are exploratory).
+- **The masked loss changes nothing clearly**, with or without the oracle input.
+- **All three changes together** (`h_oracle_all`) behave like γ = 0.99 alone: much higher return, force limit on 95% of calm steps, and no neighbour reaction.
 
 ![Incentive follow-ups](figures/phase6_knobs_k20.png)
 
 *Figure 6. Headroom setting evaluated at k = 20: naive (no extra input) against oracle input under each training change (bands: 95% intervals over 5 seeds).*
 
 ### 4.7 Sensitivity to the learning rate and exploration
-The hyperparameters were tuned by BenchMARL for unmodified balance, not for freezes, so a recovery method could lose only because it needs different settings. I retrained `h_naive` and `h_mean_freeze` with a 3× learning rate and with an entropy bonus of 0.01 (3 seeds each). «P6-SENS»
+The hyperparameters were tuned by BenchMARL for unmodified balance, not for freezes, so a recovery method could lose only because it needs different settings. I retrained `h_naive` and `h_mean_freeze` with a 3× learning rate and with an entropy bonus of 0.01 (3 seeds each).
+
+- **Learning rate × 3:** `h_naive_lr3` is within −0.36 to +0.19 of `h_naive`, and the mean input is within −0.32 to +0.13 of naive, never clearly different. The H5 null holds.
+- **Entropy bonus 0.01:** more exploration helps plain freeze training a little (`h_naive_ent` above `h_naive` in all 18 cells, 4 clearly). Here the mean input *is* clearly better than naive in 4 of 18 cells (+0.73 to +0.96, all at p ≥ 0.05 with k = 5 or 10) and suggestively better in the rest. Its neighbour response is +0.0020 [−0.0010, +0.0050], so the gain is again not a reaction.
+- **Reading.** With 3 seeds this is a lead, not a conclusion, and it was not part of a pre-registered hypothesis. It suggests the "team information adds nothing" result holds for the tuned settings but may depend on how much the policy explores. Rerunning it with 5 seeds is the cheapest next experiment.
+
+![Sensitivity](figures/sensitivity_return_vs_p.png)
+
+*Figure 7. Headroom setting at k = 10: naive vs mean input under the default settings (5 seeds), a 3× learning rate and an entropy bonus (3 seeds each).*
 
 ---
 
 ## 5. Conclusion
 
 ### 5.1 Answers and successes
+
 - **Q1.** A shared-parameter, communication-free team degrades gracefully and predictably: return is almost exactly linear in the time a teammate is frozen. Longer freezes hurt more only because they freeze someone for longer in total.
-- **Q2.** In the standard task nothing recovers, because the team has no spare force: a property of the task that a simple diagnostic revealed. With spare force, training with freezes recovers part of the loss by making the team sturdier in advance. Anonymous information about teammates, whether a mean, a learned DeepSets encoding or even an oracle count, adds nothing measurable. «P6-CONCL»
+- **Q2.** In the standard task nothing recovers, because the team has no spare force: a property of the task that a simple diagnostic revealed. With spare force, training with freezes recovers part of the loss by making the team sturdier in advance. Anonymous information about teammates, whether a mean, a learned DeepSets encoding or even an oracle count, adds nothing measurable at the tuned settings (one lead: with an entropy bonus, the mean input helped in 4 of 18 cells, 3 seeds).
+- **Why.** The agents never learn a useful reaction to a frozen teammate. This holds agent by agent along the beam, and under a longer horizon, longer training freezes and a credit-assignment change. Some of these produce a measurable but tiny push-back (1–2% of the normal push) that does not change return. A longer horizon mainly makes the agents push harder all the time, which brings back the saturation of the standard task.
 - **What worked well in the process:** pre-registration kept me honest when results went against my hypotheses (H2–H9 were all not supported, and they are reported as such). Paired evaluation (identical freezes for every policy) and 5 seeds made small differences readable. The diagnostics turned "nothing works" into "here is why".
 
 ### 5.2 Failures and difficulties
+
 - **My first hypotheses were wrong.** I expected freeze training (H2) and team information (H3) to help. Neither did, and the reason (saturation) only became clear from a diagnostic I added afterwards. It is labelled as exploratory in the design file.
 - **Success rate was useless.** It is 0 for every policy, so I had to switch the main metric to return and fall rate, and record that as a dated amendment.
 - **The first headroom idea failed.** The package speed cap did not create headroom (three agents already reach the cap), which I had predicted in writing; the pre-registered rule picked the energy cost instead.
@@ -225,13 +265,18 @@ The hyperparameters were tuned by BenchMARL for unmodified balance, not for free
 - **Compute budget.** Each run takes 12–32 minutes, so the follow-ups were limited to one setting and a few knobs.
 
 ### 5.3 Limitations
+
 - One task (balance) and one training freeze level for most conditions.
+- The headroom setting's spare force partly depends on the short horizon: at γ = 0.99 the agents saturate again (§4.6).
 - Five seeds rule out large effects but not small ones: intervals are about ±0.2–0.5 return in standard balance and up to about ±2 for the headroom clean controls.
 - The headroom setting changes the objective (the reward includes the energy cost), so its returns cannot be compared with standard balance; progress is reported for that.
 - The absolute positions in the standard observation let parameter-shared agents behave differently by position. That is the standard balance observation, but it is not pure anonymity.
 
 ### 5.4 What I would do next
+
 - A real counterfactual credit signal: reward each agent by "team reward minus the team reward had I been frozen" (a difference reward [9]), which the simulator can compute because a freeze is exactly the default action. It needs one extra simulated step per agent and a per-agent critic, so it is effectively a new algorithm.
+- Rerun the entropy-bonus lead (§4.7) with 5 seeds, and with the set input.
+- A headroom setting that keeps its spare force at γ = 0.99 (for example a larger energy cost), where reacting would be both possible and worth learning.
 - Train across a range of freeze lengths and probabilities rather than one level.
 - The *wheel* scenario, and Project E (blind agents), where perception rather than actuation fails.
 
@@ -263,6 +308,7 @@ Run IDs are `<condition>-seed<k>`. Each run directory holds the exact config, a 
 I used Claude Code (Anthropic), an AI coding assistant, throughout this project. It set up the Python environment, wrote the first drafts of the code and unit tests, ran the training, evaluation and analysis scripts on my PC, and drafted the documents, slides and scripts, including this report. I chose the project and its scope, made the main decisions recorded in `DECISIONS.md` (Project D, working solo, balance first, not waiting for proposal feedback, the simplified proposal), and reviewed the results. I am responsible for all of it and have studied the code and results so that I can explain every part (`docs/study-guide.md`, `docs/qa-prep.md`). Every number in this report comes from a logged run in the repository.
 
 ## References
+
 1. S. V. Albrecht, F. Christianos, L. Schäfer. *Multi-Agent Reinforcement Learning: Foundations and Modern Approaches.* MIT Press, 2024.
 2. M. Bettini, R. Kortvelesy, J. Blumenkamp, A. Prorok. VMAS: A Vectorized Multi-Agent Simulator for Collective Robot Learning. *DARS*, 2022.
 3. M. Bettini, A. Prorok, V. Moens. BenchMARL: Benchmarking Multi-Agent Reinforcement Learning. *JMLR* 25, 2024.

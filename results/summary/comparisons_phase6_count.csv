@@ -1,0 +1,18 @@
+reference,condition,higher (clear),higher (suggestive),lower (clear),lower (suggestive)
+h_naive,h_mean_freeze,0,14,0,4
+h_naive,h_naive_ent,4,14,0,0
+h_naive,h_naive_g99,18,0,0,0
+h_naive,h_naive_k40,1,2,11,4
+h_naive,h_naive_lr3,0,3,0,15
+h_naive,h_naive_masked,0,7,0,11
+h_naive,h_oracle_all,18,0,0,0
+h_naive,h_oracle_freeze,0,8,0,10
+h_naive_ent,h_mean_freeze_ent,4,14,0,0
+h_naive_g99,h_oracle_g99,6,12,0,0
+h_naive_k40,h_oracle_k40,0,18,0,0
+h_naive_lr3,h_mean_freeze_lr3,0,7,0,11
+h_naive_masked,h_oracle_masked,0,1,0,17
+h_oracle_freeze,h_oracle_all,18,0,0,0
+h_oracle_freeze,h_oracle_g99,18,0,0,0
+h_oracle_freeze,h_oracle_k40,0,1,0,17
+h_oracle_freeze,h_oracle_masked,0,0,0,18
