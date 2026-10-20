@@ -2,7 +2,7 @@
 
 **Project proposal (preliminary project design), COMP4900I Multi-agent Aspects of Deep Reinforcement Learning, Fall 2026**
 
-Dewmina Silva Pulle · Student number: [STUDENT NUMBER] · Solo project · Project stub D · Draft of 2026-10-14
+Dewmina Silva Pulle · Student number: 101265380 · Solo project · Project stub D · 2026-10-20
 
 > Status: preliminary. All results below come from runs in the project repository (`results/`), with run IDs given. They use 5 training seeds per condition and may change as the project continues.
 

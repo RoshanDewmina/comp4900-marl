@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project D Proposal — When a Teammate Freezes</title>
+<style>
+  @page { size: Letter; margin: 0.8in 0.85in; }
+  :root { --ink:#1d1d1f; --muted:#5a5a60; --line:#d9d6cf; --accent:#b4451f; --soft:#f4f1ea; --frozen:#8aa4c8; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, "Times New Roman", serif; color: var(--ink); font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+  h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 4pt; }
+  .sub { color: var(--muted); font-size: 10pt; margin-bottom: 14pt; }
+  h2 { font-size: 13pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 1px solid var(--line); break-after: avoid; }
+  h2 .n { color: var(--accent); margin-right: 6pt; }
+  p { margin: 0 0 8pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  .box { background: var(--soft); border-left: 3px solid var(--accent); padding: 8pt 10pt; margin: 8pt 0 10pt; break-inside: avoid; }
+  figure { margin: 8pt 0 12pt; break-inside: avoid; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: bold; }
+  .gantt td.c { padding: 0; width: 7.3%; }
+  .gantt td.on { background: var(--accent); }
+  .gantt td.done { background: #6d8b5a; }
+  .gantt td.ms { background: var(--ink); }
+  .gantt th.w { text-align: center; font-size: 8.5pt; }
+  .refs { font-size: 9.5pt; }
+  .refs li { margin-bottom: 2pt; }
+  .small { font-size: 9.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>When a Teammate Freezes: Can a Shared-Policy Robot Team Cope with Random Loss of Control?</h1>
+<div class="sub">Preliminary Project Design · COMP 4900I, Fall 2026 · Project Stub D<br>
+Dewmina Silva Pulle · Student number 101265380 · Solo project · October 20, 2026</div>
+
+<div class="box"><b>In one sentence:</b> four robots that all share one brain carry a package together; sometimes one of them stops responding for a few steps. I will measure how much that hurts the team, and try to help the team cope by letting each robot see anonymous information about its teammates.</div>
+
+<h2><span class="n">1</span>Project title</h2>
+<p><b>When a Teammate Freezes: Can a Shared-Policy Robot Team Cope with Random Loss of Control?</b></p>
+
+<h2><span class="n">2</span>The environment–agent interaction model</h2>
+<p><b>Environment: VMAS <i>balance</i>.</b> VMAS is a 2-D multi-robot simulator built for multi-robot learning research. In <i>balance</i>, 4 robots (agents) stand under a long beam. A heavy package sits on the beam, and gravity pulls everything down. A goal point appears at a random spot above them.</p>
+
+<figure>
+<svg viewBox="0 0 640 236" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="13">
+  <line x1="20" y1="205" x2="620" y2="205" stroke="#1d1d1f" stroke-width="2"/>
+  <text x="24" y="224" fill="#5a5a60" font-size="11">floor (touching it = failure)</text>
+  <circle cx="520" cy="40" r="10" fill="none" stroke="#b4451f" stroke-width="2.5"/>
+  <circle cx="520" cy="40" r="3" fill="#b4451f"/>
+  <text x="538" y="45" fill="#b4451f">goal</text>
+  <line x1="300" y1="95" x2="505" y2="50" stroke="#b4451f" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="120" y="128" width="380" height="8" rx="2" fill="#5a5a60"/>
+  <text x="70" y="136" fill="#5a5a60" font-size="11">beam</text>
+  <rect x="282" y="98" width="30" height="30" fill="#b4451f"/>
+  <text x="270" y="92" fill="#1d1d1f" font-size="11">package</text>
+  <g>
+    <circle cx="160" cy="160" r="15" fill="#1d1d1f"/><text x="155" y="165" fill="#fff" font-size="12">1</text>
+    <circle cx="260" cy="160" r="15" fill="#1d1d1f"/><text x="255" y="165" fill="#fff" font-size="12">2</text>
+    <circle cx="360" cy="160" r="15" fill="#8aa4c8" stroke="#1d1d1f" stroke-dasharray="3 2"/><text x="355" y="165" fill="#1d1d1f" font-size="12">3</text>
+    <circle cx="460" cy="160" r="15" fill="#1d1d1f"/><text x="455" y="165" fill="#fff" font-size="12">4</text>
+  </g>
+  <g stroke="#1d1d1f" stroke-width="2" fill="#1d1d1f">
+    <line x1="160" y1="198" x2="160" y2="180"/><polygon points="154,182 166,182 160,174"/>
+    <line x1="260" y1="198" x2="260" y2="180"/><polygon points="254,182 266,182 260,174"/>
+    <line x1="460" y1="198" x2="460" y2="180"/><polygon points="454,182 466,182 460,174"/>
+  </g>
+  <text x="282" y="224" fill="#3d5a80" font-size="11.5">agent 3 is frozen: no arrow, its push is replaced by zero</text>
+</svg>
+<figcaption>Figure 1. VMAS balance with a freeze event. Agents push the beam to carry the package to the goal. Agent 3 is frozen: it still sees and still chooses an action, but its action has no effect.</figcaption>
+</figure>
+
+<ul>
+  <li><b>What each agent sees (observation):</b> only its own local information: its position and velocity, where it is relative to the beam and the package, where the goal is relative to the package, and how the beam and package are moving and tilting. There is <b>no communication</b> between agents.</li>
+  <li><b>What each agent does (action):</b> it chooses a 2-D push force at every step.</li>
+  <li><b>Reward:</b> one shared team reward. The team gets reward when the package moves closer to the goal, and a penalty if the package or beam hits the floor, which also ends the episode.</li>
+  <li><b>Shared brain (parameter sharing):</b> all 4 agents use the <b>same policy network</b>, each fed with its own observation. This is the "swarm-like" setting from the stub, and it scales to large teams.</li>
+</ul>
+
+<p><b>The complication: freeze events.</b> I fill in the details the stub leaves open as follows:</p>
+<ol>
+  <li>At each time step, with probability <b><i>p</i></b>, one agent chosen at random becomes <b>frozen</b> (a different agent each time is possible).</li>
+  <li>The freeze lasts <b><i>k</i></b> steps. Only one agent can be frozen at a time.</li>
+  <li>While frozen, the agent <b>still observes and still chooses an action</b>, but the simulator ignores the action and applies <b>zero force</b> instead (the stub's "zero-acceleration" action).</li>
+  <li>The agent is <b>not told</b> that it is frozen, and neither are its teammates. They can only notice through how things move.</li>
+</ol>
+
+<h2><span class="n">3</span>The agents' goal within the environment</h2>
+<p>The team's goal is to <b>carry the package to the goal without dropping it</b>, as quickly as possible, which means maximising the shared team reward. With freezes switched on, the goal stays the same: the remaining agents should keep the package moving and balanced while a teammate is not responding.</p>
+<p>The two questions from the stub are:</p>
+<ul>
+  <li><b>Q1.</b> How does the team's performance change as the freeze probability <i>p</i> grows (and as freezes get longer, <i>k</i>)?</li>
+  <li><b>Q2.</b> Can I change the algorithm so the team recovers that performance, if each agent may also see information about the others that is <b>anonymous</b> (no names or IDs) and <b>non-ordered</b> (shuffling the teammates changes nothing)?</li>
+</ul>
+
+<h2><span class="n">4</span>Why this is interesting: a real-life example</h2>
+<p>Picture four warehouse robots carrying a long shelf together, or four drones lifting one parcel. In real life a robot can briefly stop responding: a motor stalls, a battery dips, a controller restarts. It is still there, still sensing, but for a second its commands do nothing. If the others do not adjust, the load tips and falls.</p>
+<p>Teams like this are often trained with <b>parameter sharing</b>, because one shared network is cheap to train and works for any team size. But sharing assumes all agents behave the same, and a frozen agent breaks that assumption. So this project asks a practical question with a clear real-world link: <b>is a shared-policy team robust to short failures, and can cheap, privacy-friendly (anonymous) information about teammates make it more robust, without adding communication?</b></p>
+
+<h2><span class="n">5</span>The baseline: environment + goal + algorithm</h2>
+<ul>
+  <li><b>Environment and goal:</b> standard VMAS balance with 4 agents and <b>no freezes</b>, with the goal and reward above.</li>
+  <li><b>Algorithm: MAPPO with full parameter sharing.</b> MAPPO is PPO (from the course's lecture on policy optimisation) applied to many agents. One <b>actor</b> network, shared by all agents, picks each agent's action from that agent's own observation. A <b>critic</b> that sees all agents' observations is used only during training to judge how good a situation is. This is <i>centralised training, decentralised execution</i>: when the team runs, each agent acts only on what it sees.</li>
+  <li><b>Why this baseline:</b> MAPPO is the standard strong method for cooperative VMAS tasks, it fits parameter sharing naturally, and its settings can be copied from the BenchMARL benchmark, so the baseline is fair and not hand-tuned by me.</li>
+  <li><b>Why balance and not another environment:</b> I looked for an environment that already has "an agent stops responding" built in and did not find one that fits. VMAS lets me replace an agent's action right before it is applied, so I add freezes as a small, clean change to balance. I chose balance over wheel because losing a pusher has a direct, visible effect (the package tips or falls). Wheel is an option for later.</li>
+</ul>
+<p>The baseline and the freeze version are already implemented and tested, so the project can start straight away after feedback.</p>
+
+<h2><span class="n">6</span>How I plan to solve it</h2>
+<ol>
+  <li><b>Measure the damage (Q1).</b> Train the baseline without freezes, then test it with freezes at several values of <i>p</i> and <i>k</i>.</li>
+  <li><b>Simplest fix: train with freezes.</b> Train the same MAPPO while freezes happen, so the team experiences them during learning.</li>
+  <li><b>Main idea: add anonymous, unordered team information (Q2).</b> Give each agent a short summary of its teammates (their positions and velocities relative to it), built in a way that hides identities and order. I will try two versions:
+    <ul>
+      <li><b>Average:</b> the average of the teammates' information. An average does not change if teammates are swapped.</li>
+      <li><b>DeepSets:</b> pass each teammate's information through the same small network and <b>add up</b> the results. A sum also does not depend on order, but it can learn richer summaries than a plain average.</li>
+    </ul>
+    The idea: a frozen teammate moves differently (it stops pushing), so this summary may let the others notice and push harder.</li>
+</ol>
+<p><b>Backup plan, if none of this helps:</b></p>
+<ul>
+  <li>Check <i>why</i>. One possible reason is that the agents already push at full strength all the time, so nobody has spare force to cover for a frozen teammate. If so, I will make a version of balance where the agents have spare capacity (for example, a small cost for using force) and test again.</li>
+  <li>Try longer or more frequent freezes during training, and a small tuning of learning rate and exploration.</li>
+  <li>A clear, explained "no, and here is why" is still a valid answer to Q2.</li>
+</ul>
+
+<h2><span class="n">7</span>How I will test and compare against the baseline</h2>
+<ul>
+  <li><b>Same test for everyone.</b> Every method is tested on the same grid of freeze settings: <i>p</i> from 0 (no freezes) up to 0.2, and <i>k</i> = 5, 10 and 20 steps, with many test episodes each. The same random seeds are used for every method, so all methods face exactly the same freezes.</li>
+  <li><b>What "better" and "worse" mean.</b> The main measure is the average team reward. I also count how often the package falls. A method is better if it keeps a higher reward and drops the package less at the same freeze rate, and worse if its reward falls faster as <i>p</i> grows.</li>
+  <li><b>Not just luck.</b> Each method is trained 5 times with different random seeds. I report the average and a 95% confidence interval, and only call a difference real when the intervals do not overlap.</li>
+  <li><b>Does the baseline still work?</b> Yes: with <i>p</i> = 0 it is the normal task. I also check that the new methods do not get worse when there are no freezes.</li>
+  <li><b>Is each part necessary?</b> I train the "average" and "DeepSets" versions <b>both with and without freezes</b>. This separates "extra information helps in general" from "extra information helps against freezes". Comparing no information, average and DeepSets shows whether the more complex DeepSets part is needed.</li>
+</ul>
+
+<h2><span class="n">8</span>Team members and division of labour</h2>
+<p><b>Solo project:</b> Dewmina Silva Pulle does all parts: design, code, experiments, analysis, defence video and report.</p>
+
+<table class="gantt">
+  <tr><th style="width:34%">Task</th><th class="w">Oct 13</th><th class="w">Oct 20</th><th class="w">Oct 27</th><th class="w">Nov 3</th><th class="w">Nov 10</th><th class="w">Nov 17</th><th class="w">Nov 24</th><th class="w">Dec 1</th><th class="w">Dec 8</th></tr>
+  <tr><td>Build baseline and freeze version (done)</td><td class="c done"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+  <tr><td>Proposal + video (Oct 20)</td><td class="c"></td><td class="c ms"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+  <tr><td>Feedback, fall break</td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+  <tr><td>Q1: measure effect of freezes</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+  <tr><td>Q2: train with freezes, average, DeepSets</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c on"></td><td class="c"></td><td class="c"></td></tr>
+  <tr><td>Backup plan, if needed</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c"></td><td class="c"></td></tr>
+  <tr><td>Analysis, defence slides and video (Dec 6)</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c"></td></tr>
+  <tr><td>Report + code (Dec 11)</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c ms"></td></tr>
+</table>
+<p class="small">Gantt chart, by week. Green = done, orange = planned work, black = deadline.</p>
+
+<h2><span class="n">9</span>Use of AI tools</h2>
+<p>As the course requires, I declare that I used <b>Claude Code</b> (Anthropic), an AI coding assistant, to help set up the software, write first drafts of the code and tests, run experiments, and draft this document and the slides. I am responsible for all of it, and I will be able to explain every part of the design and the code.</p>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>S. V. Albrecht, F. Christianos, L. Schäfer. <i>Multi-Agent Reinforcement Learning: Foundations and Modern Approaches.</i> MIT Press, 2024.</li>
+  <li>M. Bettini et al. VMAS: A Vectorized Multi-Agent Simulator for Collective Robot Learning. <i>DARS</i>, 2022.</li>
+  <li>M. Bettini, A. Prorok, V. Moens. BenchMARL: Benchmarking Multi-Agent Reinforcement Learning. <i>JMLR</i>, 2024.</li>
+  <li>C. Yu et al. The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games. <i>NeurIPS</i>, 2022. (MAPPO)</li>
+  <li>J. Schulman et al. Proximal Policy Optimization Algorithms. arXiv:1707.06347, 2017.</li>
+  <li>M. Zaheer et al. Deep Sets. <i>NeurIPS</i>, 2017.</li>
+  <li>J. K. Gupta, M. Egorov, M. Kochenderfer. Cooperative Multi-agent Control Using Deep Reinforcement Learning. <i>AAMAS Workshops</i>, 2017. (parameter sharing)</li>
+</ol>
+
+</body>
+</html>

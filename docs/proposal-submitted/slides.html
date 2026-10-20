@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project D Proposal Slides</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5a5a60; --line:#d9d6cf; --accent:#b4451f; --soft:#f4f1ea; --frozen:#3d5a80; --bg:#2a2a2c; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); overflow: hidden; }
+  body { font-family: Georgia, "Times New Roman", serif; color: var(--ink); }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: 0 0; }
+  .slide { position: absolute; inset: 0; background: #fbfaf7; padding: 64px 84px; display: none; flex-direction: column; }
+  .slide.active { display: flex; }
+  .kicker { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+  h1 { font-size: 64px; line-height: 1.08; margin-bottom: 22px; }
+  h2 { font-size: 46px; line-height: 1.12; margin-bottom: 30px; }
+  p, li { font-size: 28px; line-height: 1.42; }
+  ul, ol { padding-left: 34px; }
+  li { margin-bottom: 14px; }
+  li ul { margin-top: 10px; }
+  li li { font-size: 25px; margin-bottom: 6px; }
+  b { color: var(--ink); }
+  .muted { color: var(--muted); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; flex: 1; }
+  .card { background: var(--soft); border-left: 5px solid var(--accent); padding: 22px 26px; }
+  .card p { font-size: 26px; }
+  .num { position: absolute; right: 30px; bottom: 22px; font-family: -apple-system, Arial, sans-serif; font-size: 15px; color: var(--muted); }
+  .q { display: flex; gap: 18px; align-items: baseline; margin-bottom: 22px; }
+  .q .tag { font-family: -apple-system, Arial, sans-serif; font-weight: 700; color: #fff; background: var(--accent); padding: 4px 12px; font-size: 22px; }
+  table.g { border-collapse: collapse; width: 100%; font-size: 19px; font-family: -apple-system, Arial, sans-serif; }
+  table.g th, table.g td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; }
+  table.g th { background: var(--soft); font-size: 16px; text-align: center; }
+  table.g th:first-child { text-align: left; }
+  table.g td.c { padding: 0; width: 7.5%; }
+  td.on { background: var(--accent); } td.done { background: #6d8b5a; } td.ms { background: var(--ink); }
+  .hint { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); color: #aaa; font: 13px -apple-system, Arial, sans-serif; }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { overflow: visible; background: #fff; height: auto; }
+    #stage { position: static; transform: none !important; width: 1280px; height: auto; }
+    .slide { position: relative; display: flex !important; width: 1280px; height: 720px; break-after: page; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide">
+  <div style="margin-top:110px">
+    <div class="kicker">COMP 4900I · Project D · Preliminary project design</div>
+    <h1>When a Teammate Freezes</h1>
+    <p style="font-size:32px; max-width:1000px" class="muted">Can a robot team that shares one policy cope when one robot randomly stops responding?</p>
+    <p style="margin-top:70px; font-size:26px">Dewmina Silva Pulle · Solo project · October 2026</p>
+  </div>
+  <div class="num">1 / 8</div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">The environment</div>
+  <h2>VMAS balance: four robots carry a package</h2>
+  <svg viewBox="0 0 640 236" width="880" style="align-self:center; margin:-14px 0 6px" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="13">
+    <line x1="20" y1="205" x2="620" y2="205" stroke="#1d1d1f" stroke-width="2"/>
+    <text x="24" y="224" fill="#5a5a60" font-size="11">floor (touching it = failure)</text>
+    <circle cx="520" cy="40" r="10" fill="none" stroke="#b4451f" stroke-width="2.5"/><circle cx="520" cy="40" r="3" fill="#b4451f"/>
+    <text x="538" y="45" fill="#b4451f">goal</text>
+    <line x1="300" y1="95" x2="505" y2="50" stroke="#b4451f" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <rect x="120" y="128" width="380" height="8" rx="2" fill="#5a5a60"/><text x="70" y="136" fill="#5a5a60" font-size="11">beam</text>
+    <rect x="282" y="98" width="30" height="30" fill="#b4451f"/><text x="270" y="92" font-size="11">package</text>
+    <circle cx="160" cy="160" r="15" fill="#1d1d1f"/><text x="155" y="165" fill="#fff" font-size="12">1</text>
+    <circle cx="260" cy="160" r="15" fill="#1d1d1f"/><text x="255" y="165" fill="#fff" font-size="12">2</text>
+    <circle cx="360" cy="160" r="15" fill="#1d1d1f"/><text x="355" y="165" fill="#fff" font-size="12">3</text>
+    <circle cx="460" cy="160" r="15" fill="#1d1d1f"/><text x="455" y="165" fill="#fff" font-size="12">4</text>
+    <g stroke="#1d1d1f" stroke-width="2" fill="#1d1d1f">
+      <line x1="160" y1="198" x2="160" y2="180"/><polygon points="154,182 166,182 160,174"/>
+      <line x1="260" y1="198" x2="260" y2="180"/><polygon points="254,182 266,182 260,174"/>
+      <line x1="360" y1="198" x2="360" y2="180"/><polygon points="354,182 366,182 360,174"/>
+      <line x1="460" y1="198" x2="460" y2="180"/><polygon points="454,182 466,182 460,174"/>
+    </g>
+  </svg>
+  <ul style="font-size:26px">
+    <li><b>Sees:</b> only its own local view (its position, the beam, the package, the goal). <b>No communication.</b></li>
+    <li><b>Does:</b> chooses a push force every step. <b>Reward:</b> shared by the team.</li>
+    <li><b>One shared brain:</b> all four robots use the same policy network.</li>
+  </ul>
+  <div class="num">2 / 8</div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">The complication</div>
+  <h2>A freeze event: one robot stops responding</h2>
+  <div class="cols">
+    <ol>
+      <li>Each step, with probability <b><i>p</i></b>, a random robot freezes.</li>
+      <li>The freeze lasts <b><i>k</i></b> steps. One robot at a time.</li>
+      <li>The frozen robot <b>still sees and still decides</b>, but its push is replaced by <b>zero</b>.</li>
+      <li>Nobody is told about the freeze.</li>
+    </ol>
+    <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="15">
+      <rect x="20" y="40" width="70" height="70" rx="6" fill="#1d1d1f"/><text x="34" y="82" fill="#fff">sees</text>
+      <rect x="125" y="40" width="70" height="70" rx="6" fill="#1d1d1f"/><text x="134" y="82" fill="#fff">decides</text>
+      <rect x="230" y="40" width="70" height="70" rx="6" fill="#3d5a80"/><text x="240" y="76" fill="#fff">push</text><text x="243" y="96" fill="#fff">= 0</text>
+      <path d="M92 75 L120 75" stroke="#1d1d1f" stroke-width="2.5" marker-end="url(#a)"/>
+      <path d="M197 75 L225 75" stroke="#1d1d1f" stroke-width="2.5" marker-end="url(#a)"/>
+      <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1d1d1f"/></marker></defs>
+      <text x="20" y="160" fill="#5a5a60" font-size="16">a frozen robot works normally</text>
+      <text x="20" y="182" fill="#5a5a60" font-size="16">inside, but its action is ignored</text>
+      <text x="20" y="204" fill="#5a5a60" font-size="16">for <tspan font-style="italic">k</tspan> steps</text>
+    </svg>
+  </div>
+  <div class="num">3 / 8</div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">The goal and why it matters</div>
+  <h2>Keep carrying the package, even with a frozen teammate</h2>
+  <div class="q"><span class="tag">Q1</span><p>How much does performance drop as freezes get more frequent (<i>p</i>) and longer (<i>k</i>)?</p></div>
+  <div class="q"><span class="tag">Q2</span><p>Can the team recover if each robot also sees <b>anonymous, unordered</b> information about its teammates?</p></div>
+  <div class="card" style="margin-top:14px">
+    <p><b>Real life:</b> warehouse robots carrying a shelf, or drones lifting a parcel. A motor stalls or a controller restarts for a second. If the others don't adjust, the load falls. Shared-policy teams assume every robot behaves the same; a frozen robot breaks that.</p>
+  </div>
+  <div class="num">4 / 8</div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">The baseline</div>
+  <h2>Standard balance, no freezes, MAPPO</h2>
+  <ul>
+    <li><b>MAPPO</b> = PPO (from the policy optimisation lecture) for many agents.</li>
+    <li><b>Actor:</b> one network shared by all robots; each robot acts on its own view.</li>
+    <li><b>Critic:</b> sees everyone, but only during training. <span class="muted">Centralised training, decentralised execution.</span></li>
+    <li><b>Why:</b> the standard strong method for VMAS; settings copied from the BenchMARL benchmark, so it is fair.</li>
+    <li><b>Why balance:</b> losing a pusher has a direct, visible effect. Freezes are a small change added inside VMAS.</li>
+  </ul>
+  <div class="num">5 / 8</div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">How I plan to solve it</div>
+  <h2>Three steps, plus a backup plan</h2>
+  <div class="cols" style="grid-template-columns: 1.25fr 1fr">
+    <ol>
+      <li><b>Measure the damage:</b> test the baseline with freezes.</li>
+      <li><b>Simplest fix:</b> train with freezes switched on.</li>
+      <li><b>Main idea:</b> add a summary of the teammates that hides who is who and their order:
+        <ul><li><b>Average</b> of teammates' positions and velocities</li><li><b>DeepSets:</b> same small network on each teammate, then <b>add up</b></li></ul>
+      </li>
+    </ol>
+    <div class="card">
+      <p><b>Backup plan</b></p>
+      <p style="margin-top:10px">If nothing helps, find out <i>why</i>. For example: robots may already push at full strength, leaving no spare force. Then test a version with spare capacity, and try longer training freezes.</p>
+    </div>
+  </div>
+  <div class="num">6 / 8</div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">How I will test it</div>
+  <h2>A fair comparison with the baseline</h2>
+  <ul>
+    <li><b>Same test for every method:</b> <i>p</i> from 0 to 0.2, <i>k</i> = 5, 10, 20, same random freezes for all.</li>
+    <li><b>Better means:</b> higher team reward and fewer dropped packages at the same freeze rate.</li>
+    <li><b>Not luck:</b> each method trained 5 times; averages with 95% confidence intervals.</li>
+    <li><b>No harm:</b> check new methods are not worse when there are no freezes.</li>
+    <li><b>Is each part needed?</b> Train the average and DeepSets versions with <i>and</i> without freezes, and compare them with no extra information.</li>
+  </ul>
+  <div class="num">7 / 8</div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Plan · team · AI use</div>
+  <h2>Timeline (solo project)</h2>
+  <table class="g">
+    <tr><th>Task</th><th>Oct 13</th><th>Oct 20</th><th>Oct 27</th><th>Nov 3</th><th>Nov 10</th><th>Nov 17</th><th>Nov 24</th><th>Dec 1</th><th>Dec 8</th></tr>
+    <tr><td>Baseline + freeze version (done)</td><td class="c done"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Proposal + video</td><td class="c"></td><td class="c ms"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Feedback, fall break</td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Q1: measure freezes</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Q2: recovery methods</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c on"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Backup plan, if needed</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Defence video (Dec 6)</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c on"></td><td class="c"></td></tr>
+    <tr><td>Report + code (Dec 11)</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c on"></td><td class="c ms"></td></tr>
+  </table>
+  <p style="font-size:21px; margin-top:22px" class="muted">AI use: I used Claude Code to help with code, experiments and drafting these materials. I am responsible for all of it and can explain every part.</p>
+  <div class="num">8 / 8</div>
+</section>
+
+</div>
+<div class="hint">← → to move · F for full screen</div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = 0;
+  try { const h = parseInt(location.hash.slice(1), 10); if (h >= 1 && h <= slides.length) i = h - 1; } catch (e) {}
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  function fit() {
+    const st = document.getElementById('stage');
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    st.style.transform = `scale(${s}) translate(-50%, -50%)`;
+  }
+  addEventListener('keydown', e => {
+    document.querySelector('.hint').style.display = 'none';
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  addEventListener('click', e => show(e.clientX > innerWidth / 2 ? i + 1 : i - 1));
+  addEventListener('resize', fit);
+  fit(); show(i);
+</script>
+</body>
+</html>
