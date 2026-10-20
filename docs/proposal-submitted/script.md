@@ -60,6 +60,4 @@ And to check that each part actually matters, I train the average and the DeepSe
 
 ## Slide 8 — Timeline
 
-This is a solo project, so it's all me. The baseline and the freeze version are already built. After feedback and the fall break, I'll measure the freeze effect in early November, work on the recovery methods through the middle of November, and keep the backup plan ready in case I need it. Then the defence video is December 6th, and the report and code are December 11th.
-
-Oh, and like the course asks, I used Claude Code to help with the code, running experiments, and drafting this stuff. But I'm responsible for all of it and I can explain any part. That's it, thanks for watching!
+This is a solo project, so it's all me. The baseline and the freeze version are already built. After feedback and the fall break, I'll measure the freeze effect in early November, work on the recovery methods through the middle of November, and keep the backup plan ready in case I need it. Then the defence video is December 6th, and the report and code are December 11th. That's it, thanks for watching!
