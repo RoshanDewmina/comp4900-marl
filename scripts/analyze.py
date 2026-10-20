@@ -362,7 +362,7 @@ def plot_learning_curves(curves: pd.DataFrame, prefix: str, path: Path):
         mean = data.groupby("iteration").agg(frames=("frames", "mean"), ret=("eval_return_mean", "mean"))
         ax.plot(mean.frames / 1e6, mean.ret, color=color, linewidth=2, label=CONDITION_LABEL[base_name(condition)])
     style_axes(ax, "training frames (millions)", "evaluation return (deterministic)")
-    ax.set_title("Each run is evaluated under its OWN training freeze setting\n(no freezes for baseline/clean runs; p = 0.05, k = 10 otherwise), so levels are not comparable across groups",
+    ax.set_title("Each run is evaluated under its own training freeze setting\n(none for baseline/clean; p = 0.05, k = 10 for the rest), so levels differ by group",
                  fontsize=8.5, color="#52514e", loc="left")
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
