@@ -60,6 +60,8 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--episodes", type=int, default=EVAL_EPISODES)
     parser.add_argument("--seed", type=int, default=EVAL_SEED)
+    parser.add_argument("--probs", type=float, nargs="+", default=list(FREEZE_PROBS))
+    parser.add_argument("--durations", type=int, nargs="+", default=list(FREEZE_DURATIONS))
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -71,7 +73,7 @@ def main():
             print(f"skipping {run_dir.name}: no actor.pt (run unfinished)", flush=True)
             continue
         actor, config = load_policy(run_dir, device)
-        for freeze_prob, freeze_duration in itertools.product(FREEZE_PROBS, FREEZE_DURATIONS):
+        for freeze_prob, freeze_duration in itertools.product(args.probs, args.durations):
             summary = evaluate_cell(actor, config.env, freeze_prob, freeze_duration, device, args.episodes, args.seed)
             rows.append({
                 "run_id": run_dir.name,
@@ -93,7 +95,7 @@ def main():
         writer.writerows(rows)
     write_json(out_path.with_suffix(".meta.json"), {
         "runs": sorted({row["run_id"] for row in rows}),
-        "freeze_probs": FREEZE_PROBS, "freeze_durations": FREEZE_DURATIONS,
+        "freeze_probs": args.probs, "freeze_durations": args.durations,
         "episodes": args.episodes, "eval_seed": args.seed,
     } | provenance())
     print(f"wrote {out_path} ({len(rows)} rows)")

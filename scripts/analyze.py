@@ -53,6 +53,22 @@ def base_name(condition: str) -> str:
 
 def setting_conditions(present: set[str], prefix: str) -> list[str]:
     return [prefix + c for c in CONDITION_ORDER if prefix + c in present]
+MAIN_DURATIONS = (5, 10, 20)
+
+# Phase 6 (EXPERIMENT_DESIGN.md): incentive knobs applied to h_naive and h_oracle_freeze, plus sensitivity runs.
+KNOBS = {"default": "", "gamma 0.99": "_g99", "train freezes k = 40": "_k40", "masked policy loss": "_masked"}
+SENSITIVITY = {"default": "", "learning rate x3": "_lr3", "entropy 0.01": "_ent"}
+REACTION_CONDITIONS = ["h_baseline", "h_naive", "h_mean_freeze", "h_set_freeze", "h_oracle_freeze",
+                       "h_naive_g99", "h_oracle_g99", "h_naive_k40", "h_oracle_k40",
+                       "h_naive_masked", "h_oracle_masked", "h_oracle_all"]
+PHASE6_PAIRS = (
+    [("h_oracle" + s if s else "h_oracle_freeze", "h_naive" + s) for s in KNOBS.values()]
+    + [("h_naive" + s, "h_naive") for s in list(KNOBS.values())[1:]]
+    + [("h_oracle" + s, "h_oracle_freeze") for s in list(KNOBS.values())[1:]]
+    + [("h_oracle_all", "h_oracle_freeze"), ("h_oracle_all", "h_naive")]
+    + [("h_mean_freeze" + s, "h_naive" + s) for s in SENSITIVITY.values()]
+    + [("h_naive" + s, "h_naive") for s in list(SENSITIVITY.values())[1:]]
+)
 METRICS = ["return_mean", "progress_mean", "success_rate", "fall_rate", "steps_to_goal", "frozen_fraction"]
 
 
@@ -214,6 +230,125 @@ def summarize_saturation(runs: list[dict]) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def compare_pair(summary: pd.DataFrame, condition: str, reference: str) -> pd.DataFrame:
+    pair = summary[summary.condition.isin([condition, reference])]
+    cells = pair.groupby(["freeze_prob", "freeze_duration"]).condition.nunique()
+    both = cells[cells == 2].index
+    pair = pair.set_index(["freeze_prob", "freeze_duration"]).loc[both].reset_index()
+    out = compare_conditions(pair, reference)
+    return out[out.condition == condition]
+
+
+def summarize_reaction(runs: list[dict]) -> pd.DataFrame:
+    """Per condition: local upward-force response (Phase 6, H8) by beam distance, mean [95% CI] over seeds."""
+    buckets = ("all", "d1", "d2", "d3", "d1_early", "d1_late")
+    per_run = pd.DataFrame([{"condition": r["run_id"].rsplit("-seed", 1)[0]} | {b: r[b]["response"] for b in buckets}
+                            for r in runs])
+    out = []
+    for condition, group in per_run.groupby("condition"):
+        row = {"condition": condition}
+        for bucket in buckets:
+            mean, low, high, n = mean_ci(group[bucket])
+            row |= {bucket: mean, f"{bucket}_ci_low": low, f"{bucket}_ci_high": high}
+        row["n_seeds"] = n
+        out.append(row)
+    return pd.DataFrame(out)
+
+
+def plot_reaction(reaction: pd.DataFrame, path: Path):
+    data = reaction.set_index("condition")
+    conditions = [c for c in REACTION_CONDITIONS if c in data.index]
+    fig, ax = plt.subplots(figsize=(11, 4))
+    for offset, (bucket, label, color) in zip((-0.22, 0, 0.22), (("d1", "next to the frozen agent", "#a3401b"),
+                                                               ("d2", "two places away", "#2a78d6"),
+                                                               ("d3", "three places away", "#7c7365"))):
+        x = [i + offset for i in range(len(conditions))]
+        y = data.loc[conditions, bucket]
+        err = [y - data.loc[conditions, f"{bucket}_ci_low"], data.loc[conditions, f"{bucket}_ci_high"] - y]
+        ax.errorbar(x, y, yerr=err, fmt="o", color=color, capsize=3, markersize=5, label=label)
+    ax.axhline(0, color="#52514e", linewidth=1)
+    ax.set_xticks(range(len(conditions)), [c.removeprefix("h_") for c in conditions], rotation=30, ha="right", fontsize=8.5)
+    style_axes(ax, "", "change in upward push vs. calm\n(same beam position)")
+    ax.set_title("Headroom setting, p = 0.05, k = 10: does an unfrozen agent push harder when a teammate is frozen? (95% CI over seeds)",
+                 fontsize=9.5, color="#0b0b0b", loc="left")
+    ax.legend(frameon=False, fontsize=8.5)
+    fig.tight_layout()
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
+def plot_panels(summary: pd.DataFrame, panels: dict[str, list[tuple[str, str, str]]], k: int, title: str, path: Path):
+    """One panel per setting; each panel draws (condition, label, color) lines of return vs p at duration k."""
+    fig, axes = plt.subplots(1, len(panels), figsize=(3.6 * len(panels), 3.6), sharey=True)
+    for ax, (panel, lines) in zip(axes, panels.items()):
+        for condition, label, color in lines:
+            data = summary[(summary.condition == condition) & (summary.freeze_duration == k)].sort_values("freeze_prob")
+            if data.empty:
+                continue
+            ax.plot(data.freeze_prob, data.return_mean, marker="o", markersize=3.5, linewidth=2, color=color, label=label)
+            ax.fill_between(data.freeze_prob, data.return_mean_ci_low, data.return_mean_ci_high, color=color, alpha=0.15, linewidth=0)
+        ax.set_title(panel, color="#0b0b0b", fontsize=10.5)
+        style_axes(ax, "freeze probability p", "mean episode return" if ax is axes[0] else "")
+        ax.legend(frameon=False, fontsize=8)
+    fig.suptitle(title, fontsize=10, color="#0b0b0b", x=0.01, ha="left")
+    fig.tight_layout()
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
+def plot_phase6_learning_curves(curves: pd.DataFrame, path: Path):
+    evals = curves.dropna(subset=["eval_return_mean"])
+    fig, axes = plt.subplots(1, len(KNOBS), figsize=(3.6 * len(KNOBS), 3.4), sharey=True)
+    for ax, (panel, suffix) in zip(axes, KNOBS.items()):
+        lines = [("h_naive" + suffix, "naive", COLOR["naive"]),
+                 ("h_oracle" + suffix if suffix else "h_oracle_freeze", "oracle", COLOR["oracle_freeze"])]
+        if suffix == "_k40":
+            lines.append(("h_oracle_all", "oracle, all three changes", "#52514e"))
+        for condition, label, color in lines:
+            data = evals[evals.condition == condition]
+            if data.empty:
+                continue
+            mean = data.groupby("iteration").agg(frames=("frames", "mean"), ret=("eval_return_mean", "mean"))
+            ax.plot(mean.frames / 1e6, mean.ret, color=color, linewidth=2, label=label)
+        ax.set_title(panel, fontsize=10.5, color="#0b0b0b")
+        style_axes(ax, "training frames (millions)", "eval return (own training freezes)" if ax is axes[0] else "")
+        ax.legend(frameon=False, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
+def analyze_phase6(full_summary: pd.DataFrame, curves: pd.DataFrame, slide_data: dict):
+    present = set(full_summary.condition)
+    if not any(c in present for c in ("h_oracle_g99", "h_naive_lr3")):
+        return
+    conditions = sorted({c for pair in PHASE6_PAIRS for c in pair if c in present})
+    phase6 = full_summary[full_summary.condition.isin(conditions)]
+    phase6.to_csv(SUMMARY / "grid_summary_phase6.csv", index=False)
+    write_markdown_table(phase6, conditions, SUMMARY / "grid_table_phase6.md")
+    comparisons = pd.concat([compare_pair(phase6, c, r) for c, r in PHASE6_PAIRS if c in present and r in present])
+    comparisons.to_csv(SUMMARY / "comparisons_phase6.csv", index=False)
+    main_cells = comparisons[comparisons.freeze_duration.isin(MAIN_DURATIONS)]
+    main_cells.groupby(["reference", "condition", "verdict"]).size().unstack(fill_value=0).to_csv(SUMMARY / "comparisons_phase6_count.csv")
+    knob_panels = {
+        panel: [("h_naive" + s, "naive", COLOR["naive"]), ("h_oracle" + s if s else "h_oracle_freeze", "oracle", COLOR["oracle_freeze"])]
+        for panel, s in KNOBS.items()
+    }
+    knob_panels["all three changes"] = [("h_naive", "naive (default)", COLOR["naive"]), ("h_oracle_all", "oracle, all three", "#52514e")]
+    for k in (10, 20, 40):
+        plot_panels(phase6, knob_panels, k, f"Headroom setting, evaluated at freeze duration k = {k}: naive vs oracle input under each training change",
+                    FIGURES / f"phase6_knobs_k{k}.png")
+    sensitivity_panels = {
+        panel: [("h_naive" + s, "naive", COLOR["naive"]), ("h_mean_freeze" + s, "mean of others", COLOR["mean_freeze"])]
+        for panel, s in SENSITIVITY.items()
+    }
+    plot_panels(phase6, sensitivity_panels, 10, "Sensitivity (headroom, k = 10; default = 5 seeds, others = 3 seeds)",
+                FIGURES / "sensitivity_return_vs_p.png")
+    if not curves.empty:
+        plot_phase6_learning_curves(curves, FIGURES / "phase6_learning_curves.png")
+    slide_data["phase6_grid"] = phase6.drop(columns=["run_ids"]).round(4).to_dict(orient="records")
+
+
 def plot_learning_curves(curves: pd.DataFrame, prefix: str, path: Path):
     evals = curves.dropna(subset=["eval_return_mean"])
     fig, ax = plt.subplots(figsize=(6.4, 3.8))
@@ -260,9 +395,12 @@ def main():
         }
         slide_data["training_cost"] = costs
 
-    grid_path = RESULTS / "eval" / "grid.csv"
-    if grid_path.exists():
-        grid = pd.read_csv(grid_path)
+    grid_paths = sorted((RESULTS / "eval").glob("grid*.csv"))
+    if grid_paths:
+        # grid.csv holds the pre-registered 18 cells; grid_*.csv add Phase 6 runs and the exploratory k = 40 cells.
+        full_grid = pd.concat([pd.read_csv(path) for path in grid_paths]).drop_duplicates(
+            ["run_id", "freeze_prob", "freeze_duration"], keep="last")
+        grid = full_grid[full_grid.freeze_duration.isin(MAIN_DURATIONS)]
         summary = summarize_grid(grid)
         summary.to_csv(SUMMARY / "grid_summary.csv", index=False)
         all_present = set(summary.condition)
@@ -297,12 +435,20 @@ def main():
         slide_data["grid"] = summary.drop(columns=["run_ids"]).round(4).to_dict(orient="records")
         slide_data["grid_runs"] = sorted(grid.run_id.unique())
 
+        analyze_phase6(summarize_grid(full_grid), curves, slide_data)
+
     saturation_path = SUMMARY / "saturation.json"
     if saturation_path.exists():
         slide_data["saturation"] = json.loads(saturation_path.read_text())
         saturation_summary = summarize_saturation(slide_data["saturation"]["runs"])
         saturation_summary.to_csv(SUMMARY / "saturation_summary.csv", index=False)
         slide_data["saturation_summary"] = saturation_summary.round(4).to_dict(orient="records")
+    reaction_path = SUMMARY / "reaction.json"
+    if reaction_path.exists():
+        reaction = summarize_reaction(json.loads(reaction_path.read_text())["runs"])
+        reaction.to_csv(SUMMARY / "reaction_summary.csv", index=False)
+        plot_reaction(reaction, FIGURES / "phase6_reaction.png")
+        slide_data["reaction_summary"] = reaction.round(4).to_dict(orient="records")
     write_json(SUMMARY / "slide_data.json", slide_data, indent=1)
     print(f"wrote {SUMMARY} and {FIGURES}")
 

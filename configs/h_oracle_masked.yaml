@@ -1,0 +1,13 @@
+# Phase 6 (EXPERIMENT_DESIGN.md): credit follow-up with oracle input
+name: h_oracle_masked
+env:
+  n_agents: 4
+  max_steps: 100
+  freeze_prob: 0.05
+  freeze_duration: 10
+  obs_mode: frozen_fraction
+  energy_cost: 0.3
+train:
+  total_frames: 10000000
+  num_envs: 600
+  mask_frozen_in_policy_loss: true

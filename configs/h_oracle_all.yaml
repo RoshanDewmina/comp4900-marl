@@ -1,0 +1,14 @@
+# Phase 6 (EXPERIMENT_DESIGN.md): all three incentive changes with oracle input (best case for reacting)
+name: h_oracle_all
+env:
+  n_agents: 4
+  max_steps: 100
+  freeze_prob: 0.013
+  freeze_duration: 40
+  obs_mode: frozen_fraction
+  energy_cost: 0.3
+train:
+  total_frames: 10000000
+  num_envs: 600
+  gamma: 0.99
+  mask_frozen_in_policy_loss: true
