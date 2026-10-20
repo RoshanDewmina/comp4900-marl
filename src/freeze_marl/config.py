@@ -1,3 +1,5 @@
+"""Report: section 3.2 (settings); every field can be overridden from the command line."""
+
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 

@@ -1,4 +1,6 @@
 """Local reaction measure (Phase 6, H8): how an unfrozen agent's upward push changes when a teammate is frozen,
+
+Report: section 4.5 (H8).
 split by how far along the beam it is from the frozen agent.
 
 An agent's response is its upward action minus the mean upward action of agents at the same place along the

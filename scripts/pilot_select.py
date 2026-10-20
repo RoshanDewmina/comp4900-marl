@@ -1,5 +1,7 @@
 """Apply the pre-registered Phase 4 selection rule (docs/EXPERIMENT_DESIGN.md) to the pilot runs.
 
+Report: section 4.4 (Table 2).
+
 Rule: among candidates with saturation < 0.5, a progress drop >= 5% at p=0.05, k=10, and
 progress at p=0 >= 50% of the standard baseline's, choose the lowest saturation. If none qualifies,
 report that and name the candidate closest to qualifying.

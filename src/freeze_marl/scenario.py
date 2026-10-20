@@ -1,5 +1,7 @@
 """VMAS balance with freeze events and optional anonymous information about other agents.
 
+Report: section 3.1 (freeze event), 3.3 (team inputs), 3.4 (headroom, oracle).
+
 Freeze event model (see docs/EXPERIMENT_DESIGN.md):
   * At every environment step, in every parallel environment that has no active freeze,
     a freeze starts with probability `freeze_prob` on one agent chosen uniformly at random.

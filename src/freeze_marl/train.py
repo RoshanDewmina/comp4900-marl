@@ -1,5 +1,7 @@
 """Train a shared-parameter MAPPO policy on (freeze) VMAS balance.
 
+Report: section 3.2; one run directory per config and seed (section 6).
+
 Usage:
     uv run python -m freeze_marl.train --config configs/baseline.yaml --seed 0
     uv run python -m freeze_marl.train --config configs/baseline.yaml --seed 0 train.total_frames=600000

@@ -1,5 +1,7 @@
 """Evaluate trained policies over a grid of freeze probabilities p and durations k.
 
+Report: section 4.1 (evaluation grid).
+
 Every (policy, p, k) cell uses a fresh environment with the same evaluation seed, so all
 policies see the same initial states and the same freeze events.
 

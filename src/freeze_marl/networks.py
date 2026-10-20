@@ -1,3 +1,5 @@
+"""Report: section 3.2 (actor, critic) and 3.3 (DeepSets encoder)."""
+
 import torch
 from torch import nn
 from torch.distributions import Normal

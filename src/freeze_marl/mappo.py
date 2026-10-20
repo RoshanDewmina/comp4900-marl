@@ -1,5 +1,7 @@
 """Minimal MAPPO: one shared actor for all agents, one centralised critic, PPO-clip updates.
 
+Report: section 3.2 (learner), 3.4 (masked policy loss).
+
 Every rollout resets all parallel environments together and runs exactly `max_steps`
 steps, so one rollout is exactly `num_envs` complete episodes. Steps after an
 environment terminates are masked out of every loss and metric.

@@ -1,5 +1,7 @@
 """Exploratory diagnostic: do agents have spare force to compensate for a frozen teammate?
 
+Report: section 4.3 (saturation) and 4.5 (H6, H7).
+
 For each trained policy, run deterministic episodes with freezes (p=0.05, k=10) and compare the
 actions of *unfrozen* agents on steps where a teammate is frozen vs steps where nobody is frozen.
 If actions are already near the bound of +-1 when nobody is frozen, compensation is physically

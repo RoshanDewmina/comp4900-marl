@@ -1,5 +1,7 @@
 """Aggregate evaluation and training logs into summary tables and figures.
 
+Report: every table and figure in sections 4.2-4.7.
+
 Inputs : results/eval/grid.csv, results/runs/*/train_log.csv
 Outputs: results/summary/*.csv, results/summary/slide_data.json, docs/figures/*.png
 

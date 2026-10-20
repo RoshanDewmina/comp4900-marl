@@ -1,5 +1,7 @@
 """Phase 6 diagnostic (H8): do unfrozen agents react *locally* to a frozen teammate?
 
+Report: section 4.5 (H8).
+
 Runs deterministic episodes with freezes (p=0.05, k=10, evaluation seed) for each policy and records every
 agent's upward action, its rank along the beam, who is frozen, and which step of the freeze it is.
 The measure itself is in src/freeze_marl/reaction.py.

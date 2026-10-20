@@ -1,3 +1,5 @@
+"""Report: section 3.2 (environment construction)."""
+
 import vmas
 
 from freeze_marl.config import EnvConfig
