@@ -263,7 +263,7 @@ The hyperparameters were tuned by BenchMARL for unmodified balance, not for free
 - **The first headroom idea failed.** The package speed cap did not create headroom (three agents already reach the cap), which I had predicted in writing; the pre-registered rule picked the energy cost instead.
 - **Engineering problems.** WSL2 shuts its virtual machine down when the last terminal closes, which killed background training runs at about 7.9M of 10M frames; they were rerun from scratch, and since then long jobs run inside `tmux`. A pipeline script lost its executable bit when edited from Windows and stopped a run queue. Early runs recorded the git commit at the end of the run instead of the start; I checked that the algorithm code did not change in between (`docs/PROGRESS.md`, provenance note).
 - **Shared randomness in VMAS.** VMAS keeps one global random state for all environment instances, so the evaluation builds a fresh environment with the same seed for every cell to keep comparisons paired.
-- **Compute budget.** Each run takes 12–32 minutes, so the follow-ups were limited to one setting and a few knobs.
+- **Compute budget.** Each run takes 12–33 minutes, so the follow-ups were limited to one setting and a few knobs.
 
 ### 5.3 Limitations
 
