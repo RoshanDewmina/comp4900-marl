@@ -7,4 +7,4 @@ The final project is checked against this version. The older, detailed proposal 
 - `slides.html` / `slides.pdf`: the slides for the proposal video.
 - `script.md`: the script read for the video (`script-formal.md`: a more formal wording of the same script).
 
-The submitted versions contain no AI-use paragraph: as the TA asked, AI use for the proposal is declared separately. The final report and defence materials keep their own AI-use statements.
+The proposal document has a short AI-use section (§9); the slides and video script do not. The final report and defence materials keep their own AI-use statements.
