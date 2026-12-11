@@ -45,7 +45,7 @@ The phase scripts reuse checkpoints when they exist. When rebuilding, check that
 |---|---|
 | Freeze rules, team inputs and shared learner | [`src/freeze_marl/`](src/freeze_marl/) and [`configs/`](configs/) |
 | Evaluation and force diagnostics | [`results/eval/`](results/eval/) and [`results/summary/`](results/summary/) |
-| Experiment decisions and earlier materials | [Design](docs/EXPERIMENT_DESIGN.md), [progress log](docs/PROGRESS.md), [final report](docs/report.pdf) |
-| Final submission | The Brightspace PDF maps each major result to its source files in Section 6. |
+| Experiment decisions and earlier materials | [Design](docs/EXPERIMENT_DESIGN.md), [progress log](docs/PROGRESS.md) |
+| Final submission | The report for grading is the PDF submitted through Brightspace. Section 6 maps each major result to its source files. |
 
 Claude Code (Anthropic) assisted with implementation, tests, runs and drafts. The Brightspace report contains the full disclosure.
